@@ -1,0 +1,2770 @@
+<!doctype html>
+<html lang="lv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; script-src 'self' 'unsafe-inline'; base-uri 'self'; form-action 'self';" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>MATRIKS — Izplūdes sistēmu servisa centrs | Jūrmalas gatve 16, Rīga</title>
+  <meta name="description" content="MATRIKS izplūdes sistēmu servisa centrs Rīgā, Jūrmalas gatve 16. Diagnostika 0 €, gofru maiņa no 20 €, katalizatori, DPF, metināšana, noliktava. Tālr. +371 20387828." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;600&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --asphalt: #0B0B0B;
+      --asphalt-2: #121212;
+      --paper: #F1EFEA;
+      --paper-2: #E7E4DC;
+      --crimson: #D91E18;
+      --crimson-dark: #B51712;
+      --steel: #52524E;
+      --steel-light: #9E9B93;
+      --line-dark: #2A2A2A;
+      --line-light: #0B0B0B;
+      --line-light-soft: #B9B5AC;
+      --font-display: 'Oswald', 'Arial Narrow', sans-serif;
+      --font-mono: 'IBM Plex Mono', 'Courier New', monospace;
+      --font-sans: 'IBM Plex Sans', Arial, sans-serif;
+      --container: 1360px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      border-radius: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--asphalt);
+      color: var(--paper);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--asphalt);
+      color: var(--paper);
+      overflow-x: clip;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    button, input {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--crimson);
+      outline-offset: 2px;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding-left: 24px;
+      padding-right: 24px;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+    }
+
+    .display {
+      font-family: var(--font-display);
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ── 1. DEMO STRIP ── */
+    .demo-strip {
+      background-color: var(--crimson);
+      color: var(--paper);
+      border-bottom: 1px solid var(--asphalt);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      line-height: 1.4;
+    }
+
+    .demo-strip-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 7px 0;
+      flex-wrap: wrap;
+    }
+
+    .demo-strip-note {
+      opacity: 0.92;
+      font-size: 10px;
+      letter-spacing: 0.06em;
+    }
+
+    /* ── 2. STICKY PIT-LANE HEADER ── */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--asphalt);
+      border-bottom: 1px solid var(--line-dark);
+    }
+
+    .header-inner {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: stretch;
+      min-height: 60px;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 8px 20px 8px 0;
+      border-right: 1px solid var(--line-dark);
+    }
+
+    .brand-logo {
+      height: 36px;
+      width: auto;
+      background: #000;
+      border: 1px solid var(--line-dark);
+    }
+
+    .brand-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      line-height: 1.2;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--steel-light);
+    }
+
+    .brand-meta strong {
+      color: var(--paper);
+      font-weight: 700;
+    }
+
+    .site-nav {
+      display: flex;
+      align-items: stretch;
+      gap: 0;
+      padding-left: 4px;
+    }
+
+    .site-nav a {
+      display: flex;
+      align-items: center;
+      padding: 0 18px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--steel-light);
+      border-right: 1px solid transparent;
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .site-nav a:hover {
+      color: var(--paper);
+      background-color: #161616;
+    }
+
+    .site-nav a .nav-idx {
+      color: var(--crimson);
+      margin-right: 6px;
+      font-weight: 700;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: stretch;
+      border-left: 1px solid var(--line-dark);
+    }
+
+    .lang-switch {
+      display: flex;
+      align-items: stretch;
+      border-right: 1px solid var(--line-dark);
+    }
+
+    .lang-btn {
+      appearance: none;
+      background: transparent;
+      border: 0;
+      color: var(--steel-light);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 0 14px;
+      cursor: pointer;
+      transition: background-color 0.12s ease, color 0.12s ease;
+    }
+
+    .lang-btn + .lang-btn {
+      border-left: 1px solid var(--line-dark);
+    }
+
+    .lang-btn:hover {
+      color: var(--paper);
+      background: #1A1A1A;
+    }
+
+    .lang-btn[aria-pressed="true"] {
+      background: var(--paper);
+      color: var(--asphalt);
+    }
+
+    .header-phone {
+      display: flex;
+      align-items: center;
+      padding: 0 0 0 20px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--paper);
+      white-space: nowrap;
+      transition: color 0.15s ease;
+    }
+
+    .header-phone:hover {
+      color: var(--crimson);
+    }
+
+    /* ── 3. ASPHALT HERO BAND ── */
+    .hero {
+      background-color: var(--asphalt);
+      color: var(--paper);
+      border-bottom: 1px solid var(--line-dark);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.38fr) minmax(0, 420px);
+      border-left: 1px solid var(--line-dark);
+      border-right: 1px solid var(--line-dark);
+    }
+
+    .hero-main {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-right: 1px solid var(--line-dark);
+      padding: 44px 44px 0 44px;
+    }
+
+    .hero-docline {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line-dark);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--steel-light);
+      flex-wrap: wrap;
+    }
+
+    .hero-docline .accent-tag {
+      color: var(--crimson);
+      font-weight: 700;
+    }
+
+    .hero-title-wrap {
+      padding: 36px 0 28px;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(3rem, 6.6vw, 6.1rem);
+      line-height: 0.92;
+      letter-spacing: -0.015em;
+      text-transform: uppercase;
+      color: var(--paper);
+    }
+
+    .hero-title .line-crimson {
+      color: var(--crimson);
+    }
+
+    .hero-lead {
+      margin: 26px 0 0;
+      max-width: 58ch;
+      font-size: 16px;
+      line-height: 1.55;
+      color: #C7C4BC;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+      padding-bottom: 42px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 0 24px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .btn-crimson {
+      background-color: var(--crimson);
+      border-color: var(--crimson);
+      color: var(--paper);
+    }
+
+    .btn-crimson:hover {
+      background-color: var(--crimson-dark);
+      border-color: var(--crimson-dark);
+    }
+
+    .btn-ghost-dark {
+      background-color: transparent;
+      border-color: var(--paper);
+      color: var(--paper);
+    }
+
+    .btn-ghost-dark:hover {
+      background-color: var(--paper);
+      color: var(--asphalt);
+    }
+
+    .btn-ghost-light {
+      background-color: transparent;
+      border-color: var(--asphalt);
+      color: var(--asphalt);
+    }
+
+    .btn-ghost-light:hover {
+      background-color: var(--asphalt);
+      color: var(--paper);
+    }
+
+    .hero-specs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 1px solid var(--line-dark);
+      margin-left: -44px;
+      margin-right: -44px;
+    }
+
+    .hero-spec-cell {
+      padding: 20px 24px;
+      border-right: 1px solid var(--line-dark);
+    }
+
+    .hero-spec-cell:last-child {
+      border-right: 0;
+    }
+
+    .hero-spec-idx {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--crimson);
+      letter-spacing: 0.1em;
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+
+    .hero-spec-val {
+      font-family: var(--font-display);
+      font-size: 34px;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--paper);
+      margin-bottom: 6px;
+    }
+
+    .hero-spec-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--steel-light);
+      line-height: 1.35;
+    }
+
+    /* Right column: real photo archive plates (kept <= 360px wide for sharpness) */
+    .hero-plates {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 20px;
+      padding: 28px 28px;
+      background-color: #0E0E0E;
+    }
+
+    .plate {
+      border: 1px solid var(--line-dark);
+      background-color: var(--asphalt);
+      width: 100%;
+      max-width: 360px;
+      margin: 0 auto;
+    }
+
+    .plate-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 10px;
+      border-bottom: 1px solid var(--line-dark);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--steel-light);
+    }
+
+    .plate-head .fig-code {
+      color: var(--paper);
+      font-weight: 700;
+    }
+
+    .plate-media {
+      aspect-ratio: 4 / 3;
+      width: 100%;
+      overflow: hidden;
+      background: #000;
+    }
+
+    .plate-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: contrast(1.08) saturate(0.76);
+      transition: filter 0.25s ease;
+    }
+
+    .plate:hover .plate-media img {
+      filter: contrast(1.04) saturate(1);
+    }
+
+    .plate-foot {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 10px;
+      border-top: 1px solid var(--line-dark);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--steel-light);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    /* Spec Ticker Strip */
+    .ticker {
+      background-color: #111111;
+      border-top: 0;
+      border-bottom: 1px solid var(--line-dark);
+      overflow: hidden;
+      white-space: nowrap;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--paper);
+    }
+
+    .ticker-track {
+      display: inline-flex;
+      align-items: center;
+      padding: 11px 0;
+      animation: ticker-scroll 34s linear infinite;
+    }
+
+    .ticker:hover .ticker-track {
+      animation-play-state: paused;
+    }
+
+    .ticker-item {
+      padding: 0 22px;
+      display: inline-flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .ticker-sep {
+      color: var(--crimson);
+      font-weight: 700;
+    }
+
+    @keyframes ticker-scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ticker-track {
+        animation: none;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        white-space: normal;
+        gap: 6px;
+      }
+      .ticker-item.dup {
+        display: none;
+      }
+    }
+
+    /* ── SHARED SECTION HEADERS ── */
+    .band-paper {
+      background-color: var(--paper);
+      color: var(--asphalt);
+      border-bottom: 1px solid var(--line-light);
+    }
+
+    .band-dark {
+      background-color: var(--asphalt);
+      color: var(--paper);
+      border-bottom: 1px solid var(--line-dark);
+    }
+
+    .section-pad {
+      padding-top: 72px;
+      padding-bottom: 72px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      padding-bottom: 22px;
+      margin-bottom: 32px;
+      border-bottom: 2px solid var(--asphalt);
+      flex-wrap: wrap;
+    }
+
+    .band-dark .section-head {
+      border-bottom-color: var(--paper);
+    }
+
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 4.2vw, 3.6rem);
+      font-weight: 700;
+      line-height: 0.96;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+    }
+
+    .section-meta {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      line-height: 1.5;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--steel);
+      text-align: right;
+    }
+
+    .band-dark .section-meta {
+      color: var(--steel-light);
+    }
+
+    /* ── 4. WORK-ORDER LEDGER CALCULATOR (RAW PAPER) ── */
+    .calc-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 380px;
+      gap: 0;
+      border: 1px solid var(--asphalt);
+      background-color: var(--paper);
+    }
+
+    .ledger-col {
+      min-width: 0;
+      border-right: 1px solid var(--asphalt);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .ledger-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--asphalt);
+      background-color: var(--paper-2);
+      flex-wrap: wrap;
+    }
+
+    .toolbar-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--asphalt);
+    }
+
+    .class-tabs {
+      display: flex;
+      border: 1px solid var(--asphalt);
+      background: var(--paper);
+    }
+
+    .class-btn {
+      appearance: none;
+      background: transparent;
+      border: 0;
+      color: var(--asphalt);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 10px 14px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.12s ease, color 0.12s ease;
+    }
+
+    .class-btn + .class-btn {
+      border-left: 1px solid var(--asphalt);
+    }
+
+    .class-btn:hover {
+      background-color: #DCD8CE;
+    }
+
+    .class-btn[aria-pressed="true"] {
+      background-color: var(--asphalt);
+      color: var(--paper);
+    }
+
+    .ledger-header-row,
+    .ledger-row {
+      display: grid;
+      grid-template-columns: 52px minmax(0, 1fr) 110px 115px 56px;
+      align-items: center;
+      gap: 12px;
+      padding: 0 20px;
+    }
+
+    .ledger-header-row {
+      min-height: 38px;
+      border-bottom: 1px solid var(--asphalt);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--steel);
+    }
+
+    .ledger-row {
+      min-height: 62px;
+      border-bottom: 1px solid var(--line-light-soft);
+      cursor: pointer;
+      position: relative;
+      transition: background-color 0.12s ease;
+      user-select: none;
+    }
+
+    .ledger-row:hover {
+      background-color: #E8E5DC;
+    }
+
+    .ledger-row.is-selected {
+      background-color: #E5DFD5;
+    }
+
+    .ledger-row.is-selected::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background-color: var(--crimson);
+    }
+
+    .col-right {
+      text-align: right;
+    }
+
+    .col-center {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .row-code {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--crimson);
+    }
+
+    .row-name {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 10px 0;
+    }
+
+    .row-title {
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--asphalt);
+      line-height: 1.25;
+    }
+
+    .row-sub {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--steel);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .row-base {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--steel);
+      text-align: right;
+    }
+
+    .row-calc {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--asphalt);
+      text-align: right;
+    }
+
+    .row-calc.is-free {
+      color: var(--crimson);
+    }
+
+    /* Custom square checkbox */
+    .check-input {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+      pointer-events: none;
+    }
+
+    .check-box {
+      width: 20px;
+      height: 20px;
+      border: 1.5px solid var(--asphalt);
+      background-color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.12s ease, border-color 0.12s ease;
+    }
+
+    .ledger-row.is-selected .check-box {
+      background-color: var(--crimson);
+      border-color: var(--crimson);
+    }
+
+    .check-mark {
+      display: none;
+      width: 10px;
+      height: 6px;
+      border-left: 2px solid var(--paper);
+      border-bottom: 2px solid var(--paper);
+      transform: rotate(-45deg) translate(1px, -1px);
+    }
+
+    .ledger-row.is-selected .check-mark {
+      display: block;
+    }
+
+    .check-input:focus-visible + .check-box {
+      outline: 2px solid var(--crimson);
+      outline-offset: 2px;
+    }
+
+    .ledger-footer-controls {
+      padding: 18px 20px;
+      border-top: 1px solid var(--asphalt);
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      background-color: var(--paper-2);
+    }
+
+    .car-input-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 12px;
+      align-items: end;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--asphalt);
+    }
+
+    .field-input {
+      width: 100%;
+      min-height: 40px;
+      padding: 8px 12px;
+      border: 1px solid var(--asphalt);
+      background-color: #FFFFFF;
+      color: var(--asphalt);
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+
+    .field-input::placeholder {
+      color: #77746D;
+    }
+
+    .btn-clear {
+      appearance: none;
+      background: transparent;
+      border: 1px solid var(--asphalt);
+      color: var(--asphalt);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      min-height: 40px;
+      padding: 0 14px;
+      cursor: pointer;
+    }
+
+    .btn-clear:hover {
+      background-color: var(--asphalt);
+      color: var(--paper);
+    }
+
+    .ledger-disclaimer {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      line-height: 1.5;
+      color: var(--steel);
+    }
+
+    /* Right side: Stamped Dark Job-Ticket Summary */
+    .ticket-col {
+      background-color: var(--asphalt);
+      color: var(--paper);
+      display: flex;
+      flex-direction: column;
+      padding: 24px;
+    }
+
+    .ticket-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px dashed #3F3F3F;
+    }
+
+    .ticket-id {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--steel-light);
+      text-transform: uppercase;
+    }
+
+    .ticket-id strong {
+      display: block;
+      font-size: 15px;
+      color: var(--paper);
+      margin-top: 2px;
+    }
+
+    .ticket-stamp {
+      border: 1px solid var(--crimson);
+      color: var(--crimson);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 5px 8px;
+      white-space: nowrap;
+    }
+
+    .ticket-class-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line-dark);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--steel-light);
+    }
+
+    .ticket-class-line strong {
+      color: var(--paper);
+    }
+
+    .ticket-items {
+      list-style: none;
+      margin: 0;
+      padding: 14px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 150px;
+      flex: 1;
+    }
+
+    .ticket-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.35;
+      color: var(--paper);
+    }
+
+    .ticket-item-name {
+      min-width: 0;
+    }
+
+    .ticket-item-code {
+      color: var(--crimson);
+      margin-right: 6px;
+      font-weight: 700;
+    }
+
+    .ticket-item-price {
+      white-space: nowrap;
+      font-weight: 700;
+    }
+
+    .ticket-empty {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--steel-light);
+      line-height: 1.5;
+      padding: 18px 0;
+    }
+
+    .ticket-total-box {
+      border-top: 1px dashed #3F3F3F;
+      border-bottom: 1px solid var(--line-dark);
+      padding: 18px 0;
+      margin-bottom: 20px;
+    }
+
+    .ticket-total-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--steel-light);
+      margin-bottom: 8px;
+    }
+
+    .ticket-total-value {
+      font-family: var(--font-display);
+      font-size: 52px;
+      font-weight: 700;
+      line-height: 0.95;
+      color: var(--paper);
+      letter-spacing: -0.01em;
+    }
+
+    .ticket-total-sub {
+      margin-top: 8px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--steel-light);
+    }
+
+    .ticket-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .ticket-actions .btn {
+      width: 100%;
+    }
+
+    .ticket-foot-meta {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line-dark);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--steel-light);
+      text-align: center;
+    }
+
+    /* ── 5. PARTS & WAREHOUSE ARCHIVE STRIP ── */
+    .archive-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      border-top: 1px solid var(--asphalt);
+      border-left: 1px solid var(--asphalt);
+    }
+
+    .archive-cell {
+      border-right: 1px solid var(--asphalt);
+      border-bottom: 1px solid var(--asphalt);
+      display: flex;
+      flex-direction: column;
+      background-color: var(--paper);
+    }
+
+    .archive-cell.cell-dark {
+      background-color: var(--asphalt);
+      color: var(--paper);
+    }
+
+    .archive-cell.cell-olive {
+      background-color: #DCD9CA;
+    }
+
+    .archive-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--asphalt);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .archive-cell.cell-dark .archive-head {
+      border-bottom-color: var(--line-dark);
+      color: var(--steel-light);
+    }
+
+    .archive-head .code {
+      color: var(--crimson);
+    }
+
+    .archive-img-wrap {
+      aspect-ratio: 4 / 3;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .archive-img-wrap img {
+      max-width: 200px;
+      max-height: 100%;
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .archive-img-wrap.cover-frame {
+      padding: 0;
+    }
+
+    .archive-img-wrap.cover-frame img {
+      max-width: 100%;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .archive-img-wrap img.blend-paper {
+      mix-blend-mode: multiply;
+      filter: contrast(1.06);
+    }
+
+    .archive-caption {
+      padding: 12px;
+      border-top: 1px solid var(--asphalt);
+      margin-top: auto;
+    }
+
+    .archive-cell.cell-dark .archive-caption {
+      border-top-color: var(--line-dark);
+    }
+
+    .archive-name {
+      margin: 0 0 4px;
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.05;
+      text-transform: uppercase;
+    }
+
+    .archive-note {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      line-height: 1.45;
+      color: var(--steel);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .archive-cell.cell-dark .archive-note {
+      color: var(--steel-light);
+    }
+
+    /* Raw Horizontal Brand Ledger */
+    .brand-ledger {
+      margin-top: 32px;
+      border: 1px solid var(--asphalt);
+      background-color: var(--paper-2);
+    }
+
+    .brand-ledger-head {
+      padding: 9px 16px;
+      border-bottom: 1px solid var(--asphalt);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--steel);
+    }
+
+    .brand-ledger-row {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+
+    .brand-cell {
+      padding: 18px 12px;
+      border-right: 1px solid var(--asphalt);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 4px;
+    }
+
+    .brand-cell:last-child {
+      border-right: 0;
+    }
+
+    .brand-cell strong {
+      font-family: var(--font-display);
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--asphalt);
+      line-height: 1;
+    }
+
+    .brand-cell span {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--steel);
+    }
+
+    /* ── 6. EXPOSED SERVICES MATRIX (ASPHALT) ── */
+    .services-matrix {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 1px solid var(--line-dark);
+      border-left: 1px solid var(--line-dark);
+    }
+
+    .service-cell {
+      border-right: 1px solid var(--line-dark);
+      border-bottom: 1px solid var(--line-dark);
+      padding: 28px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      background-color: var(--asphalt);
+      transition: background-color 0.15s ease;
+    }
+
+    .service-cell:hover {
+      background-color: var(--asphalt-2);
+    }
+
+    .service-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .service-idx {
+      color: var(--crimson);
+      font-weight: 700;
+    }
+
+    .service-price {
+      color: var(--paper);
+      font-weight: 700;
+    }
+
+    .service-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.02;
+      text-transform: uppercase;
+      color: var(--paper);
+    }
+
+    .service-desc {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.55;
+      color: #B7B4AC;
+    }
+
+    .service-tag {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--line-dark);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--steel-light);
+    }
+
+    /* ── 7. LOCATION & DISPATCH BAND (RAW PAPER) ── */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      border: 1px solid var(--asphalt);
+    }
+
+    .contact-left {
+      padding: 40px 36px;
+      background-color: var(--paper);
+      border-right: 1px solid var(--asphalt);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .address-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      margin-bottom: 10px;
+    }
+
+    .address-big {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 4.4vw, 3.8rem);
+      font-weight: 700;
+      line-height: 0.95;
+      text-transform: uppercase;
+      color: var(--asphalt);
+    }
+
+    .address-note {
+      margin: 14px 0 0;
+      max-width: 48ch;
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--steel);
+    }
+
+    .contact-facts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border-top: 1px solid var(--asphalt);
+      padding-top: 20px;
+      gap: 16px;
+    }
+
+    .fact-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--steel);
+      margin-bottom: 4px;
+    }
+
+    .fact-value {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--asphalt);
+    }
+
+    .contact-right {
+      padding: 40px 36px;
+      background-color: var(--asphalt);
+      color: var(--paper);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .dispatch-row {
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line-dark);
+    }
+
+    .dispatch-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      margin-bottom: 6px;
+    }
+
+    .dispatch-link {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 3.4vw, 3rem);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: 0.01em;
+      color: var(--paper);
+      display: inline-block;
+      transition: color 0.15s ease;
+    }
+
+    .dispatch-link:hover {
+      color: var(--crimson);
+    }
+
+    .dispatch-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* ── FOOTER ── */
+    .site-footer {
+      background-color: var(--asphalt);
+      color: var(--steel-light);
+      padding: 28px 0;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a:hover {
+      color: var(--paper);
+    }
+
+    /* ── 8. MOBILE FIXED BOTTOM BAR ── */
+    .mobile-bar {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 120;
+      height: 54px;
+      background-color: var(--asphalt);
+      border-top: 1px solid var(--line-dark);
+    }
+
+    .mobile-bar a {
+      flex: 1 1 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--paper);
+    }
+
+    .mobile-bar .mb-call {
+      background-color: var(--asphalt);
+      border-right: 1px solid var(--line-dark);
+    }
+
+    .mobile-bar .mb-wa {
+      background-color: var(--crimson);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1160px) {
+      .hero-grid {
+        grid-template-columns: minmax(0, 1.25fr) minmax(0, 360px);
+      }
+      .hero-main {
+        padding: 34px 28px 0;
+      }
+      .hero-specs {
+        margin-left: -28px;
+        margin-right: -28px;
+      }
+      .archive-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .brand-ledger-row {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .brand-cell {
+        border-bottom: 1px solid var(--asphalt);
+      }
+      .brand-cell:nth-child(3n) {
+        border-right: 0;
+      }
+      .brand-cell:nth-child(n+4) {
+        border-bottom: 0;
+      }
+      .services-matrix {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 960px) {
+      .site-nav {
+        display: none;
+      }
+      .header-inner {
+        grid-template-columns: 1fr auto;
+      }
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-main {
+        border-right: 0;
+        border-bottom: 1px solid var(--line-dark);
+      }
+      .hero-plates {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        padding: 20px;
+      }
+      .calc-layout {
+        grid-template-columns: 1fr;
+      }
+      .ledger-col {
+        border-right: 0;
+        border-bottom: 1px solid var(--asphalt);
+      }
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .contact-left {
+        border-right: 0;
+        border-bottom: 1px solid var(--asphalt);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .wrap {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+      .header-phone,
+      .brand-meta {
+        display: none;
+      }
+      .brand-block {
+        border-right: 0;
+        padding-right: 10px;
+      }
+      .brand-logo {
+        height: 30px;
+      }
+      .lang-switch {
+        border-right: 0;
+      }
+      .hero-grid {
+        border-left: 0;
+        border-right: 0;
+      }
+      .hero-main {
+        padding: 24px 16px 0;
+      }
+      .hero-title {
+        font-size: clamp(2.45rem, 11.5vw, 3.6rem);
+      }
+      .hero-lead {
+        font-size: 15px;
+      }
+      .hero-cta-row {
+        padding-bottom: 28px;
+      }
+      .hero-cta-row .btn {
+        width: 100%;
+      }
+      .hero-specs {
+        grid-template-columns: 1fr;
+        margin-left: -16px;
+        margin-right: -16px;
+      }
+      .hero-spec-cell {
+        border-right: 0;
+        border-bottom: 1px solid var(--line-dark);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 14px 16px;
+      }
+      .hero-spec-cell:last-child {
+        border-bottom: 0;
+      }
+      .hero-spec-idx {
+        margin-bottom: 0;
+      }
+      .hero-spec-val {
+        font-size: 26px;
+        margin-bottom: 0;
+      }
+      .hero-spec-label {
+        text-align: right;
+        flex: 1;
+      }
+      .hero-plates {
+        grid-template-columns: 1fr;
+        padding: 16px;
+      }
+      .section-pad {
+        padding-top: 48px;
+        padding-bottom: 48px;
+      }
+      .section-meta {
+        text-align: left;
+      }
+      .class-tabs {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .class-btn {
+        padding: 10px 4px;
+        font-size: 9.5px;
+        white-space: normal;
+        line-height: 1.25;
+        text-align: center;
+      }
+      .ledger-header-row {
+        display: none;
+      }
+      .ledger-row {
+        grid-template-columns: 36px minmax(0, 1fr) auto 32px;
+        gap: 10px;
+        padding: 12px 14px;
+      }
+      .row-base {
+        display: none;
+      }
+      .row-title {
+        font-size: 14px;
+      }
+      .row-calc {
+        font-size: 13px;
+        white-space: nowrap;
+      }
+      .ledger-toolbar,
+      .ledger-footer-controls {
+        padding: 14px;
+      }
+      .car-input-row {
+        grid-template-columns: 1fr;
+      }
+      .ticket-col {
+        padding: 20px 16px;
+      }
+      .ticket-total-value {
+        font-size: 44px;
+      }
+      .archive-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .archive-grid .archive-cell:last-child {
+        grid-column: 1 / -1;
+      }
+      .brand-ledger-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .brand-cell {
+        border-right: 1px solid var(--asphalt);
+        border-bottom: 1px solid var(--asphalt);
+      }
+      .brand-cell:nth-child(3n) {
+        border-right: 1px solid var(--asphalt);
+      }
+      .brand-cell:nth-child(2n) {
+        border-right: 0;
+      }
+      .brand-cell:nth-child(n+4) {
+        border-bottom: 1px solid var(--asphalt);
+      }
+      .brand-cell:nth-last-child(-n+2) {
+        border-bottom: 0;
+      }
+      .services-matrix {
+        grid-template-columns: 1fr;
+      }
+      .contact-left,
+      .contact-right {
+        padding: 26px 18px;
+      }
+      .contact-facts {
+        grid-template-columns: 1fr;
+      }
+      .dispatch-btns .btn {
+        width: 100%;
+      }
+      .site-footer {
+        padding-bottom: 80px;
+      }
+      .mobile-bar {
+        display: flex;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. TOP DEMO STRIP -->
+  <div class="demo-strip" role="note">
+    <div class="wrap demo-strip-inner">
+      <span data-i18n="demoLeft">DEMO KONCEPTS // MATRIKS — JŪRMALAS GATVE 16</span>
+      <span class="demo-strip-note" data-i18n="demoRight">ATJAUNINĀTAIS MAKETS · LV / RU</span>
+    </div>
+  </div>
+
+  <!-- 2. STICKY PIT-LANE HEADER -->
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="#top" class="brand-block" aria-label="MATRIKS">
+        <img src="./img/logo.png" alt="MATRIKS" class="brand-logo" width="173" height="80" fetchpriority="high" decoding="async" />
+        <div class="brand-meta">
+          <strong data-i18n="headerTag">IZPŪTĒJU SERVISS</strong>
+          <span>JŪRMALAS GATVE 16, RĪGA</span>
+        </div>
+      </a>
+
+      <nav class="site-nav" aria-label="Navigācija">
+        <a href="#calculator"><span class="nav-idx">01</span><span data-i18n="navCalc">KALKULATORS</span></a>
+        <a href="#archive"><span class="nav-idx">02</span><span data-i18n="navArchive">DETAĻAS</span></a>
+        <a href="#services"><span class="nav-idx">03</span><span data-i18n="navServices">PAKALPOJUMI</span></a>
+        <a href="#contact"><span class="nav-idx">04</span><span data-i18n="navContact">ADRESE</span></a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn" id="btn-lv" data-lang="lv" aria-pressed="true">LV</button>
+          <button type="button" class="lang-btn" id="btn-ru" data-lang="ru" aria-pressed="false">RU</button>
+        </div>
+        <a href="tel:+37120387828" class="header-phone tabular">+371 20387828</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 3. ASPHALT HERO BAND -->
+    <section class="hero">
+      <div class="wrap" style="padding-left:0; padding-right:0;">
+        <div class="hero-grid">
+          <div class="hero-main">
+            <div>
+              <div class="hero-docline">
+                <span data-i18n="heroDoc">DOC // MTRK-RIGA · JŪRMALAS GATVE 16</span>
+                <span class="accent-tag" data-i18n="heroDocRight">DIAGNOSTIKA: 0 EUR</span>
+              </div>
+
+              <div class="hero-title-wrap">
+                <h1 class="hero-title" id="hero-title">
+                  IZPLŪDES SISTĒMU<br />
+                  <span class="line-crimson">REMONTS &amp;</span><br />
+                  METINĀŠANA
+                </h1>
+                <p class="hero-lead" data-i18n="heroLead">
+                  Bezmaksas izplūdes sistēmas diagnostika Rīgā, Jūrmalas gatve 16. Gofru maiņa no 20 €, EURO-3/EURO-4 katalizatori, DPF, nestandarta un retro sistēmu izgatavošana uz BEND PACK iekārtas, vairumtirdzniecības noliktava.
+                </p>
+
+                <div class="hero-cta-row">
+                  <a href="#calculator" class="btn btn-crimson" data-i18n="heroCtaCalc">ATVĒRT KALKULATORU</a>
+                  <a href="https://wa.me/37126955591" class="btn btn-ghost-dark" target="_blank" rel="noopener noreferrer">WHATSAPP +371 26955591</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-specs">
+              <div class="hero-spec-cell">
+                <div class="hero-spec-idx">01</div>
+                <div class="hero-spec-val tabular">0 €</div>
+                <div class="hero-spec-label" data-i18n="spec01">BEZMAKSAS DIAGNOSTIKA</div>
+              </div>
+              <div class="hero-spec-cell">
+                <div class="hero-spec-idx">02</div>
+                <div class="hero-spec-val tabular">1+</div>
+                <div class="hero-spec-label" data-i18n="spec02">GADA GARANTIJA DARBAM</div>
+              </div>
+              <div class="hero-spec-cell">
+                <div class="hero-spec-idx">03</div>
+                <div class="hero-spec-val">USA</div>
+                <div class="hero-spec-label" data-i18n="spec03">BEND PACK LOKĪŠANA</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-plates">
+            <figure class="plate" style="margin:0 auto;">
+              <div class="plate-head">
+                <span class="fig-code">FIG. 01</span>
+                <span data-i18n="fig01Label">SERVISA FASĀDE</span>
+              </div>
+              <div class="plate-media">
+                <img src="./img/workshop.jpg" alt="MATRIKS izpūtēju servisa centrs, Jūrmalas gatve 16, Rīga" width="300" height="225" fetchpriority="high" decoding="async" />
+              </div>
+              <div class="plate-foot">
+                <span>JŪRMALAS GATVE 16</span>
+                <span data-i18n="fig01Foot">SERVISS</span>
+              </div>
+            </figure>
+
+            <figure class="plate" style="margin:0 auto;">
+              <div class="plate-head">
+                <span class="fig-code">FIG. 02</span>
+                <span data-i18n="fig02Label">NOLIKTAVA</span>
+              </div>
+              <div class="plate-media">
+                <img src="./img/warehouse.jpg" alt="MATRIKS izplūdes sistēmu detaļu noliktava" width="300" height="225" fetchpriority="high" decoding="async" />
+              </div>
+              <div class="plate-foot">
+                <span>POLMOSTROW · JMJ · AWG</span>
+                <span data-i18n="fig02Foot">NOLIKTAVA</span>
+              </div>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ticker Strip -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track" id="ticker-track"></div>
+    </div>
+
+    <!-- 4. WORK-ORDER LEDGER CALCULATOR (RAW PAPER BAND) -->
+    <section id="calculator" class="band-paper section-pad">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker" data-i18n="calcKicker">01 / DARBA UZDEVUMS</div>
+            <h2 class="section-title" data-i18n="calcTitle">TĀMES KALKULATORS</h2>
+          </div>
+          <div class="section-meta" data-i18n="calcMeta">
+            FORM. MTRK-01<br />
+            PUBLICĒTĀS BĀZES DARBA CENAS (NO €)
+          </div>
+        </div>
+
+        <div class="calc-layout">
+          <!-- Left: Ledger table -->
+          <div class="ledger-col">
+            <div class="ledger-toolbar">
+              <span class="toolbar-label" data-i18n="classLabel">AUTO KLASE / KOEFICIENTS</span>
+              <div class="class-tabs" role="group" aria-label="Vehicle class">
+                <button type="button" class="class-btn" data-mult="1" data-class-key="car" aria-pressed="true">VIEGLAIS 1.0×</button>
+                <button type="button" class="class-btn" data-mult="1.2" data-class-key="suv" aria-pressed="false">SUV 1.2×</button>
+                <button type="button" class="class-btn" data-mult="1.35" data-class-key="bus" aria-pressed="false">BUS 1.35×</button>
+              </div>
+            </div>
+
+            <div class="ledger-header-row" aria-hidden="true">
+              <span>NR.</span>
+              <span data-i18n="colOp">OPERĀCIJA</span>
+              <span class="col-right" data-i18n="colBase">BĀZE</span>
+              <span class="col-right" data-i18n="colCalc">APRĒĶINS</span>
+              <span class="col-center" data-i18n="colPick">IZVĒLE</span>
+            </div>
+
+            <div id="ledger-rows"></div>
+
+            <div class="ledger-footer-controls">
+              <div class="car-input-row">
+                <div class="field-group">
+                  <label class="field-label" for="car-note" data-i18n="carNoteLabel">AUTO MARKA, GADS, DZINĒJS (NEOBLIGĀTI)</label>
+                  <input id="car-note" type="text" class="field-input" maxlength="80" placeholder="Piem.: VW Golf 2012, 2.0 TDI" />
+                </div>
+                <button type="button" id="btn-clear" class="btn-clear" data-i18n="btnClear">NOTĪRĪT</button>
+              </div>
+              <p class="ledger-disclaimer" data-i18n="calcNote">
+                Cenas ir orientējošas darba minimālās likmes (bez detaļu cenas), balstītas uz matriks.lv publisko cenrādi. Galīgā summa tiek apstiprināta pēc bezmaksas diagnostikas Jūrmalas gatve 16.
+              </p>
+            </div>
+          </div>
+
+          <!-- Right: Stamped Dark Job-Ticket Summary -->
+          <aside class="ticket-col" aria-live="polite">
+            <div class="ticket-top">
+              <div class="ticket-id">
+                <span data-i18n="ticketOrderLabel">DARBA UZDEVUMS</span>
+                <strong class="tabular">NO. MTRK-016</strong>
+              </div>
+              <span class="ticket-stamp" data-i18n="ticketStamp">PIETEIKUMS</span>
+            </div>
+
+            <div class="ticket-class-line">
+              <span data-i18n="ticketClassLabel">KLASE</span>
+              <strong id="ticket-class-val" class="tabular">VIEGLAIS (1.0×)</strong>
+            </div>
+
+            <ul class="ticket-items" id="ticket-items"></ul>
+
+            <div class="ticket-total-box">
+              <div class="ticket-total-label">
+                <span data-i18n="ticketTotalLabel">ORIENTĒJOŠĀ DARBA SUMMA</span>
+                <span id="ticket-count" class="tabular">0 POZ.</span>
+              </div>
+              <div class="ticket-total-value tabular" id="ticket-total">NO 20 €</div>
+              <div class="ticket-total-sub" id="ticket-sub">BĀZES LIKME 1.0× · BEZ DETAĻĀM</div>
+            </div>
+
+            <div class="ticket-actions">
+              <a id="ticket-wa-btn" href="https://wa.me/37126955591" target="_blank" rel="noopener noreferrer" class="btn btn-crimson" data-i18n="ticketWaBtn">NOSŪTĪT UZ WHATSAPP</a>
+              <a href="tel:+37120387828" class="btn btn-ghost-dark" data-i18n="ticketCallBtn">ZVANĪT +371 20387828</a>
+            </div>
+
+            <div class="ticket-foot-meta" data-i18n="ticketFoot">DIAGNOSTIKA: 0 € // GARANTIJA: 1+ GADS</div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PARTS & WAREHOUSE ARCHIVE STRIP -->
+    <section id="archive" class="band-paper section-pad">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker" data-i18n="archKicker">02 / DETAĻU ARHĪVS</div>
+            <h2 class="section-title" data-i18n="archTitle">NOLIKTAVAS KOMPONENTES</h2>
+          </div>
+          <div class="section-meta" data-i18n="archMeta">
+            FOTOGALERIJA &amp; VAIRUMTIRDZNIECĪBA<br />
+            TIEŠI NO MATRIKS NOLIKTAVAS RĪGĀ
+          </div>
+        </div>
+
+        <div class="archive-grid">
+          <article class="archive-cell cell-dark">
+            <div class="archive-head">
+              <span class="code">MUF // 01</span>
+              <span>STEEL</span>
+            </div>
+            <div class="archive-img-wrap cover-frame">
+              <img src="./img/prod02.jpg" alt="Metināti tērauda klusinātāju korpusi" width="200" height="150" loading="lazy" decoding="async" />
+            </div>
+            <div class="archive-caption">
+              <h3 class="archive-name" data-i18n="p01Name">METINĀTIE KLUSINĀTĀJI</h3>
+              <p class="archive-note" data-i18n="p01Note">Universālie un nestandarta tērauda korpusi pārbūvei.</p>
+            </div>
+          </article>
+
+          <article class="archive-cell cell-dark">
+            <div class="archive-head">
+              <span class="code">FLM // 02</span>
+              <span>FLOW</span>
+            </div>
+            <div class="archive-img-wrap cover-frame">
+              <img src="./img/prod06.jpg" alt="Nerūsējošā tērauda liesmu slāpētāji" width="200" height="150" loading="lazy" decoding="async" />
+            </div>
+            <div class="archive-caption">
+              <h3 class="archive-name" data-i18n="p02Name">LIESMU SLĀPĒTĀJI</h3>
+              <p class="archive-note" data-i18n="p02Note">Dažādi garumi un diametri ar plūsmas virzienu.</p>
+            </div>
+          </article>
+
+          <article class="archive-cell cell-olive">
+            <div class="archive-head">
+              <span class="code">COR // 03</span>
+              <span>CUTAWAY</span>
+            </div>
+            <div class="archive-img-wrap cover-frame">
+              <img src="./img/prod04.jpg" alt="Katalizatora perforētā serde šķērsgriezumā" width="200" height="150" loading="lazy" decoding="async" />
+            </div>
+            <div class="archive-caption">
+              <h3 class="archive-name" data-i18n="p03Name">SERDES KONSTRUKCIJA</h3>
+              <p class="archive-note" data-i18n="p03Note">Perforētā iekšējā struktūra vienmērīgai plūsmai.</p>
+            </div>
+          </article>
+
+          <article class="archive-cell">
+            <div class="archive-head">
+              <span class="code">CAT // 04</span>
+              <span>EURO-3/4</span>
+            </div>
+            <div class="archive-img-wrap">
+              <img src="./img/prod03.jpg" alt="Universālais EURO-3/EURO-4 katalizators" class="blend-paper" width="200" height="174" loading="lazy" decoding="async" />
+            </div>
+            <div class="archive-caption">
+              <h3 class="archive-name" data-i18n="p04Name">KATALIZATORI</h3>
+              <p class="archive-note" data-i18n="p04Note">Universālie EURO-3 un EURO-4 risinājumi uz vietas.</p>
+            </div>
+          </article>
+
+          <article class="archive-cell">
+            <div class="archive-head">
+              <span class="code">SIL // 05</span>
+              <span>OEM FIT</span>
+            </div>
+            <div class="archive-img-wrap">
+              <img src="./img/prod05.jpg" alt="Klusinātāju sērija noliktavā" class="blend-paper" width="200" height="141" loading="lazy" decoding="async" />
+            </div>
+            <div class="archive-caption">
+              <h3 class="archive-name" data-i18n="p05Name">REZONATORI &amp; KLUSINĀTĀJI</h3>
+              <p class="archive-note" data-i18n="p05Note">Aluminizēti un nerūsējošā tērauda klusinātāji.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="brand-ledger">
+          <div class="brand-ledger-head" data-i18n="brandsHead">PIEGĀDĀTĀJI &amp; DARBNĪCAS IEKĀRTAS</div>
+          <div class="brand-ledger-row">
+            <div class="brand-cell">
+              <strong>POLMOSTROW</strong>
+              <span data-i18n="brPol">IZPLŪDES SISTĒMAS</span>
+            </div>
+            <div class="brand-cell">
+              <strong>JMJ</strong>
+              <span data-i18n="brJmj">KATALIZATORI &amp; DPF</span>
+            </div>
+            <div class="brand-cell">
+              <strong>AWG</strong>
+              <span data-i18n="brAwg">REZONATORI &amp; GOFRAS</span>
+            </div>
+            <div class="brand-cell">
+              <strong>KUMSUNG</strong>
+              <span>KOREA</span>
+            </div>
+            <div class="brand-cell">
+              <strong>FISCHER</strong>
+              <span data-i18n="brFis">BLĪVES &amp; STIPRINĀJUMI</span>
+            </div>
+            <div class="brand-cell">
+              <strong>BEND PACK</strong>
+              <span data-i18n="brBp">USA · CAURUĻU LOCĪTĀJS</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. EXPOSED SERVICES MATRIX (ASPHALT BAND) -->
+    <section id="services" class="band-dark section-pad">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker" data-i18n="srvKicker">03 / SERVISA SPEKTRS</div>
+            <h2 class="section-title" data-i18n="srvTitle">KO MĒS DARĀM</h2>
+          </div>
+          <div class="section-meta" data-i18n="srvMeta">
+            SERVISS · METINĀŠANA · NOLIKTAVA<br />
+            1+ GADA GARANTIJA DARBAM
+          </div>
+        </div>
+
+        <div class="services-matrix">
+          <article class="service-cell">
+            <div class="service-top">
+              <span class="service-idx">S-01</span>
+              <span class="service-price tabular" data-i18n="s01Price">0 €</span>
+            </div>
+            <h3 class="service-title" data-i18n="s01Title">BEZMAKSAS DIAGNOSTIKA</h3>
+            <p class="service-desc" data-i18n="s01Desc">Pilna izplūdes sistēmas vizuālā un hermētiskuma pārbaude uz pacēlāja pirms jebkura remonta. Precīza darba apjoma noteikšana bez slēptām izmaksām.</p>
+            <div class="service-tag" data-i18n="s01Tag">PĀRBAUDE · KONSULTĀCIJA · TĀME</div>
+          </article>
+
+          <article class="service-cell">
+            <div class="service-top">
+              <span class="service-idx">S-02</span>
+              <span class="service-price tabular" data-i18n="s02Price">NO 20 €</span>
+            </div>
+            <h3 class="service-title" data-i18n="s02Title">GOFRU &amp; METINĀŠANAS DARBI</h3>
+            <p class="service-desc" data-i18n="s02Desc">Izplūdes gofru nomaiņa, atloku un stiprinājumu remonts, korodējušu cauruļu posmu pārmetināšana un blīvju nomaiņa ar FISCHER detaļām.</p>
+            <div class="service-tag" data-i18n="s02Tag">GOFRAS · ATLOKI · BLĪVES</div>
+          </article>
+
+          <article class="service-cell">
+            <div class="service-top">
+              <span class="service-idx">S-03</span>
+              <span class="service-price tabular" data-i18n="s03Price">NO 20 € / 30 €</span>
+            </div>
+            <h3 class="service-title" data-i18n="s03Title">KATALIZATORI &amp; DPF FILTRI</h3>
+            <p class="service-desc" data-i18n="s03Desc">EURO-3 un EURO-4 universālo katalizatoru uzstādīšana zem grīdas vai kolektora, kā arī kvēpu filtru (DPF) noņemšana un montāža.</p>
+            <div class="service-tag" data-i18n="s03Tag">JMJ · EURO-3 · EURO-4 · DPF</div>
+          </article>
+
+          <article class="service-cell">
+            <div class="service-top">
+              <span class="service-idx">S-04</span>
+              <span class="service-price">BEND PACK</span>
+            </div>
+            <h3 class="service-title" data-i18n="s04Title">NESTANDARTA &amp; RETRO SISTĒMAS</h3>
+            <p class="service-desc" data-i18n="s04Desc">Individuālu izplūdes sistēmu izgatavošana un cauruļu locīšana uz amerikāņu BEND PACK iekārtas nestandarta projektiem un retro automašīnām.</p>
+            <div class="service-tag" data-i18n="s04Tag">CAURUĻU LOCĪŠANA · CUSTOM · RETRO</div>
+          </article>
+
+          <article class="service-cell">
+            <div class="service-top">
+              <span class="service-idx">S-05</span>
+              <span class="service-price" data-i18n="s05Price">NOLIKTAVA</span>
+            </div>
+            <h3 class="service-title" data-i18n="s05Title">VAIRUMTIRDZNIECĪBA &amp; MAZUMTIRDZNIECĪBA</h3>
+            <p class="service-desc" data-i18n="s05Desc">Plaša detaļu noliktava uz vietas: POLMOSTROW, JMJ, AWG, KUMSUNG (Korea) un FISCHER klusinātāji, rezonatori, katalizatori un montāžas elementi.</p>
+            <div class="service-tag" data-i18n="s05Tag">SERVISIEM &amp; PRIVĀTPERSONĀM</div>
+          </article>
+
+          <article class="service-cell">
+            <div class="service-top">
+              <span class="service-idx">S-06</span>
+              <span class="service-price tabular" data-i18n="s06Price">1+ GADS</span>
+            </div>
+            <h3 class="service-title" data-i18n="s06Title">GARANTIJA &amp; ATBALSTS</h3>
+            <p class="service-desc" data-i18n="s06Desc">Paveiktajam darbam tiek nodrošināta vismaz 1 gada garantija. Godīga komunikācija un profesionāls tehniskais atbalsts pēc remonta.</p>
+            <div class="service-tag" data-i18n="s06Tag">GARANTIJA · KVALITĀTES KONTROLE</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. LOCATION & CONTACT BAND -->
+    <section id="contact" class="band-paper section-pad">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker" data-i18n="cntKicker">04 / ADRESE &amp; SAZIŅA</div>
+            <h2 class="section-title" data-i18n="cntTitle">PIEZVANIET VAI ATBRAUCIET</h2>
+          </div>
+          <div class="section-meta" data-i18n="cntMeta">
+            SERVISA CENTRS «MATRIKS»<br />
+            JŪRMALAS GATVE 16, RĪGA
+          </div>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-left">
+            <div>
+              <div class="address-kicker" data-i18n="addrKicker">DARBNĪCAS &amp; NOLIKTAVAS ADRESE</div>
+              <h3 class="address-big">JŪRMALAS GATVE 16<br />RĪGA, LATVIJA</h3>
+              <p class="address-note" data-i18n="addrNote">
+                Atrodamies Rīgā, Jūrmalas gatve 16. Ieeja pie izkārtnes «IZPŪTĒJU SERVISA CENTRS». Pirms braukšanas ērtāk nosūtīt auto datus vai aprēķinu uz WhatsApp.
+              </p>
+            </div>
+
+            <div>
+              <a href="https://maps.google.com/?q=Jūrmalas+gatve+16,+Rīga,+Latvija" target="_blank" rel="noopener noreferrer" class="btn btn-ghost-light" data-i18n="mapsBtn">ATVĒRT GOOGLE MAPS -&gt;</a>
+            </div>
+
+            <div class="contact-facts">
+              <div>
+                <div class="fact-label" data-i18n="fact01Label">UZŅĒMUMS</div>
+                <div class="fact-value">«MATRIKS»</div>
+              </div>
+              <div>
+                <div class="fact-label" data-i18n="fact02Label">GARANTIJA</div>
+                <div class="fact-value" data-i18n="fact02Val">1+ GADS DARBAM</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-right">
+            <div class="dispatch-row">
+              <div class="dispatch-label" data-i18n="phoneLabel">TĀLRUNIS (PIERAKSTS &amp; KONSULTĀCIJA)</div>
+              <a href="tel:+37120387828" class="dispatch-link tabular">+371 20387828</a>
+            </div>
+
+            <div class="dispatch-row" style="border-bottom:0; padding-bottom:0;">
+              <div class="dispatch-label" data-i18n="waLabel">WHATSAPP (TĀME &amp; FOTO)</div>
+              <a id="contact-wa-link" href="https://wa.me/37126955591" target="_blank" rel="noopener noreferrer" class="dispatch-link tabular">+371 26955591</a>
+            </div>
+
+            <div class="dispatch-btns">
+              <a id="contact-wa-btn" href="https://wa.me/37126955591" target="_blank" rel="noopener noreferrer" class="btn btn-crimson" data-i18n="contactWaBtn">RAKSTĪT WHATSAPP</a>
+              <a href="tel:+37120387828" class="btn btn-ghost-dark" data-i18n="contactCallBtn">ZVANĪT TAGAD</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>© «MATRIKS» — JŪRMALAS GATVE 16, RĪGA, LATVIJA</span>
+      <div class="footer-links">
+        <a href="tel:+37120387828" class="tabular">+371 20387828</a>
+        <a href="https://wa.me/37126955591" target="_blank" rel="noopener noreferrer" class="tabular">WHATSAPP +371 26955591</a>
+        <span data-i18n="footerDemo">DEMO MAKETS</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 8. MOBILE FIXED BOTTOM ACTION BAR -->
+  <div class="mobile-bar" role="navigation" aria-label="Ātrā saziņa">
+    <a href="tel:+37120387828" class="mb-call" data-i18n="mbCall">ZVANĪT</a>
+    <a id="mobile-wa-btn" href="https://wa.me/37126955591" target="_blank" rel="noopener noreferrer" class="mb-wa">WHATSAPP</a>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var WA_NUMBER = '37126955591';
+
+      var SERVICES = [
+        {
+          id: '01',
+          base: 0,
+          fixedFree: true,
+          lv: 'Izplūdes sistēmas diagnostika',
+          lvSub: 'PĀRBAUDE UZ PACĒLĀJA',
+          ru: 'Диагностика выхлопной системы',
+          ruSub: 'ОСМОТР НА ПОДЪЁМНИКЕ'
+        },
+        {
+          id: '02',
+          base: 20,
+          lv: 'Gofru maiņa',
+          lvSub: 'METINĀŠANAS DARBI',
+          ru: 'Замена гофры',
+          ruSub: 'СВАРОЧНЫЕ РАБОТЫ'
+        },
+        {
+          id: '03',
+          base: 20,
+          lv: 'Katalizators zem grīdas',
+          lvSub: 'EURO-3 / EURO-4 UZSTĀDĪŠANA',
+          ru: 'Катализатор под днищем',
+          ruSub: 'УСТАНОВКА EURO-3 / EURO-4'
+        },
+        {
+          id: '04',
+          base: 30,
+          lv: 'Kvēpu filtra (DPF) maiņa',
+          lvSub: 'NOŅEMŠANA / UZSTĀDĪŠANA',
+          ru: 'Снятие/установка DPF',
+          ruSub: 'САЖЕВЫЙ ФИЛЬТР'
+        },
+        {
+          id: '05',
+          base: 35,
+          lv: 'Pieņemšanas caurule',
+          lvSub: 'DOWNPIPE NOŅEMŠANA / MONTĀŽA',
+          ru: 'Приёмная труба',
+          ruSub: 'СНЯТИЕ / УСТАНОВКА DOWNPIPE'
+        },
+        {
+          id: '06',
+          base: 50,
+          lv: 'Katalizators zem kolektora',
+          lvSub: 'SAREŽĢĪTĀ PIEKĻUVE',
+          ru: 'Катализатор под коллектором',
+          ruSub: 'СЛОЖНЫЙ ДОСТУП'
+        },
+        {
+          id: '07',
+          base: 60,
+          lv: 'Izplūdes kolektors',
+          lvSub: 'NOŅEMŠANA / UZSTĀDĪŠANA',
+          ru: 'Выпускной коллектор',
+          ruSub: 'СНЯТИЕ / УСТАНОВКА'
+        }
+      ];
+
+      var CLASSES = {
+        car: { mult: 1.0, lv: 'VIEGLAIS', ru: 'ЛЕГКОВОЙ' },
+        suv: { mult: 1.2, lv: 'SUV', ru: 'SUV' },
+        bus: { mult: 1.35, lv: 'BUS', ru: 'БУС' }
+      };
+
+      var COPY = {
+        lv: {
+          pageTitle: 'MATRIKS — Izplūdes sistēmu servisa centrs | Jūrmalas gatve 16, Rīga',
+          demoLeft: 'DEMO KONCEPTS // MATRIKS — JŪRMALAS GATVE 16',
+          demoRight: 'ATJAUNINĀTAIS MAKETS · LV / RU',
+          headerTag: 'IZPŪTĒJU SERVISS',
+          navCalc: 'KALKULATORS',
+          navArchive: 'DETAĻAS',
+          navServices: 'PAKALPOJUMI',
+          navContact: 'ADRESE',
+          heroDoc: 'DOC // MTRK-RIGA · JŪRMALAS GATVE 16',
+          heroDocRight: 'DIAGNOSTIKA: 0 EUR',
+          heroTitleHtml: 'IZPLŪDES SISTĒMU<br /><span class="line-crimson">REMONTS &amp;</span><br />METINĀŠANA',
+          heroLead: 'Bezmaksas izplūdes sistēmas diagnostika Rīgā, Jūrmalas gatve 16. Gofru maiņa no 20 €, EURO-3/EURO-4 katalizatori, DPF, nestandarta un retro sistēmu izgatavošana uz BEND PACK iekārtas, vairumtirdzniecības noliktava.',
+          heroCtaCalc: 'ATVĒRT KALKULATORU',
+          spec01: 'BEZMAKSAS DIAGNOSTIKA',
+          spec02: 'GADA GARANTIJA DARBAM',
+          spec03: 'BEND PACK LOKĪŠANA',
+          fig01Label: 'SERVISA FASĀDE',
+          fig01Foot: 'SERVISS',
+          fig02Label: 'NOLIKTAVA',
+          fig02Foot: 'NOLIKTAVA',
+          ticker: [
+            'DIAGNOSTIKA: 0 EUR',
+            'GARANTIJA: 1+ GADS',
+            'BEND PACK (USA)',
+            'WHOLESALE NOLIKTAVA',
+            'POLMOSTROW · JMJ · AWG · KUMSUNG · FISCHER',
+            'JŪRMALAS GATVE 16, RĪGA'
+          ],
+          calcKicker: '01 / DARBA UZDEVUMS',
+          calcTitle: 'TĀMES KALKULATORS',
+          calcMeta: 'FORM. MTRK-01<br />PUBLICĒTĀS BĀZES DARBA CENAS (NO €)',
+          classLabel: 'AUTO KLASE / KOEFICIENTS',
+          colOp: 'OPERĀCIJA',
+          colBase: 'BĀZE',
+          colCalc: 'APRĒĶINS',
+          colPick: 'IZVĒLE',
+          carNoteLabel: 'AUTO MARKA, GADS, DZINĒJS (NEOBLIGĀTI)',
+          carNotePh: 'Piem.: VW Golf 2012, 2.0 TDI',
+          btnClear: 'NOTĪRĪT',
+          calcNote: 'Cenas ir orientējošas darba minimālās likmes (bez detaļu cenas), balstītas uz matriks.lv publisko cenrādi. Galīgā summa tiek apstiprināta pēc bezmaksas diagnostikas Jūrmalas gatve 16.',
+          ticketOrderLabel: 'DARBA UZDEVUMS',
+          ticketStamp: 'PIETEIKUMS',
+          ticketClassLabel: 'KLASE',
+          ticketTotalLabel: 'ORIENTĒJOŠĀ DARBA SUMMA',
+          ticketPos: 'POZ.',
+          ticketEmpty: 'Atzīmējiet vienu vai vairākas operācijas sarakstā, lai izveidotu darba uzdevumu WhatsApp.',
+          ticketWaBtn: 'NOSŪTĪT UZ WHATSAPP',
+          ticketCallBtn: 'ZVANĪT +371 20387828',
+          ticketFoot: 'DIAGNOSTIKA: 0 € // GARANTIJA: 1+ GADS',
+          freeWord: 'BEZMAKSAS',
+          fromPrefix: 'no ',
+          fromPrefixUpper: 'NO ',
+          noSelectionTotal: '— €',
+          subBase: 'BĀZES LIKME',
+          subParts: 'BEZ DETAĻĀM',
+          archKicker: '02 / DETAĻU ARHĪVS',
+          archTitle: 'NOLIKTAVAS KOMPONENTES',
+          archMeta: 'FOTOGALERIJA &amp; VAIRUMTIRDZNIECĪBA<br />TIEŠI NO MATRIKS NOLIKTAVAS RĪGĀ',
+          p01Name: 'METINĀTIE KLUSINĀTĀJI',
+          p01Note: 'Universālie un nestandarta tērauda korpusi pārbūvei.',
+          p02Name: 'LIESMU SLĀPĒTĀJI',
+          p02Note: 'Dažādi garumi un diametri ar plūsmas virzienu.',
+          p03Name: 'SERDES KONSTRUKCIJA',
+          p03Note: 'Perforētā iekšējā struktūra vienmērīgai plūsmai.',
+          p04Name: 'KATALIZATORI',
+          p04Note: 'Universālie EURO-3 un EURO-4 risinājumi uz vietas.',
+          p05Name: 'REZONATORI & KLUSINĀTĀJI',
+          p05Note: 'Aluminizēti un nerūsējošā tērauda klusinātāji.',
+          brandsHead: 'PIEGĀDĀTĀJI & DARBNĪCAS IEKĀRTAS',
+          brPol: 'IZPLŪDES SISTĒMAS',
+          brJmj: 'KATALIZATORI & DPF',
+          brAwg: 'REZONATORI & GOFRAS',
+          brFis: 'BLĪVES & STIPRINĀJUMI',
+          brBp: 'USA · CAURUĻU LOCĪTĀJS',
+          srvKicker: '03 / SERVISA SPEKTRS',
+          srvTitle: 'KO MĒS DARĀM',
+          srvMeta: 'SERVISS · METINĀŠANA · NOLIKTAVA<br />1+ GADA GARANTIJA DARBAM',
+          s01Price: '0 €',
+          s01Title: 'BEZMAKSAS DIAGNOSTIKA',
+          s01Desc: 'Pilna izplūdes sistēmas vizuālā un hermētiskuma pārbaude uz pacēlāja pirms jebkura remonta. Precīza darba apjoma noteikšana bez slēptām izmaksām.',
+          s01Tag: 'PĀRBAUDE · KONSULTĀCIJA · TĀME',
+          s02Price: 'NO 20 €',
+          s02Title: 'GOFRU & METINĀŠANAS DARBI',
+          s02Desc: 'Izplūdes gofru nomaiņa, atloku un stiprinājumu remonts, korodējušu cauruļu posmu pārmetināšana un blīvju nomaiņa ar FISCHER detaļām.',
+          s02Tag: 'GOFRAS · ATLOKI · BLĪVES',
+          s03Price: 'NO 20 € / 30 €',
+          s03Title: 'KATALIZATORI & DPF FILTRI',
+          s03Desc: 'EURO-3 un EURO-4 universālo katalizatoru uzstādīšana zem grīdas vai kolektora, kā arī kvēpu filtru (DPF) noņemšana un montāža.',
+          s03Tag: 'JMJ · EURO-3 · EURO-4 · DPF',
+          s04Title: 'NESTANDARTA & RETRO SISTĒMAS',
+          s04Desc: 'Individuālu izplūdes sistēmu izgatavošana un cauruļu locīšana uz amerikāņu BEND PACK iekārtas nestandarta projektiem un retro automašīnām.',
+          s04Tag: 'CAURUĻU LOCĪŠANA · CUSTOM · RETRO',
+          s05Price: 'NOLIKTAVA',
+          s05Title: 'VAIRUMTIRDZNIECĪBA & MAZUMTIRDZNIECĪBA',
+          s05Desc: 'Plaša detaļu noliktava uz vietas: POLMOSTROW, JMJ, AWG, KUMSUNG (Korea) un FISCHER klusinātāji, rezonatori, katalizatori un montāžas elementi.',
+          s05Tag: 'SERVISIEM & PRIVĀTPERSONĀM',
+          s06Price: '1+ GADS',
+          s06Title: 'GARANTIJA & ATBALSTS',
+          s06Desc: 'Paveiktajam darbam tiek nodrošināta vismaz 1 gada garantija. Godīga komunikācija un profesionāls tehniskais atbalsts pēc remonta.',
+          s06Tag: 'GARANTIJA · KVALITĀTES KONTROLE',
+          cntKicker: '04 / ADRESE & SAZIŅA',
+          cntTitle: 'PIEZVANIET VAI ATBRAUCIET',
+          cntMeta: 'SERVISA CENTRS «MATRIKS»<br />JŪRMALAS GATVE 16, RĪGA',
+          addrKicker: 'DARBNĪCAS & NOLIKTAVAS ADRESE',
+          addrNote: 'Atrodamies Rīgā, Jūrmalas gatve 16. Ieeja pie izkārtnes «IZPŪTĒJU SERVISA CENTRS». Pirms braukšanas ērtāk nosūtīt auto datus vai aprēķinu uz WhatsApp.',
+          mapsBtn: 'ATVĒRT GOOGLE MAPS ->',
+          fact01Label: 'UZŅĒMUMS',
+          fact02Label: 'GARANTIJA',
+          fact02Val: '1+ GADS DARBAM',
+          phoneLabel: 'TĀLRUNIS (PIERAKSTS & KONSULTĀCIJA)',
+          waLabel: 'WHATSAPP (TĀME & FOTO)',
+          contactWaBtn: 'RAKSTĪT WHATSAPP',
+          contactCallBtn: 'ZVANĪT TAGAD',
+          footerDemo: 'DEMO MAKETS',
+          mbCall: 'ZVANĪT',
+          waHeader: 'Labdien, MATRIKS! Vēlos pieteikt darba aprēķinu (Jūrmalas gatve 16):',
+          waClass: 'Auto klase',
+          waCar: 'Auto',
+          waTotal: 'Orientējošā darba summa (bez detaļām)',
+          waEmpty: 'Labdien, MATRIKS! Vēlos pieteikties bezmaksas izplūdes sistēmas diagnostikai (Jūrmalas gatve 16).'
+        },
+        ru: {
+          pageTitle: 'MATRIKS — Сервис-центр выхлопных систем | Jūrmalas gatve 16, Рига',
+          demoLeft: 'ДЕМО-КОНЦЕПТ // MATRIKS — JŪRMALAS GATVE 16',
+          demoRight: 'ОБНОВЛЁННЫЙ МАКЕТ · LV / RU',
+          headerTag: 'СЕРВИС ВЫХЛОПА',
+          navCalc: 'КАЛЬКУЛЯТОР',
+          navArchive: 'ДЕТАЛИ',
+          navServices: 'УСЛУГИ',
+          navContact: 'АДРЕС',
+          heroDoc: 'DOC // MTRK-RIGA · JŪRMALAS GATVE 16',
+          heroDocRight: 'ДИАГНОСТИКА: 0 EUR',
+          heroTitleHtml: 'РЕМОНТ И СВАРКА<br /><span class="line-crimson">ВЫХЛОПНЫХ</span><br />СИСТЕМ',
+          heroLead: 'Бесплатная диагностика выхлопной системы в Риге, Jūrmalas gatve 16. Замена гофры от 20 €, катализаторы EURO-3/EURO-4, DPF, нестандартный и ретро-выхлоп на станке BEND PACK, оптовый склад.',
+          heroCtaCalc: 'ОТКРЫТЬ КАЛЬКУЛЯТОР',
+          spec01: 'БЕСПЛАТНАЯ ДИАГНОСТИКА',
+          spec02: 'ГОД ГАРАНТИИ НА РАБОТЫ',
+          spec03: 'ГИБКА ТРУБ BEND PACK',
+          fig01Label: 'ФАСАД СЕРВИСА',
+          fig01Foot: 'СЕРВИС',
+          fig02Label: 'СКЛАД ДЕТАЛЕЙ',
+          fig02Foot: 'СКЛАД',
+          ticker: [
+            'ДИАГНОСТИКА: 0 EUR',
+            'ГАРАНТИЯ: 1+ ГОД',
+            'BEND PACK (USA)',
+            'ОПТОВЫЙ СКЛАД',
+            'POLMOSTROW · JMJ · AWG · KUMSUNG · FISCHER',
+            'JŪRMALAS GATVE 16, RĪGA'
+          ],
+          calcKicker: '01 / ЗАКАЗ-НАРЯД',
+          calcTitle: 'РАСЧЁТ СТОИМОСТИ РАБОТ',
+          calcMeta: 'FORM. MTRK-01<br />БАЗОВЫЕ ЦЕНЫ РАБОТ С САЙТА (ОТ €)',
+          classLabel: 'КЛАСС АВТО / КОЭФФИЦИЕНТ',
+          colOp: 'ОПЕРАЦИЯ',
+          colBase: 'БАЗА',
+          colCalc: 'РАСЧЁТ',
+          colPick: 'ВЫБОР',
+          carNoteLabel: 'МАРКА, ГОД, ДВИГАТЕЛЬ (НЕОБЯЗАТЕЛЬНО)',
+          carNotePh: 'Напр.: VW Golf 2012, 2.0 TDI',
+          btnClear: 'СБРОСИТЬ',
+          calcNote: 'Цены указаны как минимальная ориентировочная стоимость работ (без запчастей) по данным matriks.lv. Итог подтверждается после бесплатной диагностики на Jūrmalas gatve 16.',
+          ticketOrderLabel: 'ЗАКАЗ-НАРЯД',
+          ticketStamp: 'ЗАЯВКА',
+          ticketClassLabel: 'КЛАСС',
+          ticketTotalLabel: 'ОРИЕНТИРОВОЧНАЯ СУММА РАБОТ',
+          ticketPos: 'ПОЗ.',
+          ticketEmpty: 'Отметьте одну или несколько работ в списке, чтобы сформировать заявку для WhatsApp.',
+          ticketWaBtn: 'ОТПРАВИТЬ В WHATSAPP',
+          ticketCallBtn: 'ПОЗВОНИТЬ +371 20387828',
+          ticketFoot: 'ДИАГНОСТИКА: 0 € // ГАРАНТИЯ: 1+ ГОД',
+          freeWord: 'БЕСПЛАТНО',
+          fromPrefix: 'от ',
+          fromPrefixUpper: 'ОТ ',
+          noSelectionTotal: '— €',
+          subBase: 'КОЭФФ.',
+          subParts: 'БЕЗ ЗАПЧАСТЕЙ',
+          archKicker: '02 / АРХИВ ДЕТАЛЕЙ',
+          archTitle: 'СКЛАД КОМПЛЕКТУЮЩИХ',
+          archMeta: 'ФОТОГАЛЕРЕЯ И ОПТ<br />ПРЯМО СО СКЛАДА MATRIKS В РИГЕ',
+          p01Name: 'СВАРНЫЕ ГЛУШИТЕЛИ',
+          p01Note: 'Универсальные и нестандартные стальные корпуса под переделку.',
+          p02Name: 'ПЛАМЕГАСИТЕЛИ',
+          p02Note: 'Разные длины и диаметры с направлением потока.',
+          p03Name: 'КОНСТРУКЦИЯ СЕРДЦЕВИНЫ',
+          p03Note: 'Перфорированная внутренняя часть для ровного потока.',
+          p04Name: 'КАТАЛИЗАТОРЫ',
+          p04Note: 'Универсальные решения EURO-3 и EURO-4 в наличии.',
+          p05Name: 'РЕЗОНАТОРЫ И ГЛУШИТЕЛИ',
+          p05Note: 'Алюминизированные и нержавеющие глушители.',
+          brandsHead: 'ПОСТАВЩИКИ И ОБОРУДОВАНИЕ',
+          brPol: 'ВЫХЛОПНЫЕ СИСТЕМЫ',
+          brJmj: 'КАТАЛИЗАТОРЫ И DPF',
+          brAwg: 'РЕЗОНАТОРЫ И ГОФРЫ',
+          brFis: 'ПРОКЛАДКИ И КРЕПЁЖ',
+          brBp: 'USA · ТРУБОГИБ',
+          srvKicker: '03 / СПЕКТР УСЛУГ',
+          srvTitle: 'ВИДЫ РАБОТ',
+          srvMeta: 'СЕРВИС · СВАРКА · СКЛАД<br />ГАРАНТИЯ НА РАБОТЫ 1+ ГОД',
+          s01Price: '0 €',
+          s01Title: 'БЕСПЛАТНАЯ ДИАГНОСТИКА',
+          s01Desc: 'Полный визуальный осмотр и проверка герметичности выхлопа на подъёмнике перед ремонтом. Понятный объём работ без скрытых доплат.',
+          s01Tag: 'ОСМОТР · КОНСУЛЬТАЦИЯ · СМЕТА',
+          s02Price: 'ОТ 20 €',
+          s02Title: 'ГОФРЫ И СВАРОЧНЫЕ РАБОТЫ',
+          s02Desc: 'Замена гофр, ремонт фланцев и креплений, переварка прогоревших участков труб и замена прокладок с комплектующими FISCHER.',
+          s02Tag: 'ГОФРЫ · ФЛАНЦЫ · ПРОКЛАДКИ',
+          s03Price: 'ОТ 20 € / 30 €',
+          s03Title: 'КАТАЛИЗАТОРЫ И DPF',
+          s03Desc: 'Установка универсальных катализаторов EURO-3 и EURO-4 под днищем или под коллектором, снятие и установка сажевых фильтров (DPF).',
+          s03Tag: 'JMJ · EURO-3 · EURO-4 · DPF',
+          s04Title: 'НЕСТАНДАРТНЫЕ И РЕТРО-СИСТЕМЫ',
+          s04Desc: 'Изготовление индивидуальных выхлопных систем и гибка труб на американском оборудовании BEND PACK для спецпроектов и ретро-автомобилей.',
+          s04Tag: 'ГИБКА ТРУБ · CUSTOM · РЕТРО',
+          s05Price: 'СКЛАД',
+          s05Title: 'ОПТОВАЯ И РОЗНИЧНАЯ ТОРГОВЛЯ',
+          s05Desc: 'Крупный склад в наличии: POLMOSTROW, JMJ, AWG, KUMSUNG (Korea) и FISCHER — глушители, резонаторы, катализаторы и крепёж.',
+          s05Tag: 'СЕРВИСАМ И ЧАСТНЫМ КЛИЕНТАМ',
+          s06Price: '1+ ГОД',
+          s06Title: 'ГАРАНТИЯ И ПОДДЕРЖКА',
+          s06Desc: 'На выполненные работы предоставляется гарантия не менее 1 года. Честное согласование и техническая поддержка после ремонта.',
+          s06Tag: 'ГАРАНТИЯ · КОНТРОЛЬ КАЧЕСТВА',
+          cntKicker: '04 / АДРЕС И СВЯЗЬ',
+          cntTitle: 'ПОЗВОНИТЕ ИЛИ ПРИЕЗЖАЙТЕ',
+          cntMeta: 'СЕРВИС-ЦЕНТР «MATRIKS»<br />JŪRMALAS GATVE 16, РИГА',
+          addrKicker: 'АДРЕС МАСТЕРСКОЙ И СКЛАДА',
+          addrNote: 'Мы находимся в Риге по адресу Jūrmalas gatve 16. Въезд у вывески «IZPŪTĒJU SERVISA CENTRS». Перед визитом удобно отправить расчёт в WhatsApp.',
+          mapsBtn: 'ОТКРЫТЬ GOOGLE MAPS ->',
+          fact01Label: 'КОМПАНИЯ',
+          fact02Label: 'ГАРАНТИЯ',
+          fact02Val: '1+ ГОД НА РАБОТЫ',
+          phoneLabel: 'ТЕЛЕФОН (ЗАПИСЬ И КОНСУЛЬТАЦИЯ)',
+          waLabel: 'WHATSAPP (РАСЧЁТ И ФОТО)',
+          contactWaBtn: 'НАПИСАТЬ В WHATSAPP',
+          contactCallBtn: 'ПОЗВОНИТЬ СЕЙЧАС',
+          footerDemo: 'ДЕМО-МАКЕТ',
+          mbCall: 'ПОЗВОНИТЬ',
+          waHeader: 'Здравствуйте, MATRIKS! Хочу уточнить стоимость работ (Jūrmalas gatve 16):',
+          waClass: 'Класс авто',
+          waCar: 'Авто',
+          waTotal: 'Ориентировочная сумма работ (без запчастей)',
+          waEmpty: 'Здравствуйте, MATRIKS! Хочу записаться на бесплатную диагностику выхлопной системы (Jūrmalas gatve 16).'
+        }
+      };
+
+      var state = {
+        lang: 'lv',
+        classKey: 'car',
+        selected: { '01': true, '02': true },
+        carNote: ''
+      };
+
+      function scaledPrice(svc, mult) {
+        if (svc.fixedFree) return 0;
+        return Math.round(svc.base * mult);
+      }
+
+      function renderTicker() {
+        var t = COPY[state.lang].ticker;
+        var html = '';
+        for (var repeat = 0; repeat < 2; repeat++) {
+          for (var i = 0; i < t.length; i++) {
+            var cls = repeat === 1 ? 'ticker-item dup' : 'ticker-item';
+            html += '<span class="' + cls + '"><span>' + t[i] + '</span><span class="ticker-sep">//</span></span>';
+          }
+        }
+        document.getElementById('ticker-track').innerHTML = html;
+      }
+
+      function renderClassTabs() {
+        var btns = document.querySelectorAll('.class-btn');
+        btns.forEach(function (btn) {
+          var key = btn.getAttribute('data-class-key');
+          var cfg = CLASSES[key];
+          var label = state.lang === 'lv' ? cfg.lv : cfg.ru;
+          btn.textContent = label + ' ' + cfg.mult.toFixed(cfg.mult === 1.35 ? 2 : 1) + '×';
+          btn.setAttribute('aria-pressed', state.classKey === key ? 'true' : 'false');
+        });
+      }
+
+      function renderLedger() {
+        var c = COPY[state.lang];
+        var mult = CLASSES[state.classKey].mult;
+        var container = document.getElementById('ledger-rows');
+        container.innerHTML = '';
+
+        SERVICES.forEach(function (svc) {
+          var checked = !!state.selected[svc.id];
+          var calc = scaledPrice(svc, mult);
+          var baseStr = svc.fixedFree ? '0 €' : c.fromPrefix + svc.base + ' €';
+          var calcStr = svc.fixedFree ? c.freeWord : c.fromPrefix + calc + ' €';
+          var title = state.lang === 'lv' ? svc.lv : svc.ru;
+          var sub = state.lang === 'lv' ? svc.lvSub : svc.ruSub;
+
+          var row = document.createElement('label');
+          row.className = 'ledger-row' + (checked ? ' is-selected' : '');
+          row.setAttribute('data-service-id', svc.id);
+
+          row.innerHTML =
+            '<span class="row-code tabular">' + svc.id + '</span>' +
+            '<span class="row-name">' +
+              '<span class="row-title">' + title + '</span>' +
+              '<span class="row-sub">' + sub + '</span>' +
+            '</span>' +
+            '<span class="row-base tabular">' + baseStr + '</span>' +
+            '<span class="row-calc tabular' + (svc.fixedFree ? ' is-free' : '') + '">' + calcStr + '</span>' +
+            '<span class="col-center">' +
+              '<input type="checkbox" class="check-input" data-id="' + svc.id + '"' + (checked ? ' checked' : '') + ' />' +
+              '<span class="check-box" aria-hidden="true"><span class="check-mark"></span></span>' +
+            '</span>';
+
+          container.appendChild(row);
+        });
+
+        container.querySelectorAll('.check-input').forEach(function (input) {
+          input.addEventListener('change', function () {
+            var id = input.getAttribute('data-id');
+            state.selected[id] = input.checked;
+            var parentRow = input.closest('.ledger-row');
+            if (parentRow) {
+              parentRow.classList.toggle('is-selected', input.checked);
+            }
+            renderTicket();
+          });
+        });
+      }
+
+      function buildWaUrl(items, total, anyPaid, classLabel, multStr) {
+        var c = COPY[state.lang];
+        var msg;
+        if (items.length === 0) {
+          msg = c.waEmpty;
+          if (state.carNote.trim()) {
+            msg += '\n' + c.waCar + ': ' + state.carNote.trim();
+          }
+        } else {
+          var lines = [c.waHeader, ''];
+          items.forEach(function (it) {
+            var p = it.svc.fixedFree ? c.freeWord : c.fromPrefix + it.price + ' €';
+            lines.push(it.svc.id + '. ' + it.title + ' — ' + p);
+          });
+          lines.push('');
+          lines.push(c.waClass + ': ' + classLabel + ' (' + multStr + ')');
+          if (state.carNote.trim()) {
+            lines.push(c.waCar + ': ' + state.carNote.trim());
+          }
+          lines.push(c.waTotal + ': ' + (anyPaid ? c.fromPrefix + total + ' €' : '0 € (' + c.freeWord + ')'));
+          msg = lines.join('\n');
+        }
+        return 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg);
+      }
+
+      function renderTicket() {
+        var c = COPY[state.lang];
+        var cls = CLASSES[state.classKey];
+        var mult = cls.mult;
+        var multStr = mult.toFixed(mult === 1.35 ? 2 : 1) + '×';
+        var classLabel = state.lang === 'lv' ? cls.lv : cls.ru;
+
+        document.getElementById('ticket-class-val').textContent = classLabel + ' (' + multStr + ')';
+
+        var chosen = [];
+        var total = 0;
+        var anyPaid = false;
+
+        SERVICES.forEach(function (svc) {
+          if (state.selected[svc.id]) {
+            var price = scaledPrice(svc, mult);
+            if (!svc.fixedFree) {
+              anyPaid = true;
+              total += price;
+            }
+            chosen.push({
+              svc: svc,
+              title: state.lang === 'lv' ? svc.lv : svc.ru,
+              price: price
+            });
+          }
+        });
+
+        var list = document.getElementById('ticket-items');
+        if (chosen.length === 0) {
+          list.innerHTML = '<li class="ticket-empty">' + c.ticketEmpty + '</li>';
+        } else {
+          list.innerHTML = chosen.map(function (it) {
+            var p = it.svc.fixedFree ? c.freeWord : c.fromPrefix + it.price + ' €';
+            return (
+              '<li class="ticket-item">' +
+                '<span class="ticket-item-name"><span class="ticket-item-code">' + it.svc.id + '</span>' + it.title + '</span>' +
+                '<span class="ticket-item-price tabular">' + p + '</span>' +
+              '</li>'
+            );
+          }).join('');
+        }
+
+        document.getElementById('ticket-count').textContent = chosen.length + ' ' + c.ticketPos;
+
+        var totalEl = document.getElementById('ticket-total');
+        if (chosen.length === 0) {
+          totalEl.textContent = c.noSelectionTotal;
+        } else if (!anyPaid) {
+          totalEl.textContent = '0 €';
+        } else {
+          totalEl.textContent = c.fromPrefixUpper + total + ' €';
+        }
+
+        document.getElementById('ticket-sub').textContent = c.subBase + ' ' + multStr + ' · ' + c.subParts;
+
+        var waUrl = buildWaUrl(chosen, total, anyPaid, classLabel, multStr);
+        document.getElementById('ticket-wa-btn').setAttribute('href', waUrl);
+        document.getElementById('mobile-wa-btn').setAttribute('href', waUrl);
+        document.getElementById('contact-wa-btn').setAttribute('href', waUrl);
+        document.getElementById('contact-wa-link').setAttribute('href', waUrl);
+      }
+
+      function applyLanguage(lang) {
+        if (!COPY[lang]) return;
+        state.lang = lang;
+        document.documentElement.lang = lang;
+        document.title = COPY[lang].pageTitle;
+
+        document.getElementById('btn-lv').setAttribute('aria-pressed', lang === 'lv' ? 'true' : 'false');
+        document.getElementById('btn-ru').setAttribute('aria-pressed', lang === 'ru' ? 'true' : 'false');
+
+        var c = COPY[lang];
+        document.getElementById('hero-title').innerHTML = c.heroTitleHtml;
+        document.getElementById('car-note').setAttribute('placeholder', c.carNotePh);
+
+        document.querySelectorAll('[data-i18n]').forEach(function (el) {
+          var key = el.getAttribute('data-i18n');
+          if (typeof c[key] !== 'string') return;
+          if (c[key].indexOf('<br') !== -1 || c[key].indexOf('&amp;') !== -1) {
+            el.innerHTML = c[key];
+          } else {
+            el.textContent = c[key];
+          }
+        });
+
+        renderTicker();
+        renderClassTabs();
+        renderLedger();
+        renderTicket();
+      }
+
+      document.querySelectorAll('.lang-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyLanguage(btn.getAttribute('data-lang'));
+        });
+      });
+
+      document.querySelectorAll('.class-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.classKey = btn.getAttribute('data-class-key');
+          renderClassTabs();
+          renderLedger();
+          renderTicket();
+        });
+      });
+
+      document.getElementById('car-note').addEventListener('input', function (e) {
+        state.carNote = e.target.value;
+        renderTicket();
+      });
+
+      document.getElementById('btn-clear').addEventListener('click', function () {
+        state.selected = {};
+        state.carNote = '';
+        document.getElementById('car-note').value = '';
+        renderLedger();
+        renderTicket();
+      });
+
+      applyLanguage('lv');
+    })();
+  </script>
+</body>
+</html>

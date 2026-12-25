@@ -1,0 +1,2234 @@
+<!doctype html>
+<html lang="lv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; script-src 'self' 'unsafe-inline'; base-uri 'self'; form-action 'self';">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>TOTO — Veterinārā ambulance Imantā kopš 1995. gada</title>
+  <meta name="description" content="Veterinārā ambulance Toto, IK — Slokas iela 134a, Rīga, Imanta. Konsultācijas, ķirurģija, ortopēdija, oftalmoloģija, homeopātija un profilakse kopš 1995. gada.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-parchment: #F5F1EB;
+      --bg-cream: #FCFBF8;
+      --bg-sage-tint: #E7ECE8;
+      --ink: #1D2A24;
+      --ink-soft: #3B4841;
+      --sage: #4B6356;
+      --clay: #B85D3B;
+      --clay-text: #9C492A;
+      --rule: #DBD3C7;
+      --rule-strong: #C9BFAF;
+      --footer-ink: #F5F1EB;
+      --footer-muted: #C2CCC6;
+      --footer-rule: rgba(245, 241, 235, 0.16);
+      --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --container: 1200px;
+      --gutter: clamp(20px, 4vw, 48px);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-parchment);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      background: none;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--clay);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Ultra-subtle top demo line */
+    .demo-strip {
+      background-color: var(--bg-cream);
+      border-bottom: 1px solid var(--rule);
+      padding-block: 7px;
+      text-align: center;
+    }
+
+    .demo-strip__text {
+      margin: 0;
+      font-size: 11.5px;
+      letter-spacing: 0.03em;
+      color: var(--sage);
+      line-height: 1.4;
+    }
+
+    /* Sticky Magazine Masthead */
+    .masthead {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: rgba(245, 241, 235, 0.95);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .masthead__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 70px;
+      padding-block: 10px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .brand__name {
+      font-family: var(--serif);
+      font-size: 30px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--ink);
+    }
+
+    .brand__sub {
+      margin-top: 3px;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 13px;
+      letter-spacing: 0.02em;
+      color: var(--sage);
+      white-space: nowrap;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .nav__link {
+      position: relative;
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      color: var(--ink-soft);
+      padding-block: 4px;
+      transition: color 0.2s ease;
+    }
+
+    .nav__link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1px;
+      background-color: var(--clay);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.22s ease;
+    }
+
+    .nav__link:hover,
+    .nav__link:focus-visible {
+      color: var(--ink);
+    }
+
+    .nav__link:hover::after {
+      transform: scaleX(1);
+    }
+
+    .masthead__actions {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-shrink: 0;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      color: var(--sage);
+    }
+
+    .lang-switch__btn {
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      color: var(--sage);
+      padding-block: 2px;
+      border-bottom: 1px solid transparent;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .lang-switch__btn:hover {
+      color: var(--ink);
+    }
+
+    .lang-switch__btn[aria-pressed="true"] {
+      color: var(--ink);
+      font-weight: 600;
+      border-bottom-color: var(--ink);
+    }
+
+    .lang-switch__sep {
+      color: var(--rule-strong);
+      user-select: none;
+    }
+
+    .btn-call-header {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--ink);
+      color: var(--bg-cream);
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      padding: 9px 16px;
+      border-radius: 2px;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-call-header:hover {
+      background-color: var(--sage);
+    }
+
+    /* Editorial Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 10px 22px;
+      font-size: 13.5px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      border-radius: 2px;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+      text-align: center;
+    }
+
+    .btn--primary {
+      background-color: var(--ink);
+      color: var(--bg-cream);
+      border: 1px solid var(--ink);
+    }
+
+    .btn--primary:hover {
+      background-color: var(--sage);
+      border-color: var(--sage);
+    }
+
+    .btn--outline {
+      background-color: transparent;
+      color: var(--ink);
+      border: 1px solid var(--rule-strong);
+    }
+
+    .btn--outline:hover {
+      border-color: var(--ink);
+      background-color: rgba(252, 251, 248, 0.55);
+    }
+
+    .btn--full {
+      width: 100%;
+    }
+
+    /* Editorial Section Framing */
+    .section {
+      padding-block: clamp(56px, 7.5vw, 104px);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .section--hero {
+      padding-top: clamp(36px, 5vw, 68px);
+      padding-bottom: clamp(52px, 6.8vw, 92px);
+    }
+
+    .section--compact-bottom {
+      border-bottom: 0;
+    }
+
+    .eyebrow {
+      margin: 0 0 16px;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 16px;
+      letter-spacing: 0.02em;
+      color: var(--sage);
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: clamp(20px, 4vw, 64px);
+      align-items: end;
+      padding-bottom: clamp(28px, 4vw, 44px);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(34px, 4.2vw, 52px);
+      font-weight: 500;
+      line-height: 1.06;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+
+    .section-title em {
+      font-style: italic;
+      font-weight: 500;
+    }
+
+    .section-intro {
+      margin: 0;
+      font-size: 15px;
+      color: var(--ink-soft);
+      max-width: 52ch;
+    }
+
+    /* Asymmetric Editorial Hero */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      gap: clamp(36px, 5.5vw, 80px);
+      align-items: start;
+    }
+
+    .hero-copy {
+      padding-top: clamp(4px, 1.6vw, 18px);
+    }
+
+    .hero-title {
+      margin: 0 0 22px;
+      font-family: var(--serif);
+      font-size: clamp(40px, 5vw, 66px);
+      font-weight: 500;
+      line-height: 1.04;
+      letter-spacing: -0.012em;
+      color: var(--ink);
+      max-width: 14ch;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--sage);
+    }
+
+    .hero-lead {
+      margin: 0 0 32px;
+      font-size: 15.5px;
+      line-height: 1.68;
+      color: var(--ink-soft);
+      max-width: 48ch;
+    }
+
+    .ledger {
+      margin: 0 0 34px;
+      border-top: 1px solid var(--rule);
+      max-width: 460px;
+    }
+
+    .ledger__row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      padding-block: 11px;
+      border-bottom: 1px solid var(--rule);
+      font-size: 13.5px;
+    }
+
+    .ledger__label {
+      color: var(--ink-soft);
+    }
+
+    .ledger__value {
+      color: var(--ink);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+
+    .ledger__note {
+      margin: 10px 0 0;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 15px;
+      line-height: 1.45;
+      color: var(--sage);
+    }
+
+    .ledger__notice {
+      display: inline-block;
+      margin-top: 4px;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 15px;
+      color: var(--clay-text);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero-figure {
+      margin: 0;
+    }
+
+    .hero-figure__frame {
+      position: relative;
+      overflow: hidden;
+      border-radius: 3px;
+      background-color: var(--bg-sage-tint);
+      aspect-ratio: 4 / 3;
+    }
+
+    .hero-figure__img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      filter: saturate(0.88) contrast(0.97) brightness(1.01);
+    }
+
+    .hero-figure__caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      margin-top: 11px;
+      padding-top: 10px;
+      border-top: 1px solid var(--rule);
+      font-size: 12.5px;
+      color: var(--sage);
+    }
+
+    .hero-figure__caption-right {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 14.5px;
+      text-align: right;
+    }
+
+    /* Editorial Care Areas Strip (I - IV) */
+    .care-index {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: clamp(32px, 5vw, 76px);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .care-item {
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr);
+      gap: 16px;
+      padding-block: clamp(24px, 3vw, 34px);
+      border-bottom: 1px solid var(--rule);
+      align-items: start;
+    }
+
+    .care-item__num {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 26px;
+      font-weight: 500;
+      line-height: 1.05;
+      color: var(--clay-text);
+    }
+
+    .care-item__title {
+      margin: 0 0 8px;
+      font-family: var(--serif);
+      font-size: clamp(23px, 2.3vw, 28px);
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+
+    .care-item__desc {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.64;
+      color: var(--ink-soft);
+      max-width: 44ch;
+    }
+
+    /* Doctors Gallery */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: clamp(20px, 2.6vw, 32px);
+      margin-top: clamp(30px, 4vw, 44px);
+    }
+
+    .doctor-card {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .doctor-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      border-radius: 3px;
+      background-color: var(--bg-sage-tint);
+      margin-bottom: 16px;
+    }
+
+    .doctor-frame__img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      filter: saturate(0.84) contrast(0.98) sepia(0.05);
+      transition: transform 0.55s ease;
+    }
+
+    .doctor-card:hover .doctor-frame__img {
+      transform: scale(1.025);
+    }
+
+    .doctor-monogram {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      background-color: var(--bg-sage-tint);
+      color: var(--ink);
+      border: 1px solid rgba(29, 42, 36, 0.08);
+      padding: 16px;
+    }
+
+    .doctor-monogram__inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      border: 1px solid rgba(75, 99, 86, 0.22);
+    }
+
+    .doctor-monogram__initials {
+      font-family: var(--serif);
+      font-size: clamp(40px, 4.4vw, 56px);
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--sage);
+      line-height: 1;
+    }
+
+    .doctor-name {
+      margin: 0 0 4px;
+      font-family: var(--serif);
+      font-size: clamp(21px, 2vw, 25px);
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+
+    .doctor-role {
+      margin: 0 0 6px;
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--ink-soft);
+    }
+
+    .doctor-spec {
+      margin: 0;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 15px;
+      line-height: 1.38;
+      color: var(--sage);
+    }
+
+    .assistants-line {
+      margin-top: clamp(32px, 4vw, 48px);
+      padding-top: 18px;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 6px 12px;
+      font-size: 14px;
+      color: var(--ink-soft);
+    }
+
+    .assistants-line__label {
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--sage);
+    }
+
+    .assistants-line__names {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 18px;
+      color: var(--ink);
+    }
+
+    /* Printed-Menu Fee Schedule & Visit Slip */
+    .planner-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.9fr);
+      gap: clamp(36px, 5vw, 72px);
+      align-items: start;
+      margin-top: clamp(28px, 3.8vw, 42px);
+    }
+
+    .menu-group {
+      margin-bottom: 30px;
+    }
+
+    .menu-group:last-of-type {
+      margin-bottom: 20px;
+    }
+
+    .menu-group__title {
+      margin: 0;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--ink);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--sage);
+    }
+
+    .fee-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .fee-row {
+      display: grid;
+      grid-template-columns: 28px minmax(0, 1fr) auto;
+      gap: 12px;
+      align-items: center;
+      width: 100%;
+      padding: 13px 6px;
+      border-bottom: 1px solid var(--rule);
+      text-align: left;
+      transition: background-color 0.18s ease;
+    }
+
+    .fee-row:hover {
+      background-color: rgba(252, 251, 248, 0.72);
+    }
+
+    .fee-row[aria-pressed="true"] {
+      background-color: var(--bg-cream);
+    }
+
+    .fee-row__mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border: 1px solid var(--rule-strong);
+      border-radius: 2px;
+      color: var(--sage);
+      transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+      flex-shrink: 0;
+    }
+
+    .fee-row[aria-pressed="true"] .fee-row__mark {
+      border-color: var(--clay);
+      background-color: var(--clay);
+      color: var(--bg-cream);
+    }
+
+    .fee-row__mark svg {
+      width: 12px;
+      height: 12px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: square;
+    }
+
+    .fee-row__name {
+      font-size: 14.5px;
+      line-height: 1.4;
+      color: var(--ink);
+    }
+
+    .fee-row__price {
+      font-size: 14.5px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+      white-space: nowrap;
+      padding-left: 8px;
+    }
+
+    .fee-row[aria-pressed="true"] .fee-row__price {
+      color: var(--clay-text);
+    }
+
+    .fee-footnote {
+      margin: 22px 0 0;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 15.5px;
+      line-height: 1.52;
+      color: var(--sage);
+      max-width: 60ch;
+    }
+
+    .fee-update-note {
+      margin: 8px 0 0;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 15px;
+      color: var(--clay-text);
+    }
+
+    /* Visit Slip */
+    .visit-slip {
+      position: sticky;
+      top: 96px;
+      background-color: var(--bg-cream);
+      border: 1px solid var(--rule);
+      border-radius: 3px;
+      padding: clamp(22px, 2.8vw, 32px);
+    }
+
+    .slip-head {
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 18px;
+    }
+
+    .slip-title {
+      margin: 0 0 4px;
+      font-family: var(--serif);
+      font-size: 30px;
+      font-weight: 600;
+      line-height: 1.1;
+      color: var(--ink);
+    }
+
+    .slip-sub {
+      margin: 0;
+      font-size: 13px;
+      color: var(--sage);
+    }
+
+    .slip-field {
+      margin-bottom: 18px;
+    }
+
+    .slip-label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--sage);
+    }
+
+    .segmented {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border: 1px solid var(--rule);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .segmented__btn {
+      padding: 8px 6px;
+      font-size: 12.5px;
+      color: var(--ink-soft);
+      border-right: 1px solid var(--rule);
+      background-color: transparent;
+      text-align: center;
+      white-space: nowrap;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+
+    .segmented__btn:last-child {
+      border-right: 0;
+    }
+
+    .segmented__btn[aria-pressed="true"] {
+      background-color: var(--ink);
+      color: var(--bg-cream);
+      font-weight: 500;
+    }
+
+    .slip-items-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .slip-clear {
+      font-size: 11.5px;
+      color: var(--sage);
+      border-bottom: 1px solid var(--rule-strong);
+      padding-bottom: 1px;
+      transition: color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .slip-clear:hover {
+      color: var(--clay-text);
+      border-bottom-color: var(--clay-text);
+    }
+
+    .slip-items {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      border-top: 1px solid var(--rule);
+    }
+
+    .slip-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      padding-block: 8px;
+      border-bottom: 1px dashed var(--rule);
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    .slip-item__left {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .slip-item__remove {
+      font-size: 14px;
+      line-height: 1;
+      color: var(--sage);
+      padding: 2px;
+      flex-shrink: 0;
+    }
+
+    .slip-item__remove:hover {
+      color: var(--clay-text);
+    }
+
+    .slip-item__name {
+      overflow-wrap: anywhere;
+    }
+
+    .slip-item__price {
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      color: var(--ink-soft);
+      flex-shrink: 0;
+    }
+
+    .slip-empty {
+      margin: 0;
+      padding-block: 14px;
+      border-bottom: 1px dashed var(--rule);
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 15.5px;
+      color: var(--sage);
+    }
+
+    .slip-note-input {
+      width: 100%;
+      padding: 8px 0;
+      border: 0;
+      border-bottom: 1px solid var(--rule-strong);
+      border-radius: 0;
+      background: transparent;
+      font-size: 13.5px;
+      color: var(--ink);
+      transition: border-color 0.18s ease;
+    }
+
+    .slip-note-input::placeholder {
+      color: #828E86;
+    }
+
+    .slip-note-input:focus {
+      outline: none;
+      border-bottom-color: var(--clay);
+    }
+
+    .slip-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding-top: 14px;
+      padding-bottom: 18px;
+      border-top: 1px solid var(--ink);
+      margin-top: 4px;
+    }
+
+    .slip-total__label {
+      font-size: 13px;
+      color: var(--ink-soft);
+    }
+
+    .slip-total__amount {
+      font-family: var(--serif);
+      font-size: 38px;
+      font-weight: 600;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+    }
+
+    .slip-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .slip-copy-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--rule);
+    }
+
+    .slip-copy-btn {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink);
+      border-bottom: 1px solid var(--ink);
+      padding-bottom: 2px;
+      transition: color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .slip-copy-btn:hover {
+      color: var(--clay-text);
+      border-bottom-color: var(--clay-text);
+    }
+
+    .slip-copy-status {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 15px;
+      color: var(--clay-text);
+      min-height: 1.2em;
+    }
+
+    .slip-disclaimer {
+      margin: 12px 0 0;
+      font-size: 11.5px;
+      line-height: 1.5;
+      color: var(--sage);
+    }
+
+    /* Colophon Footer */
+    .footer {
+      background-color: var(--ink);
+      color: var(--footer-ink);
+      padding-top: clamp(52px, 6.5vw, 84px);
+      padding-bottom: clamp(28px, 4vw, 44px);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: clamp(32px, 4.5vw, 60px);
+      padding-bottom: clamp(36px, 5vw, 56px);
+      border-bottom: 1px solid var(--footer-rule);
+    }
+
+    .footer__brand {
+      font-family: var(--serif);
+      font-size: 38px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      line-height: 1;
+      margin: 0 0 14px;
+      color: var(--footer-ink);
+    }
+
+    .footer__heading {
+      margin: 0 0 14px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--footer-muted);
+    }
+
+    .footer__text {
+      margin: 0 0 8px;
+      font-size: 14px;
+      line-height: 1.62;
+      color: var(--footer-ink);
+    }
+
+    .footer__muted {
+      color: var(--footer-muted);
+    }
+
+    .footer__italic {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 16px;
+      color: var(--footer-muted);
+    }
+
+    .footer__address {
+      font-style: normal;
+    }
+
+    .footer__link {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 13.5px;
+      color: var(--footer-ink);
+      border-bottom: 1px solid rgba(245, 241, 235, 0.42);
+      padding-bottom: 2px;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .footer__link:hover {
+      border-bottom-color: var(--footer-ink);
+    }
+
+    .footer__phone {
+      display: block;
+      font-family: var(--serif);
+      font-size: 24px;
+      font-weight: 500;
+      line-height: 1.35;
+      letter-spacing: 0.01em;
+      font-variant-numeric: tabular-nums;
+      color: var(--footer-ink);
+      margin-bottom: 6px;
+      transition: color 0.2s ease;
+    }
+
+    .footer__phone:hover {
+      color: #E2C6B8;
+    }
+
+    .footer__notice {
+      margin-top: 14px;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 15.5px;
+      color: #E2B8A6;
+    }
+
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px 24px;
+      padding-top: 22px;
+      font-size: 12px;
+      color: var(--footer-muted);
+    }
+
+    /* Mobile Sticky Bottom Call Bar */
+    .mobile-call-bar {
+      display: none;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1020px) {
+      .nav {
+        gap: 20px;
+      }
+
+      .planner-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .visit-slip {
+        position: static;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .nav {
+        display: none;
+      }
+
+      .hero-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero-title {
+        max-width: 18ch;
+      }
+
+      .section-head {
+        grid-template-columns: minmax(0, 1fr);
+        align-items: start;
+      }
+
+      .care-index {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .team-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .footer-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 767px) {
+      body {
+        padding-bottom: calc(60px + env(safe-area-inset-bottom));
+      }
+
+      .masthead__inner {
+        min-height: 62px;
+        gap: 12px;
+      }
+
+      .brand__name {
+        font-size: 26px;
+      }
+
+      .brand__sub {
+        font-size: 12px;
+      }
+
+      .btn-call-header {
+        display: none;
+      }
+
+      .masthead__actions {
+        gap: 12px;
+      }
+
+      .demo-strip__text {
+        font-size: 11px;
+        padding-inline: 12px;
+      }
+
+      .hero-figure__caption {
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .hero-figure__caption-right {
+        text-align: left;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+      }
+
+      .team-grid {
+        gap: 24px 14px;
+      }
+
+      .doctor-frame {
+        margin-bottom: 12px;
+      }
+
+      .doctor-name {
+        font-size: 19px;
+      }
+
+      .doctor-role {
+        font-size: 12px;
+      }
+
+      .doctor-spec {
+        font-size: 13.5px;
+      }
+
+      .fee-row {
+        grid-template-columns: 24px minmax(0, 1fr) auto;
+        gap: 10px;
+        padding: 12px 2px;
+      }
+
+      .fee-row__name,
+      .fee-row__price {
+        font-size: 13.5px;
+      }
+
+      .segmented__btn {
+        font-size: 11.5px;
+        padding: 8px 4px;
+      }
+
+      .mobile-call-bar {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 50;
+        display: grid;
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+        background-color: var(--bg-cream);
+        border-top: 1px solid var(--rule-strong);
+        padding-bottom: env(safe-area-inset-bottom);
+      }
+
+      .mobile-call-bar__link {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 54px;
+        padding: 10px 8px;
+        font-size: 13px;
+        font-weight: 500;
+        font-variant-numeric: tabular-nums;
+        color: var(--ink);
+        white-space: nowrap;
+      }
+
+      .mobile-call-bar__link--primary {
+        background-color: var(--ink);
+        color: var(--bg-cream);
+      }
+
+      .mobile-call-bar__link--secondary {
+        border-left: 1px solid var(--rule);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-strip" role="note">
+    <p class="demo-strip__text" data-i18n="demoStrip">Demo koncepts · Sagatavots Veterinārajai ambulancei TOTO (Imanta)</p>
+  </div>
+
+  <header class="masthead">
+    <div class="container masthead__inner">
+      <a class="brand" href="#sakums" aria-label="TOTO Veterinārā ambulance">
+        <span class="brand__name">TOTO</span>
+        <span class="brand__sub" data-i18n="brandSub">Veterinārā ambulance · kopš 1995</span>
+      </a>
+
+      <nav class="nav" aria-label="Galvenā navigācija" data-i18n-aria="navAria">
+        <a class="nav__link" href="#pakalpojumi" data-i18n="navCare">Aprūpes jomas</a>
+        <a class="nav__link" href="#arsti" data-i18n="navTeam">Ārsti</a>
+        <a class="nav__link" href="#cenradis" data-i18n="navFees">Cenrādis</a>
+        <a class="nav__link" href="#kontakti" data-i18n="navContacts">Kontakti</a>
+      </nav>
+
+      <div class="masthead__actions">
+        <div class="lang-switch" role="group" aria-label="Valodas izvēle" data-i18n-aria="langAria">
+          <button type="button" class="lang-switch__btn" data-lang="lv" aria-pressed="true">LV</button>
+          <span class="lang-switch__sep" aria-hidden="true">/</span>
+          <button type="button" class="lang-switch__btn" data-lang="ru" aria-pressed="false">RU</button>
+        </div>
+        <a class="btn-call-header" href="tel:+37128663311">+371 28 66 33 11</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="sakums">
+    <!-- Asymmetric Editorial Hero -->
+    <section class="section section--hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow" data-i18n="heroEyebrow">Imanta, Rīga · Slokas iela 134a</p>
+          <h1 class="hero-title" data-i18n-html="heroTitle">Rūpes un <em>miers</em> jūsu mājdzīvniekam kopš 1995. gada</h1>
+          <p class="hero-lead" data-i18n="heroLead">Mierīga un vērīga veterinārā aprūpe Imantā — no profilakses un diagnostikas līdz ķirurģijai, oftalmoloģijai un homeopātijai.</p>
+
+          <div class="ledger" aria-label="Darba laiks" data-i18n-aria="hoursAria">
+            <div class="ledger__row">
+              <span class="ledger__label" data-i18n="hoursWeekdaysLabel">Pirmdiena – Piektdiena</span>
+              <span class="ledger__value">08:00 – 18:00</span>
+            </div>
+            <div class="ledger__row">
+              <span class="ledger__label" data-i18n="hoursWeekendLabel">Sestdiena – Svētdiena</span>
+              <span class="ledger__value" data-i18n="hoursClosed">Slēgts</span>
+            </div>
+            <p class="ledger__note" data-i18n="hoursSatNote">Sestdienās nestrādā no 01.06.2025</p>
+            <p class="ledger__notice" data-i18n="priceChangeNotice">No 01.01.2027 izmaiņas cenrādī</p>
+          </div>
+
+          <div class="hero-actions">
+            <a class="btn btn--primary" href="#cenradis" data-i18n="heroCtaPlan">Plānot vizīti un izmaksas</a>
+            <a class="btn btn--outline" href="tel:+37128663311">+371 28 66 33 11</a>
+          </div>
+        </div>
+
+        <figure class="hero-figure">
+          <div class="hero-figure__frame">
+            <img
+              class="hero-figure__img"
+              src="./img/clinic.jpg"
+              width="1200"
+              height="900"
+              fetchpriority="high"
+              decoding="async"
+              alt="Veterinārās ambulances TOTO ieeja Imantā, Slokas ielā 134a"
+              data-i18n-alt="clinicImgAlt"
+            >
+          </div>
+          <figcaption class="hero-figure__caption">
+            <span>Slokas iela 134a, Imanta</span>
+            <span class="hero-figure__caption-right" data-i18n="clinicEntranceNote">Iebraukšana no Dammes ielas</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Editorial Care Areas Strip (I - IV) -->
+    <section class="section" id="pakalpojumi">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow" data-i18n="careEyebrow">Klīnikas virzieni</p>
+            <h2 class="section-title" data-i18n-html="careTitle">Četras <em>aprūpes</em> jomas</h2>
+          </div>
+          <p class="section-intro" data-i18n="careIntro">Ikdienas profilakse, precīza diagnostika, ķirurģija un saudzīga holistiskā pieeja vienuviet — balstīta vairāk nekā trīsdesmit gadu pieredzē.</p>
+        </div>
+
+        <ol class="care-index">
+          <li class="care-item">
+            <span class="care-item__num" aria-hidden="true">I</span>
+            <div>
+              <h3 class="care-item__title" data-i18n="care1Title">Ķirurģija, ortopēdija un neiroloģija</h3>
+              <p class="care-item__desc" data-i18n="care1Desc">Konsultācijas, traumatoloģija, mīksto audu ķirurģija, neatliekamā palīdzība un zobu higiēna.</p>
+            </div>
+          </li>
+          <li class="care-item">
+            <span class="care-item__num" aria-hidden="true">II</span>
+            <div>
+              <h3 class="care-item__title" data-i18n="care2Title">Oftalmoloģija un pirmsvaislas pārbaudes</h3>
+              <p class="care-item__desc" data-i18n="care2Desc">Acu slimību diagnostika un ārstēšana, kā arī pirmsvaislas acu un Patella pārbaudes.</p>
+            </div>
+          </li>
+          <li class="care-item">
+            <span class="care-item__num" aria-hidden="true">III</span>
+            <div>
+              <h3 class="care-item__title" data-i18n="care3Title">Holistiskā aprūpe un rehabilitācija</h3>
+              <p class="care-item__desc" data-i18n="care3Desc">Veterinārā homeopātija, Baha ziedu terapija, ēdināšanas konsultācijas, fizioterapija un rehabilitācija.</p>
+            </div>
+          </li>
+          <li class="care-item">
+            <span class="care-item__num" aria-hidden="true">IV</span>
+            <div>
+              <h3 class="care-item__title" data-i18n="care4Title">Profilakse un LDC dokumenti</h3>
+              <p class="care-item__desc" data-i18n="care4Desc">Vakcinācija, identifikācija ar mikročipu, reģistrācija LDC un veterinārās izziņas uz izbraukšanu.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Doctors / Team Portrait Gallery -->
+    <section class="section" id="arsti">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow" data-i18n="teamEyebrow">Mūsu komanda</p>
+            <h2 class="section-title" data-i18n-html="teamTitle">Ārsti, kuriem <em>uztic</em></h2>
+          </div>
+          <p class="section-intro" data-i18n="teamIntro">Klīnikā strādā sertificēti veterinārārsti un pieredzējuši asistenti, nodrošinot nepārtrauktu un uzmanīgu uzraudzību katram pacientam.</p>
+        </div>
+
+        <div class="team-grid">
+          <article class="doctor-card">
+            <div class="doctor-frame">
+              <img class="doctor-frame__img" src="./img/doc_girts.jpg" width="240" height="320" loading="lazy" decoding="async" alt="Ģirts Drapče — veterinārārsts, klīnikas vadītājs">
+            </div>
+            <h3 class="doctor-name">Ģirts Drapče</h3>
+            <p class="doctor-role" data-i18n="doc1Role">Veterinārārsts, klīnikas vadītājs</p>
+            <p class="doctor-spec" data-i18n="doc1Spec">Ķirurģija, ortopēdija, neiroloģija</p>
+          </article>
+
+          <article class="doctor-card">
+            <div class="doctor-frame">
+              <img class="doctor-frame__img" src="./img/doc_zane.jpg" width="240" height="320" loading="lazy" decoding="async" alt="Zane Kalniņa — veterinārārste, veterinārais homeopāts">
+            </div>
+            <h3 class="doctor-name">Zane Kalniņa</h3>
+            <p class="doctor-role" data-i18n="doc2Role">Veterinārārste, veterinārais homeopāts</p>
+            <p class="doctor-spec" data-i18n="doc2Spec">Ķirurģija, terapija, IAVH sertifikāts</p>
+          </article>
+
+          <article class="doctor-card">
+            <div class="doctor-frame">
+              <img class="doctor-frame__img" src="./img/doc_ilze.jpg" width="240" height="320" loading="lazy" decoding="async" alt="Ilze Pētersone — veterinārārste, oftalmoloģe">
+            </div>
+            <h3 class="doctor-name">Ilze Pētersone</h3>
+            <p class="doctor-role" data-i18n="doc3Role">Veterinārārste, oftalmoloģe</p>
+            <p class="doctor-spec" data-i18n="doc3Spec">Oftalmoloģija, ēdināšana, terapija, IAVH</p>
+          </article>
+
+          <article class="doctor-card">
+            <div class="doctor-frame" aria-hidden="true">
+              <div class="doctor-monogram">
+                <div class="doctor-monogram__inner">
+                  <span class="doctor-monogram__initials">EB</span>
+                </div>
+              </div>
+            </div>
+            <h3 class="doctor-name">Evija Bečere</h3>
+            <p class="doctor-role" data-i18n="doc4Role">Veterinārārste</p>
+            <p class="doctor-spec" data-i18n="doc4Spec">Ķirurģija, terapija</p>
+          </article>
+        </div>
+
+        <div class="assistants-line">
+          <span class="assistants-line__label" data-i18n="assistantsLabel">Klīnikas asistenti:</span>
+          <span class="assistants-line__names">Justīne Bērziņa, Liene Elīza Cepurīte, Aija Kraujiņa</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Printed-Menu Fee Schedule & Interactive Visit Planner -->
+    <section class="section section--compact-bottom" id="cenradis">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow" data-i18n="feesEyebrow">Orientējošais cenrādis</p>
+            <h2 class="section-title" data-i18n-html="feesTitle">Cenrādis un <em>vizītes plāns</em></h2>
+          </div>
+          <p class="section-intro" data-i18n="feesIntro">Atzīmējiet nepieciešamos pakalpojumus sarakstā, lai sastādītu orientējošu vizītes lapu pirms zvana uz reģistratūru.</p>
+        </div>
+
+        <div class="planner-grid">
+          <div id="feeMenu"></div>
+
+          <aside class="visit-slip" aria-labelledby="slipTitle">
+            <div class="slip-head">
+              <h3 class="slip-title" id="slipTitle" data-i18n="slipTitle">Vizītes lapa</h3>
+              <p class="slip-sub" data-i18n="slipSub">Orientējošs plāns zvanam uz reģistratūru</p>
+            </div>
+
+            <div class="slip-field">
+              <span class="slip-label" data-i18n="petLabel">Mājdzīvnieks</span>
+              <div class="segmented" role="group" aria-label="Mājdzīvnieka veids" data-i18n-aria="petAria" id="petGroup">
+                <button type="button" class="segmented__btn" data-pet="dog" aria-pressed="true" data-i18n="petDog">Suns</button>
+                <button type="button" class="segmented__btn" data-pet="cat" aria-pressed="false" data-i18n="petCat">Kaķis</button>
+                <button type="button" class="segmented__btn" data-pet="other" aria-pressed="false" data-i18n="petOther">Cits</button>
+              </div>
+            </div>
+
+            <div class="slip-field">
+              <span class="slip-label" data-i18n="windowLabel">Vēlamais laiks</span>
+              <div class="segmented" role="group" aria-label="Vēlamais vizītes laiks" data-i18n-aria="windowAria" id="windowGroup">
+                <button type="button" class="segmented__btn" data-window="08:00–12:00" aria-pressed="true">08–12</button>
+                <button type="button" class="segmented__btn" data-window="12:00–15:00" aria-pressed="false">12–15</button>
+                <button type="button" class="segmented__btn" data-window="15:00–18:00" aria-pressed="false">15–18</button>
+              </div>
+            </div>
+
+            <div class="slip-field">
+              <div class="slip-items-header">
+                <span class="slip-label" style="margin-bottom:0" data-i18n="selectedLabel">Izvēlētie pakalpojumi</span>
+                <button type="button" class="slip-clear" id="clearSlipBtn" data-i18n="clearBtn">Notīrīt izvēli</button>
+              </div>
+              <ul class="slip-items" id="slipItems"></ul>
+              <p class="slip-empty" id="slipEmpty" hidden data-i18n="slipEmpty">Izvēlieties pakalpojumus no cenrāža saraksta.</p>
+            </div>
+
+            <div class="slip-field">
+              <label class="slip-label" for="slipNote" data-i18n="noteLabel">Piezīme</label>
+              <input
+                class="slip-note-input"
+                type="text"
+                id="slipNote"
+                maxlength="140"
+                placeholder="Īss komentārs (piem., vārds, sūdzība)"
+                data-i18n-placeholder="notePlaceholder"
+              >
+            </div>
+
+            <div class="slip-total">
+              <span class="slip-total__label" data-i18n="totalLabel">Orientējoši kopā</span>
+              <span class="slip-total__amount" id="slipTotal">40.00 €</span>
+            </div>
+
+            <div class="slip-actions">
+              <a class="btn btn--primary btn--full" href="tel:+37128663311" data-i18n="callPrimary">Zvanīt: +371 28 66 33 11</a>
+              <a class="btn btn--outline btn--full" href="tel:+37167614568" data-i18n="callSecondary">Zvanīt: +371 67 61 45 68</a>
+            </div>
+
+            <div class="slip-copy-wrap">
+              <button type="button" class="slip-copy-btn" id="copySlipBtn" data-i18n="copyBtn">Kopēt pieraksta tekstu</button>
+              <span class="slip-copy-status" id="copyStatus" aria-live="polite"></span>
+            </div>
+
+            <p class="slip-disclaimer" data-i18n="slipDisclaimer">Šī lapa ir plānošanas palīgs un automātiski nenosūta pieteikumu. Precīzu pierakstu apstiprina telefoniski.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Serene Colophon Footer -->
+  <footer class="footer" id="kontakti">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer__brand">TOTO</p>
+          <p class="footer__text">Veterinārā ambulance Toto, IK</p>
+          <p class="footer__text footer__muted"><span data-i18n="regLabel">Reģ. nr.</span> 40002016557</p>
+          <p class="footer__text footer__italic" data-i18n="sinceLine">Darbojas Imantā kopš 1995. gada</p>
+        </div>
+
+        <div>
+          <h2 class="footer__heading" data-i18n="footerAddressHeading">Adrese un darba laiks</h2>
+          <address class="footer__address">
+            <p class="footer__text">Slokas iela 134a, Rīga, LV-1069</p>
+            <p class="footer__text footer__italic" data-i18n="footerEntrance">(iebraukšana no Dammes ielas)</p>
+            <a class="footer__link" href="https://www.google.com/maps/search/?api=1&amp;query=Slokas+iela+134a,+R%C4%ABga,+LV-1069" target="_blank" rel="noopener noreferrer" data-i18n="mapsLink">Atvērt Google Maps</a>
+          </address>
+          <p class="footer__text footer__muted" style="margin-top:16px">
+            <span data-i18n="footerHoursWeek">P.–Pk.: 08:00 – 18:00</span><br>
+            <span data-i18n="footerHoursWeekend">S.–Sv.: Slēgts (no 01.06.2025)</span>
+          </p>
+        </div>
+
+        <div>
+          <h2 class="footer__heading" data-i18n="footerPhoneHeading">Tālruņi pierakstam</h2>
+          <a class="footer__phone" href="tel:+37128663311">+371 28 66 33 11</a>
+          <a class="footer__phone" href="tel:+37167614568">+371 67 61 45 68</a>
+          <p class="footer__notice" data-i18n="priceChangeNotice">No 01.01.2027 izmaiņas cenrādī</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Veterinārā ambulance Toto, IK</span>
+        <span data-i18n="demoFooter">Demo koncepts · Sagatavots Veterinārajai ambulancei TOTO</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Sticky Bottom Call Bar -->
+  <div class="mobile-call-bar" aria-label="Ātrais zvans" data-i18n-aria="quickCallAria">
+    <a class="mobile-call-bar__link mobile-call-bar__link--primary" href="tel:+37128663311" data-i18n="mobileCallMain">Zvanīt: 28 66 33 11</a>
+    <a class="mobile-call-bar__link mobile-call-bar__link--secondary" href="tel:+37167614568">67 61 45 68</a>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var I18N = {
+        lv: {
+          pageTitle: "TOTO — Veterinārā ambulance Imantā kopš 1995. gada",
+          pageDesc: "Veterinārā ambulance Toto, IK — Slokas iela 134a, Rīga, Imanta. Konsultācijas, ķirurģija, ortopēdija, oftalmoloģija, homeopātija un profilakse kopš 1995. gada.",
+          demoStrip: "Demo koncepts · Sagatavots Veterinārajai ambulancei TOTO (Imanta)",
+          demoFooter: "Demo koncepts · Sagatavots Veterinārajai ambulancei TOTO",
+          brandSub: "Veterinārā ambulance · kopš 1995",
+          navAria: "Galvenā navigācija",
+          langAria: "Valodas izvēle",
+          hoursAria: "Darba laiks",
+          petAria: "Mājdzīvnieka veids",
+          windowAria: "Vēlamais vizītes laiks",
+          quickCallAria: "Ātrais zvans",
+          navCare: "Aprūpes jomas",
+          navTeam: "Ārsti",
+          navFees: "Cenrādis",
+          navContacts: "Kontakti",
+          heroEyebrow: "Imanta, Rīga · Slokas iela 134a",
+          heroTitle: "Rūpes un <em>miers</em> jūsu mājdzīvniekam kopš 1995. gada",
+          heroLead: "Mierīga un vērīga veterinārā aprūpe Imantā — no profilakses un diagnostikas līdz ķirurģijai, oftalmoloģijai un homeopātijai.",
+          hoursWeekdaysLabel: "Pirmdiena – Piektdiena",
+          hoursWeekendLabel: "Sestdiena – Svētdiena",
+          hoursClosed: "Slēgts",
+          hoursSatNote: "Sestdienās nestrādā no 01.06.2025",
+          priceChangeNotice: "No 01.01.2027 izmaiņas cenrādī",
+          heroCtaPlan: "Plānot vizīti un izmaksas",
+          clinicImgAlt: "Veterinārās ambulances TOTO ieeja Imantā, Slokas ielā 134a",
+          clinicEntranceNote: "Iebraukšana no Dammes ielas",
+          careEyebrow: "Klīnikas virzieni",
+          careTitle: "Četras <em>aprūpes</em> jomas",
+          careIntro: "Ikdienas profilakse, precīza diagnostika, ķirurģija un saudzīga holistiskā pieeja vienuviet — balstīta vairāk nekā trīsdesmit gadu pieredzē.",
+          care1Title: "Ķirurģija, ortopēdija un neiroloģija",
+          care1Desc: "Konsultācijas, traumatoloģija, mīksto audu ķirurģija, neatliekamā palīdzība un zobu higiēna.",
+          care2Title: "Oftalmoloģija un pirmsvaislas pārbaudes",
+          care2Desc: "Acu slimību diagnostika un ārstēšana, kā arī pirmsvaislas acu un Patella pārbaudes.",
+          care3Title: "Holistiskā aprūpe un rehabilitācija",
+          care3Desc: "Veterinārā homeopātija, Baha ziedu terapija, ēdināšanas konsultācijas, fizioterapija un rehabilitācija.",
+          care4Title: "Profilakse un LDC dokumenti",
+          care4Desc: "Vakcinācija, identifikācija ar mikročipu, reģistrācija LDC un veterinārās izziņas uz izbraukšanu.",
+          teamEyebrow: "Mūsu komanda",
+          teamTitle: "Ārsti, kuriem <em>uztic</em>",
+          teamIntro: "Klīnikā strādā sertificēti veterinārārsti un pieredzējuši asistenti, nodrošinot nepārtrauktu un uzmanīgu uzraudzību katram pacientam.",
+          doc1Role: "Veterinārārsts, klīnikas vadītājs",
+          doc1Spec: "Ķirurģija, ortopēdija, neiroloģija",
+          doc2Role: "Veterinārārste, veterinārais homeopāts",
+          doc2Spec: "Ķirurģija, terapija, IAVH sertifikāts",
+          doc3Role: "Veterinārārste, oftalmoloģe",
+          doc3Spec: "Oftalmoloģija, ēdināšana, terapija, IAVH",
+          doc4Role: "Veterinārārste",
+          doc4Spec: "Ķirurģija, terapija",
+          assistantsLabel: "Klīnikas asistenti:",
+          feesEyebrow: "Orientējošais cenrādis",
+          feesTitle: "Cenrādis un <em>vizītes plāns</em>",
+          feesIntro: "Atzīmējiet nepieciešamos pakalpojumus sarakstā, lai sastādītu orientējošu vizītes lapu pirms zvana uz reģistratūru.",
+          catVisits: "Pieņemšana un konsultācijas",
+          catDocs: "Identifikācija un dokumenti",
+          catLab: "Laboratorijas izmeklējumi",
+          policyFootnote: "Pēc 2026. gada orientējošā cenrāža; ārpusdarba laikā dubulta samaksa. Neierodoties bez brīdinājuma 12–24 h iepriekš, nākamajai vizītei var piemērot 50% maksu.",
+          slipTitle: "Vizītes lapa",
+          slipSub: "Orientējošs plāns zvanam uz reģistratūru",
+          petLabel: "Mājdzīvnieks",
+          petDog: "Suns",
+          petCat: "Kaķis",
+          petOther: "Cits",
+          windowLabel: "Vēlamais laiks",
+          selectedLabel: "Izvēlētie pakalpojumi",
+          clearBtn: "Notīrīt izvēli",
+          slipEmpty: "Izvēlieties pakalpojumus no cenrāža saraksta.",
+          noteLabel: "Piezīme",
+          notePlaceholder: "Īss komentārs (piem., vārds, sūdzība)",
+          totalLabel: "Orientējoši kopā",
+          callPrimary: "Zvanīt: +371 28 66 33 11",
+          callSecondary: "Zvanīt: +371 67 61 45 68",
+          copyBtn: "Kopēt pieraksta tekstu",
+          copyDone: "Teksts nokopēts",
+          copyFail: "Neizdevās nokopēt",
+          slipDisclaimer: "Šī lapa ir plānošanas palīgs un automātiski nenosūta pieteikumu. Precīzu pierakstu apstiprina telefoniski.",
+          regLabel: "Reģ. nr.",
+          sinceLine: "Darbojas Imantā kopš 1995. gada",
+          footerAddressHeading: "Adrese un darba laiks",
+          footerEntrance: "(iebraukšana no Dammes ielas)",
+          mapsLink: "Atvērt Google Maps",
+          footerHoursWeek: "P.–Pk.: 08:00 – 18:00",
+          footerHoursWeekend: "S.–Sv.: Slēgts (no 01.06.2025)",
+          footerPhoneHeading: "Tālruņi pierakstam",
+          mobileCallMain: "Zvanīt: 28 66 33 11",
+          removeItemAria: "Noņemt",
+          summaryTitle: "Pieraksta pieprasījums — Veterinārā ambulance TOTO",
+          summaryPet: "Mājdzīvnieks",
+          summaryWindow: "Vēlamais laiks",
+          summaryServices: "Pakalpojumi",
+          summaryNone: "nav izvēlēti",
+          summaryNote: "Piezīme",
+          summaryTotal: "Orientējoši kopā",
+          summaryPolicy: "Pēc 2026. gada orientējošā cenrāža."
+        },
+        ru: {
+          pageTitle: "TOTO — Ветеринарная амбулатория в Иманте с 1995 года",
+          pageDesc: "Veterinārā ambulance Toto, IK — ул. Слокас 134a, Рига, Иманта. Консультации, хирургия, ортопедия, офтальмология, гомеопатия и профилактика с 1995 года.",
+          demoStrip: "Демо-концепт · Подготовлено для ветеринарной амбулатории TOTO (Иманта)",
+          demoFooter: "Демо-концепт · Подготовлено для ветеринарной амбулатории TOTO",
+          brandSub: "Ветеринарная амбулатория · с 1995 года",
+          navAria: "Основная навигация",
+          langAria: "Выбор языка",
+          hoursAria: "Часы работы",
+          petAria: "Вид питомца",
+          windowAria: "Предпочтительное время визита",
+          quickCallAria: "Быстрый звонок",
+          navCare: "Направления",
+          navTeam: "Врачи",
+          navFees: "Прайс",
+          navContacts: "Контакты",
+          heroEyebrow: "Иманта, Рига · улица Слокас 134a",
+          heroTitle: "Забота и <em>покой</em> для вашего питомца с 1995 года",
+          heroLead: "Спокойная и внимательная ветеринарная помощь в Иманте — от профилактики и диагностики до хирургии, офтальмологии и гомеопатии.",
+          hoursWeekdaysLabel: "Понедельник – Пятница",
+          hoursWeekendLabel: "Суббота – Воскресенье",
+          hoursClosed: "Закрыто",
+          hoursSatNote: "По субботам не работаем с 01.06.2025",
+          priceChangeNotice: "С 01.01.2027 обновление прайса",
+          heroCtaPlan: "Спланировать визит и стоимость",
+          clinicImgAlt: "Вход в ветеринарную амбулаторию TOTO в Иманте, ул. Слокас 134a",
+          clinicEntranceNote: "Въезд со стороны улицы Даммес",
+          careEyebrow: "Направления клиники",
+          careTitle: "Четыре направления <em>заботы</em>",
+          careIntro: "Ежедневная профилактика, точная диагностика, хирургия и бережный холистический подход в одном месте — с опытом более тридцати лет.",
+          care1Title: "Хирургия, ортопедия и неврология",
+          care1Desc: "Консультации, травматология, хирургия мягких тканей, неотложная помощь и гигиена зубов.",
+          care2Title: "Офтальмология и племенные проверки",
+          care2Desc: "Диагностика и лечение глазных заболеваний, а также проверка глаз и коленной чашечки (Patella) перед разведением.",
+          care3Title: "Холистический подход и реабилитация",
+          care3Desc: "Ветеринарная гомеопатия, терапия цветами Баха, консультации по питанию, физиотерапия и реабилитация.",
+          care4Title: "Профилактика и документы LDC",
+          care4Desc: "Вакцинация, идентификация микрочипом, регистрация в LDC и ветеринарные справки на выезд.",
+          teamEyebrow: "Наша команда",
+          teamTitle: "Врачи, которым <em>доверяют</em>",
+          teamIntro: "В клинике работают сертифицированные ветеринарные врачи и опытные ассистенты, обеспечивая внимательное сопровождение каждого пациента.",
+          doc1Role: "Ветеринарный врач, руководитель клиники",
+          doc1Spec: "Хирургия, ортопедия, неврология",
+          doc2Role: "Ветеринарный врач, ветеринарный гомеопат",
+          doc2Spec: "Хирургия, терапия, сертификат IAVH",
+          doc3Role: "Ветеринарный врач, офтальмолог",
+          doc3Spec: "Офтальмология, питание, терапия, IAVH",
+          doc4Role: "Ветеринарный врач",
+          doc4Spec: "Хирургия, терапия",
+          assistantsLabel: "Ассистенты клиники:",
+          feesEyebrow: "Ориентировочный прайс",
+          feesTitle: "Прайс и <em>план визита</em>",
+          feesIntro: "Отметьте нужные услуги в списке, чтобы составить ориентировочный лист перед звонком в регистратуру.",
+          catVisits: "Приём и консультации",
+          catDocs: "Идентификация и документы",
+          catLab: "Лабораторные исследования",
+          policyFootnote: "По ориентировочному прайсу 2026 года; в нерабочее время — двойная оплата. При неявке без предупреждения за 12–24 ч к следующему визиту может применяться плата 50%.",
+          slipTitle: "Лист записи",
+          slipSub: "Ориентировочный план для звонка в регистратуру",
+          petLabel: "Питомец",
+          petDog: "Собака",
+          petCat: "Кошка",
+          petOther: "Другое",
+          windowLabel: "Удобное время",
+          selectedLabel: "Выбранные услуги",
+          clearBtn: "Сбросить выбор",
+          slipEmpty: "Выберите услуги из списка прайса.",
+          noteLabel: "Примечание",
+          notePlaceholder: "Короткий комментарий (например, кличка, причина)",
+          totalLabel: "Ориентировочно итого",
+          callPrimary: "Позвонить: +371 28 66 33 11",
+          callSecondary: "Позвонить: +371 67 61 45 68",
+          copyBtn: "Скопировать текст записи",
+          copyDone: "Текст скопирован",
+          copyFail: "Не удалось скопировать",
+          slipDisclaimer: "Этот лист помогает подготовиться к звонку и не отправляет заявку автоматически. Время визита подтверждается по телефону.",
+          regLabel: "Рег. №",
+          sinceLine: "Работает в Иманте с 1995 года",
+          footerAddressHeading: "Адрес и часы работы",
+          footerEntrance: "(въезд со стороны улицы Даммес)",
+          mapsLink: "Открыть Google Maps",
+          footerHoursWeek: "Пн.–Пт.: 08:00 – 18:00",
+          footerHoursWeekend: "Сб.–Вс.: Закрыто (с 01.06.2025)",
+          footerPhoneHeading: "Телефоны для записи",
+          mobileCallMain: "Звонить: 28 66 33 11",
+          removeItemAria: "Убрать",
+          summaryTitle: "План записи — Ветеринарная амбулатория TOTO",
+          summaryPet: "Питомец",
+          summaryWindow: "Удобное время",
+          summaryServices: "Услуги",
+          summaryNone: "не выбраны",
+          summaryNote: "Примечание",
+          summaryTotal: "Ориентировочно итого",
+          summaryPolicy: "По ориентировочному прайсу 2026 года."
+        }
+      };
+
+      var CATEGORIES = [
+        { key: "visits", labelKey: "catVisits" },
+        { key: "docs", labelKey: "catDocs" },
+        { key: "lab", labelKey: "catLab" }
+      ];
+
+      var SERVICES = [
+        {
+          id: "visit_initial",
+          category: "visits",
+          price: 40.0,
+          lv: "Vizīte pie ārsta (līdz 20 min)",
+          ru: "Визит к врачу (до 20 мин)"
+        },
+        {
+          id: "visit_repeat",
+          category: "visits",
+          price: 30.0,
+          lv: "Atkārtota vizīte (1 mēneša laikā)",
+          ru: "Повторный визит (в течение 1 месяца)"
+        },
+        {
+          id: "consult_no_pet",
+          category: "visits",
+          price: 30.0,
+          lv: "Konsultācija bez dzīvnieka (līdz 15 min)",
+          ru: "Консультация без животного (до 15 мин)"
+        },
+        {
+          id: "microchip",
+          category: "docs",
+          price: 25.0,
+          lv: "Identifikācija ar mikročipu",
+          ru: "Идентификация микрочипом"
+        },
+        {
+          id: "ldc_reg",
+          category: "docs",
+          price: 14.5,
+          lv: "Reģistrācija LDC",
+          ru: "Регистрация в LDC"
+        },
+        {
+          id: "vaccine_cert",
+          category: "docs",
+          price: 10.0,
+          lv: "Vakcinācijas apliecības izrakstīšana",
+          ru: "Оформление паспорта вакцинации"
+        },
+        {
+          id: "travel_cert",
+          category: "docs",
+          price: 10.0,
+          lv: "Veterinārā izziņa uz izbraukšanu",
+          ru: "Ветеринарная справка на выезд"
+        },
+        {
+          id: "blood_draw",
+          category: "lab",
+          price: 15.0,
+          lv: "Asins parauga noņemšana + pavadraksts",
+          ru: "Забор крови + направление"
+        },
+        {
+          id: "blood_full",
+          category: "lab",
+          price: 55.0,
+          lv: "Pilna asins aina",
+          ru: "Полный анализ крови"
+        },
+        {
+          id: "hematology",
+          category: "lab",
+          price: 15.0,
+          lv: "Hematoloģija",
+          ru: "Гематология"
+        },
+        {
+          id: "biochemistry",
+          category: "lab",
+          price: 40.0,
+          lv: "Bioķīmija",
+          ru: "Биохимия"
+        },
+        {
+          id: "urine",
+          category: "lab",
+          price: 6.0,
+          lv: "Urīna analīze",
+          ru: "Анализ мочи"
+        }
+      ];
+
+      var state = {
+        lang: "lv",
+        pet: "dog",
+        window: "08:00–12:00",
+        selectedIds: ["visit_initial"]
+      };
+
+      var copyTimer = null;
+
+      function formatEur(value) {
+        return value.toFixed(2) + " €";
+      }
+
+      function t(key) {
+        return I18N[state.lang][key] || I18N.lv[key] || "";
+      }
+
+      function getPetLabel() {
+        if (state.pet === "dog") return t("petDog");
+        if (state.pet === "cat") return t("petCat");
+        return t("petOther");
+      }
+
+      function iconSvg(isSelected) {
+        if (isSelected) {
+          return '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.2L4.8 9L10 3"/></svg>';
+        }
+        return '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 2v8M2 6h8"/></svg>';
+      }
+
+      function renderFeeMenu() {
+        var container = document.getElementById("feeMenu");
+        if (!container) return;
+        container.innerHTML = "";
+
+        CATEGORIES.forEach(function (cat) {
+          var group = document.createElement("div");
+          group.className = "menu-group";
+
+          var heading = document.createElement("h3");
+          heading.className = "menu-group__title";
+          heading.textContent = t(cat.labelKey);
+          group.appendChild(heading);
+
+          var list = document.createElement("div");
+          list.className = "fee-list";
+
+          SERVICES.filter(function (s) { return s.category === cat.key; }).forEach(function (service) {
+            var isSelected = state.selectedIds.indexOf(service.id) !== -1;
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "fee-row";
+            btn.setAttribute("aria-pressed", isSelected ? "true" : "false");
+            btn.setAttribute("data-service-id", service.id);
+
+            var mark = document.createElement("span");
+            mark.className = "fee-row__mark";
+            mark.innerHTML = iconSvg(isSelected);
+
+            var name = document.createElement("span");
+            name.className = "fee-row__name";
+            name.textContent = service[state.lang];
+
+            var price = document.createElement("span");
+            price.className = "fee-row__price";
+            price.textContent = formatEur(service.price);
+
+            btn.appendChild(mark);
+            btn.appendChild(name);
+            btn.appendChild(price);
+
+            btn.addEventListener("click", function () {
+              toggleService(service.id);
+            });
+
+            list.appendChild(btn);
+          });
+
+          group.appendChild(list);
+          container.appendChild(group);
+        });
+
+        var footnote = document.createElement("p");
+        footnote.className = "fee-footnote";
+        footnote.textContent = t("policyFootnote");
+        container.appendChild(footnote);
+
+        var updateNote = document.createElement("p");
+        updateNote.className = "fee-update-note";
+        updateNote.textContent = t("priceChangeNotice");
+        container.appendChild(updateNote);
+      }
+
+      function renderSlip() {
+        var list = document.getElementById("slipItems");
+        var emptyEl = document.getElementById("slipEmpty");
+        var totalEl = document.getElementById("slipTotal");
+        var clearBtn = document.getElementById("clearSlipBtn");
+        if (!list || !emptyEl || !totalEl || !clearBtn) return;
+
+        list.innerHTML = "";
+        var selected = SERVICES.filter(function (s) {
+          return state.selectedIds.indexOf(s.id) !== -1;
+        });
+
+        var total = 0;
+        if (selected.length === 0) {
+          list.hidden = true;
+          emptyEl.hidden = false;
+          clearBtn.hidden = true;
+        } else {
+          list.hidden = false;
+          emptyEl.hidden = true;
+          clearBtn.hidden = false;
+
+          selected.forEach(function (service) {
+            total += service.price;
+            var li = document.createElement("li");
+            li.className = "slip-item";
+
+            var left = document.createElement("span");
+            left.className = "slip-item__left";
+
+            var removeBtn = document.createElement("button");
+            removeBtn.type = "button";
+            removeBtn.className = "slip-item__remove";
+            removeBtn.setAttribute("aria-label", t("removeItemAria") + ": " + service[state.lang]);
+            removeBtn.textContent = "×";
+            removeBtn.addEventListener("click", function () {
+              toggleService(service.id);
+            });
+
+            var nameSpan = document.createElement("span");
+            nameSpan.className = "slip-item__name";
+            nameSpan.textContent = service[state.lang];
+
+            left.appendChild(removeBtn);
+            left.appendChild(nameSpan);
+
+            var priceSpan = document.createElement("span");
+            priceSpan.className = "slip-item__price";
+            priceSpan.textContent = formatEur(service.price);
+
+            li.appendChild(left);
+            li.appendChild(priceSpan);
+            list.appendChild(li);
+          });
+        }
+
+        totalEl.textContent = formatEur(total);
+      }
+
+      function toggleService(id) {
+        var idx = state.selectedIds.indexOf(id);
+        if (idx === -1) {
+          state.selectedIds.push(id);
+        } else {
+          state.selectedIds.splice(idx, 1);
+        }
+        clearCopyStatus();
+        renderFeeMenu();
+        renderSlip();
+      }
+
+      function clearCopyStatus() {
+        var status = document.getElementById("copyStatus");
+        if (status) status.textContent = "";
+        if (copyTimer) {
+          clearTimeout(copyTimer);
+          copyTimer = null;
+        }
+      }
+
+      function buildSummaryText() {
+        var selected = SERVICES.filter(function (s) {
+          return state.selectedIds.indexOf(s.id) !== -1;
+        });
+        var total = selected.reduce(function (sum, item) {
+          return sum + item.price;
+        }, 0);
+        var noteInput = document.getElementById("slipNote");
+        var noteVal = noteInput ? noteInput.value.trim() : "";
+
+        var lines = [
+          t("summaryTitle"),
+          t("summaryPet") + ": " + getPetLabel(),
+          t("summaryWindow") + ": " + state.window
+        ];
+
+        if (selected.length > 0) {
+          lines.push(t("summaryServices") + ":");
+          selected.forEach(function (service) {
+            lines.push("- " + service[state.lang] + " — " + formatEur(service.price));
+          });
+        } else {
+          lines.push(t("summaryServices") + ": " + t("summaryNone"));
+        }
+
+        if (noteVal) {
+          lines.push(t("summaryNote") + ": " + noteVal);
+        }
+
+        lines.push(t("summaryTotal") + ": " + formatEur(total));
+        lines.push(t("summaryPolicy"));
+
+        return lines.join("\n");
+      }
+
+      function fallbackCopy(text) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = false;
+        try {
+          ok = document.execCommand("copy");
+        } catch (err) {
+          ok = false;
+        }
+        document.body.removeChild(ta);
+        return ok;
+      }
+
+      function showCopyFeedback(ok) {
+        var status = document.getElementById("copyStatus");
+        if (!status) return;
+        status.textContent = ok ? t("copyDone") : t("copyFail");
+        if (copyTimer) clearTimeout(copyTimer);
+        copyTimer = setTimeout(function () {
+          status.textContent = "";
+          copyTimer = null;
+        }, 3200);
+      }
+
+      function handleCopy() {
+        var text = buildSummaryText();
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          navigator.clipboard.writeText(text).then(function () {
+            showCopyFeedback(true);
+          }, function () {
+            showCopyFeedback(fallbackCopy(text));
+          });
+        } else {
+          showCopyFeedback(fallbackCopy(text));
+        }
+      }
+
+      function applyLanguage(lang) {
+        state.lang = lang === "ru" ? "ru" : "lv";
+        document.documentElement.lang = state.lang;
+        document.title = t("pageTitle");
+
+        var metaDesc = document.querySelector('meta[name="description"]');
+        if (metaDesc) metaDesc.setAttribute("content", t("pageDesc"));
+
+        document.querySelectorAll("[data-i18n]").forEach(function (el) {
+          var key = el.getAttribute("data-i18n");
+          if (key) el.textContent = t(key);
+        });
+
+        document.querySelectorAll("[data-i18n-html]").forEach(function (el) {
+          var key = el.getAttribute("data-i18n-html");
+          if (key) el.innerHTML = t(key);
+        });
+
+        document.querySelectorAll("[data-i18n-placeholder]").forEach(function (el) {
+          var key = el.getAttribute("data-i18n-placeholder");
+          if (key) el.setAttribute("placeholder", t(key));
+        });
+
+        document.querySelectorAll("[data-i18n-alt]").forEach(function (el) {
+          var key = el.getAttribute("data-i18n-alt");
+          if (key) el.setAttribute("alt", t(key));
+        });
+
+        document.querySelectorAll("[data-i18n-aria]").forEach(function (el) {
+          var key = el.getAttribute("data-i18n-aria");
+          if (key) el.setAttribute("aria-label", t(key));
+        });
+
+        document.querySelectorAll("[data-lang]").forEach(function (btn) {
+          btn.setAttribute("aria-pressed", btn.getAttribute("data-lang") === state.lang ? "true" : "false");
+        });
+
+        clearCopyStatus();
+        renderFeeMenu();
+        renderSlip();
+      }
+
+      function bindControls() {
+        document.querySelectorAll("[data-lang]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            applyLanguage(btn.getAttribute("data-lang"));
+          });
+        });
+
+        document.querySelectorAll("[data-pet]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            state.pet = btn.getAttribute("data-pet");
+            document.querySelectorAll("[data-pet]").forEach(function (b) {
+              b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+            });
+            clearCopyStatus();
+          });
+        });
+
+        document.querySelectorAll("[data-window]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            state.window = btn.getAttribute("data-window");
+            document.querySelectorAll("[data-window]").forEach(function (b) {
+              b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+            });
+            clearCopyStatus();
+          });
+        });
+
+        var clearBtn = document.getElementById("clearSlipBtn");
+        if (clearBtn) {
+          clearBtn.addEventListener("click", function () {
+            state.selectedIds = [];
+            clearCopyStatus();
+            renderFeeMenu();
+            renderSlip();
+          });
+        }
+
+        var copyBtn = document.getElementById("copySlipBtn");
+        if (copyBtn) {
+          copyBtn.addEventListener("click", handleCopy);
+        }
+      }
+
+      bindControls();
+      applyLanguage("lv");
+    })();
+  </script>
+</body>
+</html>

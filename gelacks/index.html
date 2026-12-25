@@ -1,0 +1,3124 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; script-src 'self' 'unsafe-inline'; base-uri 'self'; form-action 'self';">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>SIA «Gelacks» — Pulverkrāsošana un skrošu strūklošana | Rīga, LV-1005</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --concrete: #ECEBE7;
+      --paper: #FAF9F6;
+      --ink: #111111;
+      --muted: #575652;
+      --grid-line: #D4D2CC;
+      --primer: #E54815;
+      --pass: #15633B;
+      --pass-bg: #EBF3EE;
+      --fail-bg: #FBECE8;
+      --dark-hairline: #2B2B29;
+      --font-display: 'Manrope', 'Inter', sans-serif;
+      --font-sans: 'Inter', 'Manrope', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      border-radius: 0px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--concrete);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background: var(--concrete);
+      color: var(--ink);
+      line-height: 1.45;
+      overflow-x: clip;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select {
+      font: inherit;
+      color: inherit;
+      background: transparent;
+      border: none;
+      outline: none;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+    }
+
+    /* ============ TOP DEMO STRIP ============ */
+    .demo-strip {
+      background: var(--ink);
+      color: var(--paper);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 7px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid var(--dark-hairline);
+    }
+
+    .demo-strip__right {
+      color: #A7A59F;
+      white-space: nowrap;
+    }
+
+    /* ============ STICKY SWISS MASTHEAD ============ */
+    .masthead {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--paper);
+      border-bottom: 1px solid var(--ink);
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto auto auto;
+      align-items: stretch;
+    }
+
+    .mast-cell {
+      display: flex;
+      align-items: center;
+      padding: 0 20px;
+      min-height: 58px;
+      border-right: 1px solid var(--ink);
+      min-width: 0;
+    }
+
+    .mast-cell:last-child {
+      border-right: none;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      line-height: 1;
+      padding-right: 28px;
+    }
+
+    .brand__word {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 22px;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+    }
+
+    .brand__sub {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-top: 3px;
+      text-transform: uppercase;
+    }
+
+    .mast-spec {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      gap: 18px;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    .mast-spec strong {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .mast-nav {
+      gap: 0;
+      padding: 0;
+    }
+
+    .mast-nav a {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0 16px;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      border-right: 1px solid var(--grid-line);
+      transition: background 0.12s linear, color 0.12s linear;
+      white-space: nowrap;
+    }
+
+    .mast-nav a:last-child {
+      border-right: none;
+    }
+
+    .mast-nav a:hover {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .lang-switch {
+      padding: 0;
+      display: flex;
+      align-items: stretch;
+    }
+
+    .lang-btn {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 0 14px;
+      min-width: 44px;
+      height: 100%;
+      color: var(--muted);
+      border-right: 1px solid var(--grid-line);
+      transition: background 0.12s linear, color 0.12s linear;
+    }
+
+    .lang-btn:last-child {
+      border-right: none;
+    }
+
+    .lang-btn.is-active {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .mast-phone {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+      transition: background 0.12s linear, color 0.12s linear;
+    }
+
+    .mast-phone:hover {
+      background: var(--primer);
+      color: var(--paper);
+    }
+
+    /* ============ HERO SECTION ============ */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      border-bottom: 1px solid var(--ink);
+      background: var(--paper);
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-right: 1px solid var(--ink);
+      min-width: 0;
+    }
+
+    .hero-copy__top {
+      padding: 40px 36px 32px;
+    }
+
+    .spec-index-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 20px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--grid-line);
+      margin-bottom: 28px;
+    }
+
+    .spec-index-row .accent-tag {
+      color: var(--primer);
+      font-weight: 700;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(2.45rem, 4.9vw, 4.65rem);
+      line-height: 0.94;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+      word-break: break-word;
+    }
+
+    .hero-lead {
+      font-size: 16px;
+      line-height: 1.55;
+      color: var(--muted);
+      max-width: 56ch;
+      margin-bottom: 32px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      padding: 15px 22px;
+      border: 1px solid var(--ink);
+      transition: background 0.12s linear, color 0.12s linear, border-color 0.12s linear;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .btn-primary:hover {
+      background: var(--primer);
+      border-color: var(--primer);
+      color: var(--paper);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--ink);
+    }
+
+    .btn-outline:hover {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .btn-primer {
+      background: var(--primer);
+      border-color: var(--primer);
+      color: var(--paper);
+    }
+
+    .btn-primer:hover {
+      background: var(--ink);
+      border-color: var(--ink);
+    }
+
+    .hero-stamps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 1px solid var(--ink);
+      background: var(--concrete);
+    }
+
+    .hero-stamp {
+      padding: 18px 22px;
+      border-right: 1px solid var(--ink);
+      min-width: 0;
+    }
+
+    .hero-stamp:last-child {
+      border-right: none;
+    }
+
+    .hero-stamp__k {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .hero-stamp__v {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .hero-media {
+      position: relative;
+      background: var(--ink);
+      min-height: 460px;
+      overflow: hidden;
+      min-width: 0;
+    }
+
+    .hero-media img {
+      object-position: center center;
+      filter: contrast(1.06);
+    }
+
+    .hero-media__stamp-top {
+      position: absolute;
+      top: 0;
+      right: 0;
+      background: var(--ink);
+      color: var(--paper);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 8px 12px;
+      border-left: 1px solid var(--dark-hairline);
+      border-bottom: 1px solid var(--dark-hairline);
+    }
+
+    .hero-media__stamp-bottom {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      right: 0;
+      background: rgba(17, 17, 17, 0.9);
+      color: var(--paper);
+      border-top: 1px solid var(--dark-hairline);
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .hero-media__stamp-bottom .fig-id {
+      color: var(--primer);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* ============ CHAMBER CAPACITY STRIP ============ */
+    .capacity-strip {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      background: var(--concrete);
+      border-bottom: 1px solid var(--ink);
+    }
+
+    .cap-cell {
+      padding: 26px 36px;
+      border-right: 1px solid var(--ink);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .cap-cell:last-child {
+      border-right: none;
+    }
+
+    .cap-cell__label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .cap-cell__value {
+      font-family: var(--font-mono);
+      font-size: clamp(1.35rem, 2.5vw, 2.15rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .cap-cell__note {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* ============ SECTION HEADER BAR ============ */
+    .section-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 36px;
+      background: var(--paper);
+      border-bottom: 1px solid var(--ink);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .section-bar--concrete {
+      background: var(--concrete);
+    }
+
+    .section-bar__title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-bar__num {
+      color: var(--primer);
+    }
+
+    .section-bar__meta {
+      color: var(--muted);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    /* ============ CHAMBER FIT TERMINAL ============ */
+    .terminal-section {
+      background: var(--paper);
+      border-bottom: 1px solid var(--ink);
+    }
+
+    .terminal-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    }
+
+    .term-controls {
+      border-right: 1px solid var(--ink);
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .term-block {
+      padding: 24px 30px;
+      border-bottom: 1px solid var(--grid-line);
+    }
+
+    .term-block:last-child {
+      border-bottom: none;
+      flex: 1;
+    }
+
+    .field-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+
+    .field-label span.sub {
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    /* Process Segmented Toggle */
+    .process-group {
+      display: grid;
+      grid-template-columns: 1fr;
+      border: 1px solid var(--ink);
+    }
+
+    .proc-btn {
+      text-align: left;
+      padding: 12px 14px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--ink);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.12s linear, color 0.12s linear;
+    }
+
+    .proc-btn:last-child {
+      border-bottom: none;
+    }
+
+    .proc-btn .proc-tag {
+      font-size: 10px;
+      font-weight: 400;
+      opacity: 0.72;
+    }
+
+    .proc-btn.is-active {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .proc-btn.is-active .proc-tag {
+      color: var(--primer);
+      opacity: 1;
+      font-weight: 700;
+    }
+
+    /* Preset Links */
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .preset-btn {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 5px 8px;
+      border: 1px solid var(--grid-line);
+      color: var(--muted);
+      transition: border-color 0.12s linear, color 0.12s linear, background 0.12s linear;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+      background: var(--concrete);
+    }
+
+    /* Numeric Dimensions */
+    .dim-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border: 1px solid var(--ink);
+    }
+
+    .dim-cell {
+      display: flex;
+      flex-direction: column;
+      border-right: 1px solid var(--ink);
+      min-width: 0;
+    }
+
+    .dim-cell:last-child {
+      border-right: none;
+    }
+
+    .dim-cell label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 8px 10px 4px;
+      background: var(--concrete);
+      border-bottom: 1px solid var(--grid-line);
+    }
+
+    .dim-input-wrap {
+      display: flex;
+      align-items: center;
+      padding: 0 10px;
+      background: var(--paper);
+    }
+
+    .dim-input-wrap input {
+      width: 100%;
+      font-family: var(--font-mono);
+      font-size: 17px;
+      font-weight: 700;
+      padding: 10px 0;
+      min-width: 0;
+      background: transparent;
+    }
+
+    .dim-input-wrap input:focus {
+      color: var(--primer);
+    }
+
+    .dim-unit {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      margin-left: 4px;
+    }
+
+    .meta-inputs {
+      display: grid;
+      grid-template-columns: 110px minmax(0, 1fr);
+      border: 1px solid var(--ink);
+      margin-top: 14px;
+    }
+
+    .meta-cell {
+      display: flex;
+      flex-direction: column;
+      border-right: 1px solid var(--ink);
+      min-width: 0;
+    }
+
+    .meta-cell:last-child {
+      border-right: none;
+    }
+
+    .meta-cell label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 7px 10px 3px;
+      background: var(--concrete);
+      border-bottom: 1px solid var(--grid-line);
+    }
+
+    .meta-cell input {
+      padding: 10px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 500;
+      width: 100%;
+      min-width: 0;
+    }
+
+    .meta-cell input::placeholder {
+      color: #8E8C86;
+    }
+
+    /* RAL Fan Deck */
+    .ral-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .ral-chip {
+      border: 1px solid var(--grid-line);
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      text-align: left;
+      background: var(--paper);
+      transition: border-color 0.12s linear, background 0.12s linear;
+      min-width: 0;
+    }
+
+    .ral-chip:hover {
+      border-color: var(--ink);
+    }
+
+    .ral-chip.is-active {
+      border: 1px solid var(--ink);
+      border-bottom: 3px solid var(--primer);
+      background: var(--concrete);
+      padding-bottom: 6px;
+    }
+
+    .ral-chip--custom {
+      grid-column: span 2;
+    }
+
+    .ral-swatch {
+      height: 22px;
+      width: 100%;
+      border-radius: 2px;
+      border: 1px solid rgba(17, 17, 17, 0.22);
+    }
+
+    .ral-code {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .ral-name {
+      font-size: 10px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ral-disabled-note {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 10px;
+      display: none;
+    }
+
+    .ral-block.is-dimmed .ral-grid {
+      opacity: 0.42;
+    }
+
+    .ral-block.is-dimmed .ral-disabled-note {
+      display: block;
+    }
+
+    /* Right Output Column */
+    .term-output {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-width: 0;
+      background: var(--paper);
+    }
+
+    .blueprint-wrap {
+      padding: 24px 30px;
+      border-bottom: 1px solid var(--ink);
+      background-image:
+        linear-gradient(to right, rgba(212, 210, 204, 0.35) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(212, 210, 204, 0.35) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    .blueprint-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 16px;
+    }
+
+    .blueprint-head__legend {
+      display: flex;
+      gap: 14px;
+      font-size: 10px;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .legend-box {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border: 1px solid var(--ink);
+      background: transparent;
+    }
+
+    .legend-box--pass {
+      border-color: var(--pass);
+      background: rgba(21, 99, 59, 0.16);
+    }
+
+    .legend-box--fail {
+      border-color: var(--primer);
+      background: rgba(229, 72, 21, 0.18);
+    }
+
+    .diagram-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .diagram-card {
+      background: var(--paper);
+      border: 1px solid var(--ink);
+      padding: 12px 14px 10px;
+    }
+
+    .diagram-card.is-inactive {
+      opacity: 0.42;
+    }
+
+    .diagram-card__top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .diagram-card__svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Status Badges (NO pills, NO emojis) */
+    .badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border: 1px solid var(--ink);
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+    }
+
+    .badge-pass {
+      color: var(--pass);
+      border-color: var(--pass);
+      background: var(--pass-bg);
+    }
+
+    .badge-fail {
+      color: var(--primer);
+      border-color: var(--primer);
+      background: var(--fail-bg);
+    }
+
+    .badge-na {
+      color: var(--muted);
+      border-color: var(--grid-line);
+      background: var(--concrete);
+    }
+
+    /* Results Ledger Table */
+    .result-ledger {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-bottom: 1px solid var(--ink);
+    }
+
+    .res-cell {
+      padding: 18px 20px;
+      border-right: 1px solid var(--ink);
+      min-width: 0;
+    }
+
+    .res-cell:last-child {
+      border-right: none;
+    }
+
+    .res-cell__k {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .res-cell__v {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .res-cell__sub {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 6px;
+      line-height: 1.35;
+    }
+
+    .term-note {
+      padding: 12px 30px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      border-bottom: 1px solid var(--grid-line);
+      background: var(--concrete);
+      line-height: 1.45;
+    }
+
+    .term-actions {
+      padding: 20px 30px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: 12px;
+    }
+
+    .term-actions .btn {
+      width: 100%;
+      padding: 15px 14px;
+      text-align: center;
+      white-space: normal;
+      line-height: 1.25;
+    }
+
+    /* ============ PHOTO MONOGRAPH ============ */
+    .monograph {
+      background: var(--concrete);
+      border-bottom: 1px solid var(--ink);
+    }
+
+    .mono-row-feature {
+      display: grid;
+      grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+      border-bottom: 1px solid var(--ink);
+    }
+
+    .mono-row-triple {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .plate {
+      display: flex;
+      flex-direction: column;
+      border-right: 1px solid var(--ink);
+      background: var(--paper);
+      min-width: 0;
+    }
+
+    .plate:last-child {
+      border-right: none;
+    }
+
+    .plate__media {
+      position: relative;
+      background: var(--ink);
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      border-bottom: 1px solid var(--ink);
+    }
+
+    .plate--wide .plate__media {
+      aspect-ratio: 16 / 10;
+    }
+
+    .plate--tall .plate__media {
+      aspect-ratio: auto;
+      flex: 1;
+      min-height: 300px;
+    }
+
+    .plate__img-idx {
+      position: absolute;
+      top: 0;
+      left: 0;
+      background: var(--ink);
+      color: var(--paper);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 6px 10px;
+    }
+
+    .plate__cap {
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      background: var(--paper);
+    }
+
+    .plate__cap-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--primer);
+      font-weight: 700;
+    }
+
+    .plate__cap-top span:last-child {
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .plate__title {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .plate__desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    /* ============ CAPABILITIES & 3-STAGE LEDGER ============ */
+    .process-section {
+      background: var(--paper);
+      border-bottom: 1px solid var(--ink);
+    }
+
+    .cap-ledger {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-bottom: 1px solid var(--ink);
+      background: var(--concrete);
+    }
+
+    .cap-ledger__item {
+      padding: 26px 30px;
+      border-right: 1px solid var(--ink);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .cap-ledger__item:last-child {
+      border-right: none;
+    }
+
+    .cap-ledger__code {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--primer);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .cap-ledger__title {
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .cap-ledger__text {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .stage-row {
+      display: grid;
+      grid-template-columns: 110px minmax(0, 1fr) 260px;
+      border-bottom: 1px solid var(--ink);
+      align-items: stretch;
+    }
+
+    .stage-row:last-child {
+      border-bottom: none;
+    }
+
+    .stage-num {
+      font-family: var(--font-display);
+      font-size: 46px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      padding: 28px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-right: 1px solid var(--ink);
+      color: var(--ink);
+      background: var(--paper);
+    }
+
+    .stage-body {
+      padding: 28px 32px;
+      border-right: 1px solid var(--ink);
+      min-width: 0;
+    }
+
+    .stage-body__title {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .stage-body__desc {
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 62ch;
+      line-height: 1.55;
+    }
+
+    .stage-spec {
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      background: var(--concrete);
+    }
+
+    .stage-spec__k {
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .stage-spec__v {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    /* ============ HERITAGE & CONTACTS ============ */
+    .contacts-section {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      background: var(--concrete);
+      border-bottom: 1px solid var(--ink);
+    }
+
+    .heritage-col {
+      padding: 40px 36px;
+      border-right: 1px solid var(--ink);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+      min-width: 0;
+    }
+
+    .heritage-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.65rem, 2.8vw, 2.35rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .heritage-text {
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.55;
+      max-width: 44ch;
+    }
+
+    .registry-box {
+      border-top: 1px solid var(--ink);
+      padding-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      font-family: var(--font-mono);
+    }
+
+    .reg-item__k {
+      font-size: 10px;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .reg-item__v {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .directors-col {
+      display: flex;
+      flex-direction: column;
+      background: var(--paper);
+      min-width: 0;
+    }
+
+    .dir-card {
+      padding: 28px 36px;
+      border-bottom: 1px solid var(--ink);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .dir-card:last-child {
+      border-bottom: none;
+    }
+
+    .dir-role {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primer);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .dir-name {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .dir-phone {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .dir-btns {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .dir-btns .btn {
+      padding: 11px 16px;
+      font-size: 11px;
+    }
+
+    .addr-strip {
+      padding: 24px 36px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      background: var(--paper);
+    }
+
+    .addr-strip__main {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .addr-strip__sub {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* ============ COLOPHON FOOTER ============ */
+    .colophon {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .colophon-top {
+      padding: 36px 36px 28px;
+      border-bottom: 1px solid var(--dark-hairline);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .colophon-wordmark {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(2.8rem, 7vw, 6rem);
+      line-height: 0.85;
+      letter-spacing: -0.05em;
+      text-transform: uppercase;
+    }
+
+    .colophon-stamp {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: #A7A59F;
+      text-transform: uppercase;
+      text-align: right;
+      line-height: 1.6;
+    }
+
+    .colophon-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-bottom: 1px solid var(--dark-hairline);
+    }
+
+    .col-cell {
+      padding: 24px 30px;
+      border-right: 1px solid var(--dark-hairline);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.6;
+      min-width: 0;
+    }
+
+    .col-cell:last-child {
+      border-right: none;
+    }
+
+    .col-cell__k {
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #8A8882;
+      margin-bottom: 8px;
+    }
+
+    .col-cell a:hover {
+      color: var(--primer);
+    }
+
+    .colophon-bottom {
+      padding: 16px 36px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #8A8882;
+    }
+
+    /* ============ MOBILE FIXED BAR ============ */
+    .mobile-bar {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 200;
+      grid-template-columns: 1fr 1fr;
+      border-top: 1px solid var(--ink);
+      background: var(--paper);
+    }
+
+    .mobile-bar a {
+      height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .mobile-bar a:first-child {
+      background: var(--paper);
+      color: var(--ink);
+      border-right: 1px solid var(--ink);
+    }
+
+    .mobile-bar a:last-child {
+      background: var(--ink);
+      color: var(--paper);
+      border-left: 3px solid var(--primer);
+    }
+
+    /* ============ RESPONSIVE ============ */
+    @media (max-width: 1120px) {
+      .mast-spec {
+        display: none;
+      }
+
+      .masthead {
+        grid-template-columns: auto minmax(0, 1fr) auto auto;
+      }
+
+      .mast-nav {
+        justify-content: flex-end;
+      }
+
+      .terminal-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .term-controls {
+        border-right: none;
+        border-bottom: 1px solid var(--ink);
+      }
+
+      .contacts-section {
+        grid-template-columns: 1fr;
+      }
+
+      .heritage-col {
+        border-right: none;
+        border-bottom: 1px solid var(--ink);
+      }
+
+      .colophon-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .col-cell:nth-child(2) {
+        border-right: none;
+      }
+
+      .col-cell:nth-child(1),
+      .col-cell:nth-child(2) {
+        border-bottom: 1px solid var(--dark-hairline);
+      }
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-copy {
+        border-right: none;
+        border-bottom: 1px solid var(--ink);
+      }
+
+      .hero-media {
+        min-height: 320px;
+        aspect-ratio: 4 / 3;
+      }
+
+      .mono-row-feature {
+        grid-template-columns: 1fr;
+      }
+
+      .plate--wide {
+        border-right: none;
+        border-bottom: 1px solid var(--ink);
+      }
+
+      .plate--tall .plate__media {
+        aspect-ratio: 4 / 3;
+        min-height: 0;
+      }
+
+      .mono-row-triple {
+        grid-template-columns: 1fr;
+      }
+
+      .mono-row-triple .plate {
+        border-right: none;
+        border-bottom: 1px solid var(--ink);
+      }
+
+      .mono-row-triple .plate:last-child {
+        border-bottom: none;
+      }
+
+      .cap-ledger {
+        grid-template-columns: 1fr;
+      }
+
+      .cap-ledger__item {
+        border-right: none;
+        border-bottom: 1px solid var(--ink);
+      }
+
+      .cap-ledger__item:last-child {
+        border-bottom: none;
+      }
+
+      .stage-row {
+        grid-template-columns: 76px minmax(0, 1fr);
+      }
+
+      .stage-body {
+        border-right: none;
+      }
+
+      .stage-spec {
+        grid-column: 1 / -1;
+        border-top: 1px solid var(--grid-line);
+        padding: 14px 20px;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding-bottom: 54px;
+      }
+
+      .demo-strip {
+        padding: 6px 12px;
+        font-size: 9px;
+        letter-spacing: 0.05em;
+      }
+
+      .demo-strip__right {
+        display: none;
+      }
+
+      .masthead {
+        grid-template-columns: minmax(0, 1fr) auto auto;
+      }
+
+      .mast-nav {
+        display: none;
+      }
+
+      .mast-cell {
+        padding: 0 12px;
+        min-height: 50px;
+      }
+
+      .brand {
+        padding-right: 10px;
+      }
+
+      .brand__word {
+        font-size: 18px;
+      }
+
+      .brand__sub {
+        font-size: 9px;
+      }
+
+      .lang-btn {
+        padding: 0 10px;
+        min-width: 38px;
+        font-size: 10px;
+      }
+
+      .mast-phone {
+        font-size: 11px;
+        padding: 0 10px;
+      }
+
+      .hero-copy__top {
+        padding: 24px 16px 22px;
+      }
+
+      .spec-index-row {
+        font-size: 10px;
+        gap: 6px 12px;
+        padding-bottom: 16px;
+        margin-bottom: 18px;
+      }
+
+      .hero-title {
+        font-size: 2.3rem;
+        line-height: 0.96;
+        margin-bottom: 16px;
+      }
+
+      .hero-lead {
+        font-size: 14px;
+        margin-bottom: 22px;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+      }
+
+      .hero-stamps {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-stamp {
+        border-right: none;
+        border-bottom: 1px solid var(--ink);
+        padding: 12px 16px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .hero-stamp:last-child {
+        border-bottom: none;
+      }
+
+      .hero-stamp__k {
+        margin-bottom: 0;
+      }
+
+      .hero-media {
+        min-height: 250px;
+      }
+
+      .hero-media__stamp-bottom {
+        font-size: 10px;
+        padding: 9px 12px;
+      }
+
+      .capacity-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .cap-cell {
+        border-right: none;
+        border-bottom: 1px solid var(--ink);
+        padding: 18px 16px;
+      }
+
+      .cap-cell:last-child {
+        border-bottom: none;
+      }
+
+      .section-bar {
+        padding: 13px 16px;
+        font-size: 10px;
+      }
+
+      .term-block {
+        padding: 18px 16px;
+      }
+
+      .dim-input-wrap input {
+        font-size: 15px;
+      }
+
+      .ral-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .meta-inputs {
+        grid-template-columns: 84px minmax(0, 1fr);
+      }
+
+      .blueprint-wrap {
+        padding: 16px 14px;
+      }
+
+      .diagram-card {
+        padding: 10px 10px 8px;
+      }
+
+      .result-ledger {
+        grid-template-columns: 1fr;
+      }
+
+      .res-cell {
+        border-right: none;
+        border-bottom: 1px solid var(--ink);
+        padding: 14px 16px;
+      }
+
+      .res-cell:last-child {
+        border-bottom: none;
+      }
+
+      .term-note {
+        padding: 12px 16px;
+      }
+
+      .term-actions {
+        grid-template-columns: 1fr;
+        padding: 16px;
+      }
+
+      .plate__cap {
+        padding: 12px 16px;
+      }
+
+      .cap-ledger__item {
+        padding: 20px 16px;
+      }
+
+      .stage-num {
+        font-size: 30px;
+        padding: 20px 10px;
+      }
+
+      .stage-body {
+        padding: 20px 16px;
+      }
+
+      .stage-body__title {
+        font-size: 17px;
+      }
+
+      .heritage-col {
+        padding: 24px 16px;
+      }
+
+      .registry-box {
+        grid-template-columns: 1fr;
+      }
+
+      .dir-card {
+        padding: 20px 16px;
+      }
+
+      .addr-strip {
+        padding: 20px 16px;
+      }
+
+      .colophon-top {
+        padding: 26px 16px 20px;
+      }
+
+      .colophon-stamp {
+        text-align: left;
+      }
+
+      .colophon-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .col-cell {
+        border-right: none;
+        border-bottom: 1px solid var(--dark-hairline);
+        padding: 18px 16px;
+      }
+
+      .col-cell:last-child {
+        border-bottom: none;
+      }
+
+      .colophon-bottom {
+        padding: 14px 16px;
+      }
+
+      .mobile-bar {
+        display: grid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP DEMO STRIP -->
+  <div class="demo-strip">
+    <span data-i18n="demo_left">SPEC // DEMO KONCEPTS — SIA «GELACKS» (LV-1005)</span>
+    <span class="demo-strip__right" data-i18n="demo_right">REĢ. NR. 40003974669 · RĀMUĻU IELA 8, RĪGA</span>
+  </div>
+
+  <!-- STICKY SWISS GRID MASTHEAD -->
+  <header class="masthead">
+    <a href="#top" class="mast-cell brand">
+      <span class="brand__word">GELACKS</span>
+      <span class="brand__sub">SIA · LV-1005</span>
+    </a>
+
+    <div class="mast-cell mast-spec">
+      <span><span data-i18n="mast_oven_lbl">OVEN</span> <strong>5300×1650×1550</strong></span>
+      <span><span data-i18n="mast_blast_lbl">BLAST</span> <strong>5000×4000×4000</strong></span>
+    </div>
+
+    <nav class="mast-cell mast-nav" aria-label="Navigation">
+      <a href="#terminal" data-i18n="nav_calc">Terminālis</a>
+      <a href="#monograph" data-i18n="nav_mono">Monogrāfija</a>
+      <a href="#process" data-i18n="nav_proc">Process</a>
+      <a href="#contacts" data-i18n="nav_cont">Kontakti</a>
+    </nav>
+
+    <div class="mast-cell lang-switch" role="group" aria-label="Language switch">
+      <button type="button" class="lang-btn is-active" data-lang="lv">LV</button>
+      <button type="button" class="lang-btn" data-lang="ru">RU</button>
+    </div>
+
+    <a href="tel:+37129711739" class="mast-cell mast-phone">+371 29711739</a>
+  </header>
+
+  <main id="top">
+
+    <!-- ASYMMETRIC EDITORIAL HERO -->
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="hero-copy__top">
+          <div class="spec-index-row">
+            <span class="accent-tag" data-i18n="hero_tag">RŪPNIECISKĀ SPECIFIKĀCIJA</span>
+            <span data-i18n="hero_meta_1">20+ GADI / 3 PAAUDZES</span>
+            <span>RĀMUĻU IELA 8, RĪGA</span>
+          </div>
+
+          <h1 class="hero-title" data-i18n="hero_title">Metāla pulverkrāsošana un skrošu strūklošana</h1>
+
+          <p class="hero-lead" data-i18n="hero_lead">
+            Ģimenes metālapstrādes uzņēmums trijās paaudzēs. Pilns virsmas sagatavošanas un pretkorozijas aizsardzības cikls — pulvergruntis, pulverkrāsas un metāla strūklošana Rīgā.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#terminal" class="btn btn-primary" data-i18n="hero_cta_calc">Pārbaudīt detaļas gabarītus</a>
+            <a href="https://wa.me/37129711739" target="_blank" rel="noopener noreferrer" class="btn btn-outline" id="hero-wa-link" data-i18n="hero_cta_wa">WhatsApp — Ričards</a>
+          </div>
+        </div>
+
+        <div class="hero-stamps">
+          <div class="hero-stamp">
+            <div class="hero-stamp__k" data-i18n="stamp_1_k">Pieredze</div>
+            <div class="hero-stamp__v" data-i18n="stamp_1_v">20+ gadi / 3 paaudzes</div>
+          </div>
+          <div class="hero-stamp">
+            <div class="hero-stamp__k" data-i18n="stamp_2_k">Krāsns gabarīti</div>
+            <div class="hero-stamp__v">5300 × 1650 × 1550 mm</div>
+          </div>
+          <div class="hero-stamp">
+            <div class="hero-stamp__k" data-i18n="stamp_3_k">Ražotne</div>
+            <div class="hero-stamp__v">Rāmuļu iela 8, LV-1005</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-media">
+        <img src="./img/blast_03.webp" alt="Melni pulverkrāsoti metāla kronšteini un diski cietināšanas kamerā SIA Gelacks" fetchpriority="high" decoding="async">
+        <div class="hero-media__stamp-top">LV-1005 / RĪGA</div>
+        <div class="hero-media__stamp-bottom">
+          <span class="fig-id">FIG. 01</span>
+          <span data-i18n="fig_01_cap">Pulverkrāsošanas kamera — glancēti melns pārklājums</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAMBER CAPACITIES STRIP -->
+    <section class="capacity-strip" aria-label="Chamber dimensions">
+      <div class="cap-cell">
+        <div class="cap-cell__label" data-i18n="cap_oven_lbl">01 / Cietināšanas krāsns darba zona</div>
+        <div class="cap-cell__value">5300 × 1650 × 1550 mm</div>
+        <div class="cap-cell__note" data-i18n="cap_oven_note">Pulvergruntis un pulverkrāsas — gariem rāmjiem, vārtiem, sijām un auto detaļām</div>
+      </div>
+      <div class="cap-cell">
+        <div class="cap-cell__label" data-i18n="cap_blast_lbl">02 / Skrošu strūklošanas kamera</div>
+        <div class="cap-cell__value">5000 × 4000 × 4000 mm</div>
+        <div class="cap-cell__note" data-i18n="cap_blast_note">Neapstrādātu un krāsotu metāla virsmu attīrīšana līdz tīram metālam</div>
+      </div>
+    </section>
+
+    <!-- ENGINEER'S CHAMBER FIT TERMINAL -->
+    <section class="terminal-section" id="terminal">
+      <div class="section-bar">
+        <div class="section-bar__title">
+          <span class="section-bar__num">FIG. 02</span>
+          <span data-i18n="term_bar_title">Inženiera gabarītu pārbaudes terminālis</span>
+        </div>
+        <div class="section-bar__meta" data-i18n="term_bar_meta">3D ORIENTĀCIJAS PĀRBAUDE</div>
+      </div>
+
+      <div class="terminal-grid">
+        <!-- LEFT: CONTROLS -->
+        <div class="term-controls">
+          <div class="term-block">
+            <div class="field-label">
+              <span data-i18n="lbl_process">01. Apstrādes cikls</span>
+              <span class="sub" data-i18n="lbl_req">Obligāts</span>
+            </div>
+            <div class="process-group" role="radiogroup" aria-label="Process selection">
+              <button type="button" class="proc-btn is-active" data-process="both">
+                <span data-i18n="proc_both">Strūklošana + krāsošana</span>
+                <span class="proc-tag" data-i18n="proc_tag_both">2 KAMERAS</span>
+              </button>
+              <button type="button" class="proc-btn" data-process="powder">
+                <span data-i18n="proc_powder">Tikai pulverkrāsošana</span>
+                <span class="proc-tag">5300×1650×1550</span>
+              </button>
+              <button type="button" class="proc-btn" data-process="blast">
+                <span data-i18n="proc_blast">Tikai strūklošana</span>
+                <span class="proc-tag">5000×4000×4000</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="term-block">
+            <div class="field-label">
+              <span data-i18n="lbl_dims">02. Detaļas gabarīti (mm)</span>
+              <span class="sub">L × W × H</span>
+            </div>
+            <div class="dim-grid">
+              <div class="dim-cell">
+                <label for="inp-l" data-i18n="lbl_l">Garums (L)</label>
+                <div class="dim-input-wrap">
+                  <input type="number" id="inp-l" value="1950" min="1" max="20000" step="10" inputmode="numeric">
+                  <span class="dim-unit">mm</span>
+                </div>
+              </div>
+              <div class="dim-cell">
+                <label for="inp-w" data-i18n="lbl_w">Platums (W)</label>
+                <div class="dim-input-wrap">
+                  <input type="number" id="inp-w" value="780" min="1" max="20000" step="10" inputmode="numeric">
+                  <span class="dim-unit">mm</span>
+                </div>
+              </div>
+              <div class="dim-cell">
+                <label for="inp-h" data-i18n="lbl_h">Augstums (H)</label>
+                <div class="dim-input-wrap">
+                  <input type="number" id="inp-h" value="560" min="1" max="20000" step="10" inputmode="numeric">
+                  <span class="dim-unit">mm</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="preset-row" aria-label="Quick presets">
+              <button type="button" class="preset-btn" data-preset="1950,780,560,1,moto" data-i18n="pre_moto">Moto rāmis</button>
+              <button type="button" class="preset-btn" data-preset="480,480,240,4,wheels" data-i18n="pre_wheels">4× diski</button>
+              <button type="button" class="preset-btn" data-preset="3200,1400,60,1,gate" data-i18n="pre_gate">Vārti 3.2m</button>
+              <button type="button" class="preset-btn" data-preset="6000,1200,120,1,beam" data-i18n="pre_beam">Sija 6.0m</button>
+            </div>
+
+            <div class="meta-inputs">
+              <div class="meta-cell">
+                <label for="inp-qty" data-i18n="lbl_qty">Skaits</label>
+                <input type="number" id="inp-qty" value="1" min="1" max="999" step="1" inputmode="numeric">
+              </div>
+              <div class="meta-cell">
+                <label for="inp-desc" data-i18n="lbl_desc">Detaļas apraksts</label>
+                <input type="text" id="inp-desc" value="" data-i18n-placeholder="ph_desc" placeholder="piem., motocikla rāmis / sijas">
+              </div>
+            </div>
+          </div>
+
+          <div class="term-block ral-block" id="ral-block">
+            <div class="field-label">
+              <span data-i18n="lbl_ral">03. RAL krāsas kods</span>
+              <span class="sub" id="ral-selected-readout">RAL 9005</span>
+            </div>
+            <div class="ral-grid" role="radiogroup" aria-label="RAL color deck">
+              <button type="button" class="ral-chip is-active" data-ral="RAL 9005" data-ral-lv="Melns" data-ral-ru="Чёрный">
+                <span class="ral-swatch" style="background:#0E0E10;"></span>
+                <span class="ral-code">9005</span>
+                <span class="ral-name" data-ral-label>Melns</span>
+              </button>
+              <button type="button" class="ral-chip" data-ral="RAL 7016" data-ral-lv="Antracīts" data-ral-ru="Антрацит">
+                <span class="ral-swatch" style="background:#383E42;"></span>
+                <span class="ral-code">7016</span>
+                <span class="ral-name" data-ral-label>Antracīts</span>
+              </button>
+              <button type="button" class="ral-chip" data-ral="RAL 9016" data-ral-lv="Balts" data-ral-ru="Белый">
+                <span class="ral-swatch" style="background:#F1F0EA;"></span>
+                <span class="ral-code">9016</span>
+                <span class="ral-name" data-ral-label>Balts</span>
+              </button>
+              <button type="button" class="ral-chip" data-ral="RAL 3020" data-ral-lv="Sarkans" data-ral-ru="Красный">
+                <span class="ral-swatch" style="background:#BB1E10;"></span>
+                <span class="ral-code">3020</span>
+                <span class="ral-name" data-ral-label>Sarkans</span>
+              </button>
+              <button type="button" class="ral-chip" data-ral="RAL 6005" data-ral-lv="Zaļš" data-ral-ru="Зелёный">
+                <span class="ral-swatch" style="background:#114232;"></span>
+                <span class="ral-code">6005</span>
+                <span class="ral-name" data-ral-label>Zaļš</span>
+              </button>
+              <button type="button" class="ral-chip" data-ral="RAL 1018" data-ral-lv="Dzeltens" data-ral-ru="Жёлтый">
+                <span class="ral-swatch" style="background:#F3DA0B;"></span>
+                <span class="ral-code">1018</span>
+                <span class="ral-name" data-ral-label>Dzeltens</span>
+              </button>
+              <button type="button" class="ral-chip ral-chip--custom" data-ral="CUSTOM" data-ral-lv="Cits RAL" data-ral-ru="Другой RAL">
+                <span class="ral-swatch" style="background:repeating-linear-gradient(45deg,#ECEBE7,#ECEBE7 4px,#111111 4px,#111111 6px);"></span>
+                <span class="ral-code" data-i18n="ral_custom_code">CITS</span>
+                <span class="ral-name" data-ral-label>Cits RAL</span>
+              </button>
+            </div>
+            <div class="ral-disabled-note" data-i18n="ral_na_note">Tikai strūklošanas režīmā RAL pārklājums netiek aprēķināts.</div>
+          </div>
+        </div>
+
+        <!-- RIGHT: LIVE CAD PLAN VIEW + RESULT -->
+        <div class="term-output">
+          <div class="blueprint-wrap">
+            <div class="blueprint-head">
+              <strong data-i18n="bp_title">2D skats no augšas (proporcionāls plāns)</strong>
+              <div class="blueprint-head__legend">
+                <span class="legend-item"><span class="legend-box"></span><span data-i18n="leg_chamber">Kamera</span></span>
+                <span class="legend-item"><span class="legend-box legend-box--pass"></span><span data-i18n="leg_pass">Detaļa der</span></span>
+                <span class="legend-item"><span class="legend-box legend-box--fail"></span><span data-i18n="leg_fail">Pārsniedz</span></span>
+              </div>
+            </div>
+
+            <div class="diagram-stack">
+              <!-- OVEN SVG CARD -->
+              <div class="diagram-card" id="card-oven">
+                <div class="diagram-card__top">
+                  <span><strong data-i18n="svg_oven_name">01. CIETINĀŠANAS KRĀSNS</strong> — 5300 × 1650 × 1550 mm</span>
+                  <span class="badge badge-pass" id="badge-oven">[DER]</span>
+                </div>
+                <svg class="diagram-card__svg" id="svg-oven" viewBox="0 0 600 180" role="img" aria-label="Powder coating curing oven top view diagram"></svg>
+              </div>
+
+              <!-- BLAST SVG CARD -->
+              <div class="diagram-card" id="card-blast">
+                <div class="diagram-card__top">
+                  <span><strong data-i18n="svg_blast_name">02. STRŪKLOŠANAS KAMERA</strong> — 5000 × 4000 × 4000 mm</span>
+                  <span class="badge badge-pass" id="badge-blast">[DER]</span>
+                </div>
+                <svg class="diagram-card__svg" id="svg-blast" viewBox="0 0 600 225" role="img" aria-label="Shot blasting chamber top view diagram"></svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3-CELL RESULT LEDGER -->
+          <div class="result-ledger">
+            <div class="res-cell">
+              <div class="res-cell__k" data-i18n="res_status_k">Kopējais spriedums</div>
+              <div class="res-cell__v" id="res-overall">[DER]</div>
+              <div class="res-cell__sub" id="res-orient-note">—</div>
+            </div>
+            <div class="res-cell">
+              <div class="res-cell__k" data-i18n="res_area_k">Kastes laukums 2(LW+LH+WH)</div>
+              <div class="res-cell__v" id="res-area">0.00 m²</div>
+              <div class="res-cell__sub" id="res-area-total">—</div>
+            </div>
+            <div class="res-cell">
+              <div class="res-cell__k" data-i18n="res_margin_k">Minimālā rezerve (mm)</div>
+              <div class="res-cell__v" id="res-margin">—</div>
+              <div class="res-cell__sub" id="res-margin-sub">—</div>
+            </div>
+          </div>
+
+          <div class="term-note" data-i18n="price_note">
+            Cena netiek rādīta automātiski — SIA «Gelacks» aprēķina izmaksas individuāli pēc detaļas ģeometrijas, metāla stāvokļa, krāsas veida un pasūtījuma apjoma.
+          </div>
+
+          <div class="term-actions">
+            <a href="https://wa.me/37129711739" target="_blank" rel="noopener noreferrer" class="btn btn-primary" id="btn-wa-quote" data-i18n="btn_wa_quote">Nosūtīt WhatsApp — Ričards (+371 29711739)</a>
+            <a href="tel:+37126549729" class="btn btn-outline" data-i18n="btn_call_germans">Zvanīt Germans (+371 26549729)</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ARCHITECTURAL PHOTO MONOGRAPH -->
+    <section class="monograph" id="monograph">
+      <div class="section-bar section-bar--concrete">
+        <div class="section-bar__title">
+          <span class="section-bar__num">03</span>
+          <span data-i18n="mono_bar_title">Ražotnes fotomonogrāfija</span>
+        </div>
+        <div class="section-bar__meta" data-i18n="mono_bar_meta">PLATES 02–06 · REĀLI OBJEKTI</div>
+      </div>
+
+      <div class="mono-row-feature">
+        <article class="plate plate--wide">
+          <div class="plate__media">
+            <img src="./img/powder_01.webp" alt="Tērauda rāmji uz pulverkrāsošanas konveijera līnijas SIA Gelacks" loading="lazy" decoding="async">
+            <span class="plate__img-idx">PLATE 02</span>
+          </div>
+          <div class="plate__cap">
+            <div class="plate__cap-top">
+              <span data-i18n="p02_tag">KONVEIJERA LĪNIJA</span>
+              <span>5300 × 1650 × 1550 MM</span>
+            </div>
+            <h3 class="plate__title" data-i18n="p02_title">Sērijveida tērauda rāmji piekaramajā trasē</h3>
+            <p class="plate__desc" data-i18n="p02_desc">Konstrukciju piekare nodrošina vienmērīgu pulverkrāsas uzklāšanu un cietināšanu visā detaļas garumā.</p>
+          </div>
+        </article>
+
+        <article class="plate plate--tall">
+          <div class="plate__media">
+            <img src="./img/powder_03.webp" alt="Koši dzelteni pulverkrāsoti bremžu suporti" loading="lazy" decoding="async">
+            <span class="plate__img-idx">PLATE 03</span>
+          </div>
+          <div class="plate__cap">
+            <div class="plate__cap-top">
+              <span data-i18n="p03_tag">AUTO DETAĻAS</span>
+              <span>RAL</span>
+            </div>
+            <h3 class="plate__title" data-i18n="p03_title">Pulverkrāsoti bremžu suporti</h3>
+            <p class="plate__desc" data-i18n="p03_desc">Precīza vītņu un sēžu aizsardzība ar karstumizturīgu un mehāniski noturīgu pulverpārklājumu.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="mono-row-triple">
+        <article class="plate">
+          <div class="plate__media">
+            <img src="./img/powder_02.webp" alt="Glancēti melns motocikla rāmis un diski plēvē" loading="lazy" decoding="async">
+            <span class="plate__img-idx">PLATE 04</span>
+          </div>
+          <div class="plate__cap">
+            <div class="plate__cap-top">
+              <span data-i18n="p04_tag">MOTO / IEPAKOŠANA</span>
+              <span>RAL 9005</span>
+            </div>
+            <h3 class="plate__title" data-i18n="p04_title">Motocikla rāmis un diski pēc krāsošanas</h3>
+            <p class="plate__desc" data-i18n="p04_desc">Gatavās virsmas tiek iepakotas aizsargplēvē drošai transportēšanai no ceha.</p>
+          </div>
+        </article>
+
+        <article class="plate">
+          <div class="plate__media">
+            <img src="./img/blast_02.webp" alt="Attīrīta automašīnas apakša pirms apstrādes" loading="lazy" decoding="async">
+            <span class="plate__img-idx">PLATE 05</span>
+          </div>
+          <div class="plate__cap">
+            <div class="plate__cap-top">
+              <span data-i18n="p05_tag">STRŪKLOŠANA</span>
+              <span>5000 × 4000 × 4000 MM</span>
+            </div>
+            <h3 class="plate__title" data-i18n="p05_title">Auto virsbūves apakšas attīrīšana</h3>
+            <p class="plate__desc" data-i18n="p05_desc">Rūsas un vecā pārklājuma noņemšana pirms pretkorozijas gruntēšanas un aizsardzības.</p>
+          </div>
+        </article>
+
+        <article class="plate">
+          <div class="plate__media">
+            <img src="./img/blast_01.webp" alt="Aizsargāta automašīnas arka strūklošanas boksā" loading="lazy" decoding="async">
+            <span class="plate__img-idx">PLATE 06</span>
+          </div>
+          <div class="plate__cap">
+            <div class="plate__cap-top">
+              <span data-i18n="p06_tag">SAGATAVOŠANA</span>
+              <span>MASKĒŠANA</span>
+            </div>
+            <h3 class="plate__title" data-i18n="p06_title">Riteņu arkas un zonas maskēšana</h3>
+            <p class="plate__desc" data-i18n="p06_desc">Blakus esošo virsbūves elementu aizsardzība pirms lokālas skrošu strūklošanas.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CAPABILITIES & 3-STAGE PROCESS LEDGER -->
+    <section class="process-section" id="process">
+      <div class="section-bar">
+        <div class="section-bar__title">
+          <span class="section-bar__num">04</span>
+          <span data-i18n="proc_bar_title">Pakalpojumi un 3 posmu tehnoloģija</span>
+        </div>
+        <div class="section-bar__meta" data-i18n="proc_bar_meta">TEHNOLOĢISKAIS REĢISTRS</div>
+      </div>
+
+      <div class="cap-ledger">
+        <div class="cap-ledger__item">
+          <div class="cap-ledger__code">CAP // 01</div>
+          <h3 class="cap-ledger__title" data-i18n="cap1_title">Pulvergruntis un pulverkrāsas</h3>
+          <p class="cap-ledger__text" data-i18n="cap1_text">Noturīgs rūpnieciskais pārklājums metāla konstrukcijām, rāmjiem, vārtiem, diskiem un detaļām kamerā līdz 5300 mm garumam.</p>
+        </div>
+        <div class="cap-ledger__item">
+          <div class="cap-ledger__code">CAP // 02</div>
+          <h3 class="cap-ledger__title" data-i18n="cap2_title">Metāla skrošu strūklošana</h3>
+          <p class="cap-ledger__text" data-i18n="cap2_text">Neapstrādātu un jau krāsotu metāla virsmu attīrīšana no rūsas, oksīda un vecās krāsas kamerā 5000 × 4000 × 4000 mm.</p>
+        </div>
+        <div class="cap-ledger__item">
+          <div class="cap-ledger__code">CAP // 03</div>
+          <h3 class="cap-ledger__title" data-i18n="cap3_title">Pretkorozijas aizsardzība</h3>
+          <p class="cap-ledger__text" data-i18n="cap3_text">Sagatavošana un pārklāšana agresīviem ekspluatācijas apstākļiem — iekštelpām, āra konstrukcijām un transporta elementiem.</p>
+        </div>
+      </div>
+
+      <div class="stage-row">
+        <div class="stage-num">01</div>
+        <div class="stage-body">
+          <h3 class="stage-body__title" data-i18n="st1_title">Virsmas sagatavošana</h3>
+          <p class="stage-body__desc" data-i18n="st1_desc">Skrošu strūklošana noņem rūsu, zvīņas un vecos pārklājumus, izveidojot vienmērīgu raupjumu maksimālai grunts un krāsas adhēzijai.</p>
+        </div>
+        <div class="stage-spec">
+          <span class="stage-spec__k" data-i18n="st1_sk">KAMERAS izmērs</span>
+          <span class="stage-spec__v">5000 × 4000 × 4000 mm</span>
+        </div>
+      </div>
+
+      <div class="stage-row">
+        <div class="stage-num">02</div>
+        <div class="stage-body">
+          <h3 class="stage-body__title" data-i18n="st2_title">Krāsas uzklāšana</h3>
+          <p class="stage-body__desc" data-i18n="st2_desc">Detaļu piekarināšana trasē, atbildīgo mezglu aizsardzība un vienmērīga pulvergrunts vai izvēlētās RAL pulverkrāsas uzklāšana.</p>
+        </div>
+        <div class="stage-spec">
+          <span class="stage-spec__k" data-i18n="st2_sk">MATERIĀLI</span>
+          <span class="stage-spec__v" data-i18n="st2_sv">Pulvergruntis / RAL krāsas</span>
+        </div>
+      </div>
+
+      <div class="stage-row">
+        <div class="stage-num">03</div>
+        <div class="stage-body">
+          <h3 class="stage-body__title" data-i18n="st3_title">Cietināšana krāsnī</h3>
+          <p class="stage-body__desc" data-i18n="st3_desc">Termiskā polimerizācija cietināšanas krāsnī, kas izveido vienlaidu, triecienizturīgu un pret koroziju noturīgu virsmas slāni.</p>
+        </div>
+        <div class="stage-spec">
+          <span class="stage-spec__k" data-i18n="st3_sk">KRĀSNS izmērs</span>
+          <span class="stage-spec__v">5300 × 1650 × 1550 mm</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- HERITAGE & CONTACTS -->
+    <section class="contacts-section" id="contacts">
+      <div class="heritage-col">
+        <div>
+          <div class="spec-index-row" style="margin-bottom:18px;padding-bottom:14px;">
+            <span class="accent-tag" data-i18n="her_tag">05 // PAR UZŅĒMUMU</span>
+            <span data-i18n="her_sub">ĢIMENES UZŅĒMUMS</span>
+          </div>
+          <h2 class="heritage-title" data-i18n="her_title">Trīs paaudzes un vairāk nekā 20 gadi metālapstrādē</h2>
+          <p class="heritage-text" data-i18n="her_text">
+            SIA «Gelacks» ir ģimenes uzņēmums ar praktisku pieredzi metāla virsmu apstrādē. Strādājam gan ar privātām auto/moto detaļām, gan ar rūpnieciskām metāla konstrukcijām.
+          </p>
+        </div>
+
+        <div class="registry-box">
+          <div>
+            <div class="reg-item__k" data-i18n="reg_num_k">Reģistrācijas numurs</div>
+            <div class="reg-item__v">40003974669</div>
+          </div>
+          <div>
+            <div class="reg-item__k" data-i18n="reg_vat_k">PVN reģ. numurs</div>
+            <div class="reg-item__v">LV40003974669</div>
+          </div>
+          <div>
+            <div class="reg-item__k" data-i18n="reg_prod_k">Ražotnes adrese</div>
+            <div class="reg-item__v">Rāmuļu iela 8, LV-1005</div>
+          </div>
+          <div>
+            <div class="reg-item__k" data-i18n="reg_legal_k">Juridiskā adrese</div>
+            <div class="reg-item__v">Irlavas iela 26-6, LV-1046</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="directors-col">
+        <div class="dir-card">
+          <div>
+            <div class="dir-role" data-i18n="dir1_role">Izpilddirektors</div>
+            <div class="dir-name">Ričards Pirjalovs</div>
+            <div class="dir-phone">+371 29711739</div>
+          </div>
+          <div class="dir-btns">
+            <a href="tel:+37129711739" class="btn btn-outline" data-i18n="btn_call">Zvanīt</a>
+            <a href="https://wa.me/37129711739" target="_blank" rel="noopener noreferrer" class="btn btn-primary" id="dir-wa-link">WhatsApp</a>
+          </div>
+        </div>
+
+        <div class="dir-card">
+          <div>
+            <div class="dir-role" data-i18n="dir2_role">Direktors</div>
+            <div class="dir-name">Germans Ļebedevs</div>
+            <div class="dir-phone">+371 26549729</div>
+          </div>
+          <div class="dir-btns">
+            <a href="tel:+37126549729" class="btn btn-outline" data-i18n="btn_call_2">Zvanīt</a>
+          </div>
+        </div>
+
+        <div class="addr-strip">
+          <div>
+            <div class="addr-strip__main">Rāmuļu iela 8, Ziemeļu rajons, Rīga, LV-1005</div>
+            <div class="addr-strip__sub" data-i18n="addr_note">Ražošanas cehs — pirms detaļu piegādes lūdzam saskaņot laiku pa tālruni.</div>
+          </div>
+          <a href="https://maps.google.com/?q=R%C4%81mu%C4%BCu+iela+8,+R%C4%ABga,+LV-1005" target="_blank" rel="noopener noreferrer" class="btn btn-primer" data-i18n="btn_maps">Atvērt Google Maps</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ARCHITECTURAL COLOPHON FOOTER -->
+  <footer class="colophon">
+    <div class="colophon-top">
+      <div class="colophon-wordmark">GELACKS</div>
+      <div class="colophon-stamp">
+        <div>SIA «GELACKS» ("GELACKS" SIA)</div>
+        <div data-i18n="col_tagline">PULVERKRĀSOŠANA · STRŪKLOŠANA · PRETKOROZIJA</div>
+      </div>
+    </div>
+
+    <div class="colophon-grid">
+      <div class="col-cell">
+        <div class="col-cell__k" data-i18n="col_prod_k">Ražotne</div>
+        <div>Rāmuļu iela 8</div>
+        <div>Ziemeļu rajons, Rīga</div>
+        <div>LV-1005, Latvija</div>
+        <div style="margin-top:8px;"><a href="https://maps.google.com/?q=R%C4%81mu%C4%BCu+iela+8,+R%C4%ABga,+LV-1005" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">Google Maps</a></div>
+      </div>
+
+      <div class="col-cell">
+        <div class="col-cell__k" data-i18n="col_legal_k">Juridiskā adrese</div>
+        <div>Irlavas iela 26-6</div>
+        <div>Rīga, LV-1046</div>
+        <div style="margin-top:8px;">Reģ. Nr. 40003974669</div>
+        <div>PVN LV40003974669</div>
+      </div>
+
+      <div class="col-cell">
+        <div class="col-cell__k" data-i18n="col_chambers_k">Kameras</div>
+        <div><span data-i18n="col_oven">Krāsns:</span> 5300 × 1650 × 1550 mm</div>
+        <div><span data-i18n="col_blast">Strūkla:</span> 5000 × 4000 × 4000 mm</div>
+      </div>
+
+      <div class="col-cell">
+        <div class="col-cell__k" data-i18n="col_contacts_k">Kontakti</div>
+        <div>Ričards Pirjalovs: <a href="tel:+37129711739">+371 29711739</a></div>
+        <div>Germans Ļebedevs: <a href="tel:+37126549729">+371 26549729</a></div>
+        <div style="margin-top:8px;"><a href="https://wa.me/37129711739" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">WhatsApp (+371 29711739)</a></div>
+      </div>
+    </div>
+
+    <div class="colophon-bottom">
+      <span>© SIA «GELACKS»</span>
+      <span data-i18n="col_demo">DEMO KONCEPTS — PREVIEW BUILD</span>
+      <span>LV-1005 // 40003974669</span>
+    </div>
+  </footer>
+
+  <!-- MOBILE FIXED BOTTOM BAR -->
+  <div class="mobile-bar" role="navigation" aria-label="Quick contact">
+    <a href="tel:+37129711739" data-i18n="mob_call">Zvanīt</a>
+    <a href="https://wa.me/37129711739" target="_blank" rel="noopener noreferrer" id="mob-wa-link">WhatsApp</a>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var CHAMBERS = {
+        oven: { id: 'oven', L: 5300, W: 1650, H: 1550, svgW: 600, svgH: 180 },
+        blast: { id: 'blast', L: 5000, W: 4000, H: 4000, svgW: 600, svgH: 225 }
+      };
+
+      var I18N = {
+        lv: {
+          page_title: 'SIA «Gelacks» — Pulverkrāsošana un skrošu strūklošana | Rīga, LV-1005',
+          demo_left: 'SPEC // DEMO KONCEPTS — SIA «GELACKS» (LV-1005)',
+          demo_right: 'REĢ. NR. 40003974669 · RĀMUĻU IELA 8, RĪGA',
+          mast_oven_lbl: 'KRĀSNS',
+          mast_blast_lbl: 'STRŪKLA',
+          nav_calc: 'Terminālis',
+          nav_mono: 'Monogrāfija',
+          nav_proc: 'Process',
+          nav_cont: 'Kontakti',
+          hero_tag: 'RŪPNIECISKĀ SPECIFIKĀCIJA',
+          hero_meta_1: '20+ GADI / 3 PAAUDZES',
+          hero_title: 'Metāla pulverkrāsošana un skrošu strūklošana',
+          hero_lead: 'Ģimenes metālapstrādes uzņēmums trijās paaudzēs. Pilns virsmas sagatavošanas un pretkorozijas aizsardzības cikls — pulvergruntis, pulverkrāsas un metāla strūklošana Rīgā.',
+          hero_cta_calc: 'Pārbaudīt detaļas gabarītus',
+          hero_cta_wa: 'WhatsApp — Ričards',
+          stamp_1_k: 'Pieredze',
+          stamp_1_v: '20+ gadi / 3 paaudzes',
+          stamp_2_k: 'Krāsns gabarīti',
+          stamp_3_k: 'Ražotne',
+          fig_01_cap: 'Pulverkrāsošanas kamera — glancēti melns pārklājums',
+          cap_oven_lbl: '01 / Cietināšanas krāsns darba zona',
+          cap_oven_note: 'Pulvergruntis un pulverkrāsas — gariem rāmjiem, vārtiem, sijām un auto detaļām',
+          cap_blast_lbl: '02 / Skrošu strūklošanas kamera',
+          cap_blast_note: 'Neapstrādātu un krāsotu metāla virsmu attīrīšana līdz tīram metālam',
+          term_bar_title: 'Inženiera gabarītu pārbaudes terminālis',
+          term_bar_meta: '3D ORIENTĀCIJAS PĀRBAUDE',
+          lbl_process: '01. Apstrādes cikls',
+          lbl_req: 'Obligāts',
+          proc_both: 'Strūklošana + krāsošana',
+          proc_tag_both: '2 KAMERAS',
+          proc_powder: 'Tikai pulverkrāsošana',
+          proc_blast: 'Tikai strūklošana',
+          lbl_dims: '02. Detaļas gabarīti (mm)',
+          lbl_l: 'Garums (L)',
+          lbl_w: 'Platums (W)',
+          lbl_h: 'Augstums (H)',
+          pre_moto: 'Moto rāmis',
+          pre_wheels: '4× diski',
+          pre_gate: 'Vārti 3.2m',
+          pre_beam: 'Sija 6.0m',
+          lbl_qty: 'Skaits',
+          lbl_desc: 'Detaļas apraksts',
+          ph_desc: 'piem., motocikla rāmis / sijas',
+          lbl_ral: '03. RAL krāsas kods',
+          ral_custom_code: 'CITS',
+          ral_na_note: 'Tikai strūklošanas režīmā RAL pārklājums netiek aprēķināts.',
+          bp_title: '2D skats no augšas (proporcionāls plāns)',
+          leg_chamber: 'Kamera',
+          leg_pass: 'Detaļa der',
+          leg_fail: 'Pārsniedz',
+          svg_oven_name: '01. CIETINĀŠANAS KRĀSNS',
+          svg_blast_name: '02. STRŪKLOŠANAS KAMERA',
+          res_status_k: 'Kopējais spriedums',
+          res_area_k: 'Kastes laukums 2(LW+LH+WH)',
+          res_margin_k: 'Minimālā rezerve (mm)',
+          price_note: 'Cena netiek rādīta automātiski — SIA «Gelacks» aprēķina izmaksas individuāli pēc detaļas ģeometrijas, metāla stāvokļa, krāsas veida un pasūtījuma apjoma.',
+          btn_wa_quote: 'Nosūtīt WhatsApp — Ričards (+371 29711739)',
+          btn_call_germans: 'Zvanīt Germans (+371 26549729)',
+          mono_bar_title: 'Ražotnes fotomonogrāfija',
+          mono_bar_meta: 'PLATES 02–06 · REĀLI OBJEKTI',
+          p02_tag: 'KONVEIJERA LĪNIJA',
+          p02_title: 'Sērijveida tērauda rāmji piekaramajā trasē',
+          p02_desc: 'Konstrukciju piekare nodrošina vienmērīgu pulverkrāsas uzklāšanu un cietināšanu visā detaļas garumā.',
+          p03_tag: 'AUTO DETAĻAS',
+          p03_title: 'Pulverkrāsoti bremžu suporti',
+          p03_desc: 'Precīza vītņu un sēžu aizsardzība ar karstumizturīgu un mehāniski noturīgu pulverpārklājumu.',
+          p04_tag: 'MOTO / IEPAKOŠANA',
+          p04_title: 'Motocikla rāmis un diski pēc krāsošanas',
+          p04_desc: 'Gatavās virsmas tiek iepakotas aizsargplēvē drošai transportēšanai no ceha.',
+          p05_tag: 'STRŪKLOŠANA',
+          p05_title: 'Auto virsbūves apakšas attīrīšana',
+          p05_desc: 'Rūsas un vecā pārklājuma noņemšana pirms pretkorozijas gruntēšanas un aizsardzības.',
+          p06_tag: 'SAGATAVOŠANA',
+          p06_title: 'Riteņu arkas un zonas maskēšana',
+          p06_desc: 'Blakus esošo virsbūves elementu aizsardzība pirms lokālas skrošu strūklošanas.',
+          proc_bar_title: 'Pakalpojumi un 3 posmu tehnoloģija',
+          proc_bar_meta: 'TEHNOLOĢISKAIS REĢISTRS',
+          cap1_title: 'Pulvergruntis un pulverkrāsas',
+          cap1_text: 'Noturīgs rūpnieciskais pārklājums metāla konstrukcijām, rāmjiem, vārtiem, diskiem un detaļām kamerā līdz 5300 mm garumam.',
+          cap2_title: 'Metāla skrošu strūklošana',
+          cap2_text: 'Neapstrādātu un jau krāsotu metāla virsmu attīrīšana no rūsas, oksīda un vecās krāsas kamerā 5000 × 4000 × 4000 mm.',
+          cap3_title: 'Pretkorozijas aizsardzība',
+          cap3_text: 'Sagatavošana un pārklāšana agresīviem ekspluatācijas apstākļiem — iekštelpām, āra konstrukcijām un transporta elementiem.',
+          st1_title: 'Virsmas sagatavošana',
+          st1_desc: 'Skrošu strūklošana noņem rūsu, zvīņas un vecos pārklājumus, izveidojot vienmērīgu raupjumu maksimālai grunts un krāsas adhēzijai.',
+          st1_sk: 'KAMERAS IZMĒRS',
+          st2_title: 'Krāsas uzklāšana',
+          st2_desc: 'Detaļu piekarināšana trasē, atbildīgo mezglu aizsardzība un vienmērīga pulvergrunts vai izvēlētās RAL pulverkrāsas uzklāšana.',
+          st2_sk: 'MATERIĀLI',
+          st2_sv: 'Pulvergruntis / RAL krāsas',
+          st3_title: 'Cietināšana krāsnī',
+          st3_desc: 'Termiskā polimerizācija cietināšanas krāsnī, kas izveido vienlaidu, triecienizturīgu un pret koroziju noturīgu virsmas slāni.',
+          st3_sk: 'KRĀSNS IZMĒRS',
+          her_tag: '05 // PAR UZŅĒMUMU',
+          her_sub: 'ĢIMENES UZŅĒMUMS',
+          her_title: 'Trīs paaudzes un vairāk nekā 20 gadi metālapstrādē',
+          her_text: 'SIA «Gelacks» ir ģimenes uzņēmums ar praktisku pieredzi metāla virsmu apstrādē. Strādājam gan ar privātām auto/moto detaļām, gan ar rūpnieciskām metāla konstrukcijām.',
+          reg_num_k: 'Reģistrācijas numurs',
+          reg_vat_k: 'PVN reģ. numurs',
+          reg_prod_k: 'Ražotnes adrese',
+          reg_legal_k: 'Juridiskā adrese',
+          dir1_role: 'Izpilddirektors',
+          dir2_role: 'Direktors',
+          btn_call: 'Zvanīt',
+          btn_call_2: 'Zvanīt',
+          addr_note: 'Ražošanas cehs — pirms detaļu piegādes lūdzam saskaņot laiku pa tālruni.',
+          btn_maps: 'Atvērt Google Maps',
+          col_tagline: 'PULVERKRĀSOŠANA · STRŪKLOŠANA · PRETKOROZIJA',
+          col_prod_k: 'Ražotne',
+          col_legal_k: 'Juridiskā adrese',
+          col_chambers_k: 'Kameras',
+          col_oven: 'Krāsns:',
+          col_blast: 'Strūkla:',
+          col_contacts_k: 'Kontakti',
+          col_demo: 'DEMO KONCEPTS — PREVIEW BUILD',
+          mob_call: 'Zvanīt',
+          // dynamic tokens
+          pass_badge: '[DER]',
+          fail_badge: '[PĀRSNIEDZ]',
+          na_badge: '[N/A]',
+          unit_pcs: 'gab.',
+          per_unit: '1 gab.:',
+          total_lbl: 'Kopā',
+          rotated_prefix: 'Pagriezts:',
+          direct_fit: 'Tiešā novietojumā',
+          exceeds_note: 'Pārsniedz kameras iekšējos izmērus',
+          enter_valid: 'Ievadiet derīgus izmērus (> 0)',
+          height_lbl: 'H augstums:',
+          margin_oven: 'Krāsns:',
+          margin_blast: 'Strūkla:',
+          wa_intro: 'Sveiki, Ričards! Vēlos saņemt cenas piedāvājumu (SIA Gelacks):',
+          wa_proc: 'Pakalpojums',
+          wa_dims: 'Izmēri',
+          wa_qty: 'Skaits',
+          wa_part: 'Detaļa',
+          wa_ral: 'Krāsa',
+          wa_env: 'Aptuvenais kastes laukums',
+          wa_fit: 'Kameru pārbaude',
+          wa_oven: 'Krāsns 5300×1650×1550',
+          wa_blast: 'Strūkla 5000×4000×4000'
+        },
+        ru: {
+          page_title: 'SIA «Gelacks» — Порошковая покраска и дробеструйная обработка | Рига, LV-1005',
+          demo_left: 'SPEC // ДЕМО-КОНЦЕПТ — SIA «GELACKS» (LV-1005)',
+          demo_right: 'РЕГ. № 40003974669 · RĀMUĻU IELA 8, РИГА',
+          mast_oven_lbl: 'ПЕЧЬ',
+          mast_blast_lbl: 'ДРОБЕСТР.',
+          nav_calc: 'Терминал',
+          nav_mono: 'Монография',
+          nav_proc: 'Процесс',
+          nav_cont: 'Контакты',
+          hero_tag: 'ПРОМЫШЛЕННАЯ СПЕЦИФИКАЦИЯ',
+          hero_meta_1: '20+ ЛЕТ / 3 ПОКОЛЕНИЯ',
+          hero_title: 'Порошковая покраска и дробеструйная обработка',
+          hero_lead: 'Семейное металлообрабатывающее предприятие в трёх поколениях. Полный цикл подготовки поверхности и антикоррозийной защиты — порошковые грунты, краски и дробеструй в Риге.',
+          hero_cta_calc: 'Проверить габариты детали',
+          hero_cta_wa: 'WhatsApp — Ричардс',
+          stamp_1_k: 'Опыт',
+          stamp_1_v: '20+ лет / 3 поколения',
+          stamp_2_k: 'Габариты печи',
+          stamp_3_k: 'Производство',
+          fig_01_cap: 'Камера порошковой покраски — глянцевое чёрное покрытие',
+          cap_oven_lbl: '01 / Рабочая зона печи полимеризации',
+          cap_oven_note: 'Порошковые грунты и краски — для длинных рам, ворот, балок и автодеталей',
+          cap_blast_lbl: '02 / Камера дробеструйной обработки',
+          cap_blast_note: 'Очистка необработанных и окрашенных металлических поверхностей до чистого металла',
+          term_bar_title: 'Инженерный терминал проверки габаритов',
+          term_bar_meta: '3D-ПРОВЕРКА ОРИЕНТАЦИИ',
+          lbl_process: '01. Цикл обработки',
+          lbl_req: 'Обязательно',
+          proc_both: 'Дробеструй + покраска',
+          proc_tag_both: '2 КАМЕРЫ',
+          proc_powder: 'Только порошковая покраска',
+          proc_blast: 'Только дробеструй',
+          lbl_dims: '02. Габариты детали (мм)',
+          lbl_l: 'Длина (L)',
+          lbl_w: 'Ширина (W)',
+          lbl_h: 'Высота (H)',
+          pre_moto: 'Моторама',
+          pre_wheels: '4× диска',
+          pre_gate: 'Ворота 3.2м',
+          pre_beam: 'Балка 6.0м',
+          lbl_qty: 'Кол-во',
+          lbl_desc: 'Описание детали',
+          ph_desc: 'напр., рама мотоцикла / балки',
+          lbl_ral: '03. Код цвета RAL',
+          ral_custom_code: 'ДРУГ.',
+          ral_na_note: 'В режиме только дробеструйной обработки покрытие RAL не рассчитывается.',
+          bp_title: '2D вид сверху (пропорциональный план)',
+          leg_chamber: 'Камера',
+          leg_pass: 'Помещается',
+          leg_fail: 'Превышает',
+          svg_oven_name: '01. ПЕЧЬ ПОЛИМЕРИЗАЦИИ',
+          svg_blast_name: '02. ДРОБЕСТРУЙНАЯ КАМЕРА',
+          res_status_k: 'Итоговый вердикт',
+          res_area_k: 'Площадь бокса 2(LW+LH+WH)',
+          res_margin_k: 'Мин. запас (мм)',
+          price_note: 'Цена не указывается автоматически — SIA «Gelacks» рассчитывает стоимость индивидуально по геометрии детали, состоянию металла, типу покрытия и объёму заказа.',
+          btn_wa_quote: 'Отправить в WhatsApp — Ричардс (+371 29711739)',
+          btn_call_germans: 'Позвонить Германсу (+371 26549729)',
+          mono_bar_title: 'Фотомонография производства',
+          mono_bar_meta: 'PLATES 02–06 · РЕАЛЬНЫЕ ОБЪЕКТЫ',
+          p02_tag: 'КОНВЕЙЕРНАЯ ЛИНИЯ',
+          p02_title: 'Серийные стальные рамы на подвесной линии',
+          p02_desc: 'Подвесная система обеспечивает равномерное нанесение порошка и полимеризацию по всей длине изделия.',
+          p03_tag: 'АВТОДЕТАЛИ',
+          p03_title: 'Порошковая покраска тормозных суппортов',
+          p03_desc: 'Защита резьб и посадочных мест со стойким, механически прочным порошковым покрытием.',
+          p04_tag: 'МОТО / УПАКОВКА',
+          p04_title: 'Рама мотоцикла и диски после покраски',
+          p04_desc: 'Готовые изделия оборачиваются защитной плёнкой для безопасной транспортировки из цеха.',
+          p05_tag: 'ДРОБЕСТРУЙ',
+          p05_title: 'Очистка днища кузова автомобиля',
+          p05_desc: 'Удаление ржавчины и старого покрытия перед антикоррозийным грунтованием и защитой.',
+          p06_tag: 'ПОДГОТОВКА',
+          p06_title: 'Маскировка колёсных арок и зон кузова',
+          p06_desc: 'Защита соседних элементов кузова перед локальной дробеструйной обработкой.',
+          proc_bar_title: 'Услуги и 3-этапная технология',
+          proc_bar_meta: 'ТЕХНОЛОГИЧЕСКИЙ РЕЕСТР',
+          cap1_title: 'Порошковые грунты и краски',
+          cap1_text: 'Стойкое промышленное покрытие для металлоконструкций, рам, ворот, дисков и деталей длиной до 5300 мм.',
+          cap2_title: 'Дробеструйная обработка металла',
+          cap2_text: 'Очистка необработанных и окрашенных поверхностей от ржавчины, окалины и старой краски в камере 5000 × 4000 × 4000 мм.',
+          cap3_title: 'Антикоррозийная защита',
+          cap3_text: 'Подготовка и защита для жёстких условий эксплуатации — помещений, уличных конструкций и транспортных узлов.',
+          st1_title: 'Подготовка поверхности',
+          st1_desc: 'Дробеструйная очистка удаляет ржавчину, окалину и старые слои краски, создавая равномерную шероховатость для максимальной адгезии.',
+          st1_sk: 'РАЗМЕР КАМЕРЫ',
+          st2_title: 'Нанесение краски',
+          st2_desc: 'Подвешивание деталей на линии, защита ответственных узлов и равномерное нанесение порошкового грунта или выбранного цвета RAL.',
+          st2_sk: 'МАТЕРИАЛЫ',
+          st2_sv: 'Порошковые грунты / RAL',
+          st3_title: 'Полимеризация в печи',
+          st3_desc: 'Термическое отверждение в печи, формирующее сплошной, ударопрочный и устойчивый к коррозии слой покрытия.',
+          st3_sk: 'РАЗМЕР ПЕЧИ',
+          her_tag: '05 // О КОМПАНИИ',
+          her_sub: 'СЕМЕЙНОЕ ПРЕДПРИЯТИЕ',
+          her_title: 'Три поколения и более 20 лет в металлообработке',
+          her_text: 'SIA «Gelacks» — семейная компания с практическим опытом обработки металлических поверхностей. Работаем как с частными авто/мото деталями, так и с промышленными конструкциями.',
+          reg_num_k: 'Регистрационный номер',
+          reg_vat_k: 'Номер НДС (PVN)',
+          reg_prod_k: 'Адрес производства',
+          reg_legal_k: 'Юридический адрес',
+          dir1_role: 'Исполнительный директор',
+          dir2_role: 'Директор',
+          btn_call: 'Позвонить',
+          btn_call_2: 'Позвонить',
+          addr_note: 'Производственный цех — перед доставкой деталей просьба согласовать время по телефону.',
+          btn_maps: 'Открыть Google Maps',
+          col_tagline: 'ПОРОШКОВАЯ ПОКРАСКА · ДРОБЕСТРУЙ · АНТИКОРРОЗИЯ',
+          col_prod_k: 'Производство',
+          col_legal_k: 'Юридический адрес',
+          col_chambers_k: 'Камеры',
+          col_oven: 'Печь:',
+          col_blast: 'Дробестр.:',
+          col_contacts_k: 'Контакты',
+          col_demo: 'ДЕМО-КОНЦЕПТ — PREVIEW BUILD',
+          mob_call: 'Звонить',
+          // dynamic tokens
+          pass_badge: '[PASS]',
+          fail_badge: '[EXCEEDS]',
+          na_badge: '[N/A]',
+          unit_pcs: 'шт.',
+          per_unit: '1 шт.:',
+          total_lbl: 'Всего',
+          rotated_prefix: 'Повёрнуто:',
+          direct_fit: 'Прямая ориентация',
+          exceeds_note: 'Превышает внутренние габариты камеры',
+          enter_valid: 'Введите корректные размеры (> 0)',
+          height_lbl: 'H высота:',
+          margin_oven: 'Печь:',
+          margin_blast: 'Дробестр.:',
+          wa_intro: 'Здравствуйте, Ричардс! Хочу запросить расчёт стоимости (SIA Gelacks):',
+          wa_proc: 'Услуга',
+          wa_dims: 'Габариты',
+          wa_qty: 'Кол-во',
+          wa_part: 'Деталь',
+          wa_ral: 'Цвет',
+          wa_env: 'Ориентир. площадь бокса',
+          wa_fit: 'Проверка камер',
+          wa_oven: 'Печь 5300×1650×1550',
+          wa_blast: 'Дробеструй 5000×4000×4000'
+        }
+      };
+
+      var state = {
+        lang: 'lv',
+        process: 'both',
+        ral: 'RAL 9005',
+        ralCustom: false
+      };
+
+      var PERMS = [
+        [0, 1, 2],
+        [0, 2, 1],
+        [1, 0, 2],
+        [1, 2, 0],
+        [2, 0, 1],
+        [2, 1, 0]
+      ];
+
+      function evaluateChamberFit(dims, chamber) {
+        var L = dims[0], W = dims[1], H = dims[2];
+        var pSorted = [L, W, H].slice().sort(function (a, b) { return b - a; });
+        var cSorted = [chamber.L, chamber.W, chamber.H].slice().sort(function (a, b) { return b - a; });
+        var fits = pSorted[0] <= cSorted[0] && pSorted[1] <= cSorted[1] && pSorted[2] <= cSorted[2];
+
+        var best = null;
+        for (var i = 0; i < PERMS.length; i++) {
+          var p = PERMS[i];
+          var px = dims[p[0]];
+          var py = dims[p[1]];
+          var pz = dims[p[2]];
+          var dx = chamber.L - px;
+          var dy = chamber.W - py;
+          var dz = chamber.H - pz;
+          var permFits = dx >= 0 && dy >= 0 && dz >= 0;
+
+          if (fits && permFits) {
+            var minMargin = Math.min(dx, dy, dz);
+            // Prefer identity permutation (i===0) unless another yields strictly better clearance
+            var score = minMargin + (i === 0 ? 1 : 0);
+            if (!best || score > best.score) {
+              best = {
+                fits: true, px: px, py: py, pz: pz,
+                dx: dx, dy: dy, dz: dz,
+                minMargin: minMargin,
+                rotated: i !== 0,
+                score: score
+              };
+            }
+          } else if (!fits) {
+            var overRatio =
+              Math.max(0, (px - chamber.L) / chamber.L) +
+              Math.max(0, (py - chamber.W) / chamber.W) +
+              Math.max(0, (pz - chamber.H) / chamber.H);
+            if (!best || overRatio < best.overRatio) {
+              best = {
+                fits: false, px: px, py: py, pz: pz,
+                dx: dx, dy: dy, dz: dz,
+                minMargin: Math.min(dx, dy, dz),
+                rotated: i !== 0,
+                overRatio: overRatio
+              };
+            }
+          }
+        }
+        return best;
+      }
+
+      function renderDiagramSVG(svgEl, chamber, fit, isActive, valid) {
+        var W = chamber.svgW;
+        var H = chamber.svgH;
+        var padLeft = 56;
+        var padRight = 32;
+        var padTop = 30;
+        var padBottom = 38;
+        var availW = W - padLeft - padRight;
+        var availH = H - padTop - padBottom;
+
+        var scale = Math.min(availW / chamber.L, availH / chamber.W);
+        var cw = chamber.L * scale;
+        var ch = chamber.W * scale;
+        var cx = padLeft + (availW - cw) / 2;
+        var cy = padTop + (availH - ch) / 2;
+        var centerX = cx + cw / 2;
+        var centerY = cy + ch / 2;
+
+        var parts = [];
+        // Defs for overflow hatch
+        parts.push(
+          '<defs>' +
+            '<pattern id="hatch-' + chamber.id + '" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">' +
+              '<line x1="0" y1="0" x2="0" y2="8" stroke="#E54815" stroke-width="1.5" stroke-opacity="0.45"/>' +
+            '</pattern>' +
+          '</defs>'
+        );
+
+        // Background
+        parts.push('<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#FAF9F6"/>');
+
+        // Centerlines (CAD axes)
+        parts.push('<line x1="' + (cx - 10) + '" y1="' + centerY.toFixed(1) + '" x2="' + (cx + cw + 10) + '" y2="' + centerY.toFixed(1) + '" stroke="#D4D2CC" stroke-width="1" stroke-dasharray="6,4"/>');
+        parts.push('<line x1="' + centerX.toFixed(1) + '" y1="' + (cy - 10) + '" x2="' + centerX.toFixed(1) + '" y2="' + (cy + ch + 10) + '" stroke="#D4D2CC" stroke-width="1" stroke-dasharray="6,4"/>');
+
+        // Chamber outer border
+        parts.push('<rect x="' + cx.toFixed(1) + '" y="' + cy.toFixed(1) + '" width="' + cw.toFixed(1) + '" height="' + ch.toFixed(1) + '" fill="none" stroke="#111111" stroke-width="1.5"/>');
+
+        // Chamber top dimension witness line (Length)
+        var dimTopY = cy - 12;
+        parts.push('<line x1="' + cx.toFixed(1) + '" y1="' + dimTopY.toFixed(1) + '" x2="' + (cx + cw).toFixed(1) + '" y2="' + dimTopY.toFixed(1) + '" stroke="#575652" stroke-width="1"/>');
+        parts.push('<line x1="' + cx.toFixed(1) + '" y1="' + (dimTopY - 4).toFixed(1) + '" x2="' + cx.toFixed(1) + '" y2="' + (cy - 2).toFixed(1) + '" stroke="#575652" stroke-width="1"/>');
+        parts.push('<line x1="' + (cx + cw).toFixed(1) + '" y1="' + (dimTopY - 4).toFixed(1) + '" x2="' + (cx + cw).toFixed(1) + '" y2="' + (cy - 2).toFixed(1) + '" stroke="#575652" stroke-width="1"/>');
+        parts.push('<text x="' + centerX.toFixed(1) + '" y="' + (dimTopY - 5).toFixed(1) + '" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#575652">' + chamber.L + ' mm</text>');
+
+        // Chamber left dimension witness line (Width)
+        var dimLeftX = cx - 12;
+        parts.push('<line x1="' + dimLeftX.toFixed(1) + '" y1="' + cy.toFixed(1) + '" x2="' + dimLeftX.toFixed(1) + '" y2="' + (cy + ch).toFixed(1) + '" stroke="#575652" stroke-width="1"/>');
+        parts.push('<line x1="' + (dimLeftX - 4).toFixed(1) + '" y1="' + cy.toFixed(1) + '" x2="' + (cx - 2).toFixed(1) + '" y2="' + cy.toFixed(1) + '" stroke="#575652" stroke-width="1"/>');
+        parts.push('<line x1="' + (dimLeftX - 4).toFixed(1) + '" y1="' + (cy + ch).toFixed(1) + '" x2="' + (cx - 2).toFixed(1) + '" y2="' + (cy + ch).toFixed(1) + '" stroke="#575652" stroke-width="1"/>');
+        parts.push('<text x="' + (dimLeftX - 6).toFixed(1) + '" y="' + centerY.toFixed(1) + '" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#575652" transform="rotate(-90 ' + (dimLeftX - 6).toFixed(1) + ' ' + centerY.toFixed(1) + ')">' + chamber.W + ' mm</text>');
+
+        // Part Footprint
+        if (valid && fit) {
+          var rawPW = fit.px * scale;
+          var rawPH = fit.py * scale;
+          // Clamp visual drawing safely inside SVG frame so extreme sizes never clip weirdly
+          var maxDrawW = W - padLeft - padRight + 32;
+          var maxDrawH = H - padTop - padBottom + 24;
+          var drawPW = Math.max(4, Math.min(rawPW, maxDrawW));
+          var drawPH = Math.max(4, Math.min(rawPH, maxDrawH));
+          var px = centerX - drawPW / 2;
+          var py = centerY - drawPH / 2;
+
+          var isPass = fit.fits;
+          var strokeColor = isPass ? '#15633B' : '#E54815';
+          var fillVal = isPass ? 'rgba(21,99,59,0.14)' : 'url(#hatch-' + chamber.id + ')';
+          var dash = isPass ? '5,3' : '4,3';
+
+          if (!isActive) {
+            strokeColor = '#8E8C86';
+            fillVal = 'rgba(142,140,134,0.1)';
+          }
+
+          parts.push('<rect x="' + px.toFixed(1) + '" y="' + py.toFixed(1) + '" width="' + drawPW.toFixed(1) + '" height="' + drawPH.toFixed(1) + '" fill="' + fillVal + '" stroke="' + strokeColor + '" stroke-width="1.6" stroke-dasharray="' + dash + '"/>');
+
+          // Small corner ticks on part
+          var tk = 5;
+          parts.push('<line x1="' + px.toFixed(1) + '" y1="' + (py + tk).toFixed(1) + '" x2="' + px.toFixed(1) + '" y2="' + py.toFixed(1) + '" stroke="' + strokeColor + '" stroke-width="2"/>');
+          parts.push('<line x1="' + px.toFixed(1) + '" y1="' + py.toFixed(1) + '" x2="' + (px + tk).toFixed(1) + '" y2="' + py.toFixed(1) + '" stroke="' + strokeColor + '" stroke-width="2"/>');
+
+          // Bottom part dimension readout line inside SVG margin
+          var t = I18N[state.lang];
+          var zStatus = fit.pz <= chamber.H ? '' : ' [+' + Math.round(fit.pz - chamber.H) + '!]';
+          var labelStr = Math.round(fit.px) + '×' + Math.round(fit.py) + ' mm  |  ' + t.height_lbl + ' ' + Math.round(fit.pz) + '/' + chamber.H + ' mm' + zStatus;
+          var labelColor = !isActive ? '#575652' : (isPass ? '#15633B' : '#E54815');
+
+          parts.push('<text x="' + centerX.toFixed(1) + '" y="' + (H - 12) + '" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="' + labelColor + '">' + labelStr + '</text>');
+
+          // If overflow horizontally or vertically, draw small warning ticks at chamber walls
+          if (isActive && !isPass) {
+            if (fit.px > chamber.L) {
+              var ovL = Math.round(fit.px - chamber.L);
+              parts.push('<text x="' + (cx + cw + 5).toFixed(1) + '" y="' + (centerY + 3).toFixed(1) + '" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#E54815">+' + ovL + '</text>');
+            }
+            if (fit.py > chamber.W) {
+              var ovW = Math.round(fit.py - chamber.W);
+              parts.push('<text x="' + (cx + cw + 5).toFixed(1) + '" y="' + (cy + ch - 2).toFixed(1) + '" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#E54815">W+' + ovW + '</text>');
+            }
+          }
+        } else {
+          parts.push('<text x="' + centerX.toFixed(1) + '" y="' + (centerY + 4).toFixed(1) + '" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#8E8C86">—</text>');
+        }
+
+        svgEl.innerHTML = parts.join('');
+      }
+
+      function setBadge(el, mode, t) {
+        el.classList.remove('badge-pass', 'badge-fail', 'badge-na');
+        if (mode === 'pass') {
+          el.classList.add('badge-pass');
+          el.textContent = t.pass_badge;
+        } else if (mode === 'fail') {
+          el.classList.add('badge-fail');
+          el.textContent = t.fail_badge;
+        } else {
+          el.classList.add('badge-na');
+          el.textContent = t.na_badge;
+        }
+      }
+
+      function getProcessLabel(proc, t) {
+        if (proc === 'powder') return t.proc_powder;
+        if (proc === 'blast') return t.proc_blast;
+        return t.proc_both;
+      }
+
+      function updateTerminal() {
+        var t = I18N[state.lang];
+        var rawL = parseFloat(document.getElementById('inp-l').value);
+        var rawW = parseFloat(document.getElementById('inp-w').value);
+        var rawH = parseFloat(document.getElementById('inp-h').value);
+        var qty = Math.max(1, Math.floor(parseFloat(document.getElementById('inp-qty').value) || 1));
+        var desc = (document.getElementById('inp-desc').value || '').trim();
+
+        var valid = isFinite(rawL) && isFinite(rawW) && isFinite(rawH) && rawL > 0 && rawW > 0 && rawH > 0;
+        var dims = valid ? [rawL, rawW, rawH] : [0, 0, 0];
+
+        var useOven = state.process === 'both' || state.process === 'powder';
+        var useBlast = state.process === 'both' || state.process === 'blast';
+
+        // Dim RAL deck when blast-only
+        var ralBlock = document.getElementById('ral-block');
+        ralBlock.classList.toggle('is-dimmed', state.process === 'blast');
+
+        var ovenFit = valid ? evaluateChamberFit(dims, CHAMBERS.oven) : null;
+        var blastFit = valid ? evaluateChamberFit(dims, CHAMBERS.blast) : null;
+
+        document.getElementById('card-oven').classList.toggle('is-inactive', !useOven);
+        document.getElementById('card-blast').classList.toggle('is-inactive', !useBlast);
+
+        var badgeOven = document.getElementById('badge-oven');
+        var badgeBlast = document.getElementById('badge-blast');
+
+        if (!valid) {
+          setBadge(badgeOven, 'na', t);
+          setBadge(badgeBlast, 'na', t);
+        } else {
+          setBadge(badgeOven, !useOven ? 'na' : (ovenFit.fits ? 'pass' : 'fail'), t);
+          setBadge(badgeBlast, !useBlast ? 'na' : (blastFit.fits ? 'pass' : 'fail'), t);
+        }
+
+        renderDiagramSVG(document.getElementById('svg-oven'), CHAMBERS.oven, ovenFit, useOven, valid);
+        renderDiagramSVG(document.getElementById('svg-blast'), CHAMBERS.blast, blastFit, useBlast, valid);
+
+        // Result Ledger
+        var resOverall = document.getElementById('res-overall');
+        var resOrient = document.getElementById('res-orient-note');
+        var resArea = document.getElementById('res-area');
+        var resAreaTotal = document.getElementById('res-area-total');
+        var resMargin = document.getElementById('res-margin');
+        var resMarginSub = document.getElementById('res-margin-sub');
+
+        var overallPass = valid && (!useOven || ovenFit.fits) && (!useBlast || blastFit.fits);
+
+        if (!valid) {
+          resOverall.textContent = '—';
+          resOverall.style.color = '#575652';
+          resOrient.textContent = t.enter_valid;
+          resArea.textContent = '0.00 m²';
+          resAreaTotal.textContent = '—';
+          resMargin.textContent = '—';
+          resMarginSub.textContent = '—';
+        } else {
+          resOverall.textContent = overallPass ? t.pass_badge : t.fail_badge;
+          resOverall.style.color = overallPass ? '#15633B' : '#E54815';
+
+          // Orientation note
+          var orientRef = useOven ? ovenFit : blastFit;
+          if (!overallPass) {
+            resOrient.textContent = t.exceeds_note;
+          } else if (orientRef.rotated) {
+            resOrient.textContent = t.rotated_prefix + ' ' + Math.round(orientRef.px) + '×' + Math.round(orientRef.py) + '×' + Math.round(orientRef.pz) + ' mm';
+          } else {
+            resOrient.textContent = t.direct_fit;
+          }
+
+          // Envelope surface area: 2 * (LW + LH + WH) in m²
+          var areaOne = (2 * (rawL * rawW + rawL * rawH + rawW * rawH)) / 1000000;
+          var areaTotal = areaOne * qty;
+          resArea.textContent = areaTotal.toFixed(2) + ' m²';
+          resAreaTotal.textContent = t.per_unit + ' ' + areaOne.toFixed(2) + ' m² × ' + qty + ' ' + t.unit_pcs;
+
+          // Minimum margin
+          var margins = [];
+          var marginParts = [];
+          if (useOven) {
+            margins.push(ovenFit.minMargin);
+            marginParts.push(t.margin_oven + ' ' + (ovenFit.minMargin >= 0 ? '+' : '') + Math.round(ovenFit.minMargin));
+          }
+          if (useBlast) {
+            margins.push(blastFit.minMargin);
+            marginParts.push(t.margin_blast + ' ' + (blastFit.minMargin >= 0 ? '+' : '') + Math.round(blastFit.minMargin));
+          }
+          var worstMargin = Math.min.apply(null, margins);
+          resMargin.textContent = (worstMargin >= 0 ? '+' : '') + Math.round(worstMargin) + ' mm';
+          resMargin.style.color = worstMargin >= 0 ? '#111111' : '#E54815';
+          resMarginSub.textContent = marginParts.join(' · ');
+        }
+
+        // Pre-filled WhatsApp quote URL (zero emojis)
+        var lines = [t.wa_intro];
+        lines.push(t.wa_proc + ': ' + getProcessLabel(state.process, t));
+        if (valid) {
+          lines.push(t.wa_dims + ': ' + Math.round(rawL) + ' × ' + Math.round(rawW) + ' × ' + Math.round(rawH) + ' mm');
+        }
+        lines.push(t.wa_qty + ': ' + qty + ' ' + t.unit_pcs);
+        if (desc) {
+          lines.push(t.wa_part + ': ' + desc);
+        }
+        if (state.process !== 'blast') {
+          var ralText = state.ral === 'CUSTOM' ? (state.lang === 'ru' ? 'Другой RAL' : 'Cits RAL') : state.ral;
+          lines.push(t.wa_ral + ': ' + ralText);
+        }
+        if (valid) {
+          var areaOneMsg = (2 * (rawL * rawW + rawL * rawH + rawW * rawH)) / 1000000;
+          lines.push(t.wa_env + ': ' + (areaOneMsg * qty).toFixed(2) + ' m²');
+          var fitParts = [];
+          if (useOven) fitParts.push(t.wa_oven + ' ' + (ovenFit.fits ? t.pass_badge : t.fail_badge));
+          if (useBlast) fitParts.push(t.wa_blast + ' ' + (blastFit.fits ? t.pass_badge : t.fail_badge));
+          lines.push(t.wa_fit + ': ' + fitParts.join(' | '));
+        }
+
+        var waUrl = 'https://wa.me/37129711739?text=' + encodeURIComponent(lines.join('\n'));
+        document.getElementById('btn-wa-quote').href = waUrl;
+        document.getElementById('hero-wa-link').href = waUrl;
+        document.getElementById('dir-wa-link').href = waUrl;
+        document.getElementById('mob-wa-link').href = waUrl;
+      }
+
+      function applyLanguage(lang) {
+        state.lang = lang;
+        var t = I18N[lang];
+        document.documentElement.lang = lang;
+        document.title = t.page_title;
+
+        // Language switch button active states
+        var langBtns = document.querySelectorAll('.lang-btn');
+        for (var i = 0; i < langBtns.length; i++) {
+          langBtns[i].classList.toggle('is-active', langBtns[i].getAttribute('data-lang') === lang);
+        }
+
+        // Static text nodes
+        var nodes = document.querySelectorAll('[data-i18n]');
+        for (var j = 0; j < nodes.length; j++) {
+          var key = nodes[j].getAttribute('data-i18n');
+          if (Object.prototype.hasOwnProperty.call(t, key)) {
+            nodes[j].textContent = t[key];
+          }
+        }
+
+        // Placeholders
+        var phs = document.querySelectorAll('[data-i18n-placeholder]');
+        for (var k = 0; k < phs.length; k++) {
+          var pk = phs[k].getAttribute('data-i18n-placeholder');
+          if (Object.prototype.hasOwnProperty.call(t, pk)) {
+            phs[k].setAttribute('placeholder', t[pk]);
+          }
+        }
+
+        // RAL chip labels
+        var chips = document.querySelectorAll('.ral-chip');
+        for (var m = 0; m < chips.length; m++) {
+          var lbl = chips[m].querySelector('[data-ral-label]');
+          if (lbl) {
+            lbl.textContent = chips[m].getAttribute('data-ral-' + lang);
+          }
+        }
+
+        var readout = document.getElementById('ral-selected-readout');
+        readout.textContent = state.ral === 'CUSTOM' ? (lang === 'ru' ? 'ДРУГОЙ RAL' : 'CITS RAL') : state.ral;
+
+        updateTerminal();
+      }
+
+      // Bind Language Buttons
+      document.querySelectorAll('.lang-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyLanguage(btn.getAttribute('data-lang'));
+        });
+      });
+
+      // Bind Process Buttons
+      document.querySelectorAll('.proc-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.proc-btn').forEach(function (b) { b.classList.remove('is-active'); });
+          btn.classList.add('is-active');
+          state.process = btn.getAttribute('data-process');
+          updateTerminal();
+        });
+      });
+
+      // Bind RAL Chips
+      document.querySelectorAll('.ral-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          document.querySelectorAll('.ral-chip').forEach(function (c) { c.classList.remove('is-active'); });
+          chip.classList.add('is-active');
+          state.ral = chip.getAttribute('data-ral');
+          var readout = document.getElementById('ral-selected-readout');
+          readout.textContent = state.ral === 'CUSTOM' ? (state.lang === 'ru' ? 'ДРУГОЙ RAL' : 'CITS RAL') : state.ral;
+          updateTerminal();
+        });
+      });
+
+      // Bind Presets
+      document.querySelectorAll('.preset-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var vals = btn.getAttribute('data-preset').split(',');
+          document.getElementById('inp-l').value = vals[0];
+          document.getElementById('inp-w').value = vals[1];
+          document.getElementById('inp-h').value = vals[2];
+          document.getElementById('inp-qty').value = vals[3];
+          var kind = vals[4];
+          var descMap = {
+            lv: { moto: 'Motocikla rāmis', wheels: 'Auto diski', gate: 'Metāla vārti', beam: 'Tērauda sija' },
+            ru: { moto: 'Рама мотоцикла', wheels: 'Автомобильные диски', gate: 'Металлические ворота', beam: 'Стальная балка' }
+          };
+          document.getElementById('inp-desc').value = descMap[state.lang][kind] || '';
+          updateTerminal();
+        });
+      });
+
+      // Bind Inputs
+      ['inp-l', 'inp-w', 'inp-h', 'inp-qty', 'inp-desc'].forEach(function (id) {
+        var el = document.getElementById(id);
+        el.addEventListener('input', updateTerminal);
+        el.addEventListener('change', updateTerminal);
+      });
+
+      // Initial Render
+      applyLanguage('lv');
+    })();
+  </script>
+</body>
+</html>

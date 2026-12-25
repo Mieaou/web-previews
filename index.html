@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Concept Previews — Riga SMB Web Redesigns</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root { --paper:#F2EFE9; --ink:#141413; --muted:#5D5B56; --rule:#CFCAC0; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); font-family:'Inter',sans-serif; padding:48px 24px 64px; }
+    .wrap { max-width:980px; margin:0 auto; }
+    .meta { font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); padding-bottom:14px; border-bottom:1px solid var(--ink); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+    h1 { font-family:'Instrument Serif',serif; font-weight:400; font-size:clamp(42px,6vw,68px); line-height:1.02; margin:28px 0 10px; letter-spacing:-0.015em; }
+    h1 em { font-style:italic; }
+    .lead { color:var(--muted); max-width:560px; font-size:15px; line-height:1.55; margin:0 0 40px; }
+    .list { border-top:1px solid var(--ink); }
+    a.row { display:grid; grid-template-columns:64px 1.2fr 1.5fr 140px; gap:18px; align-items:baseline; padding:24px 0; border-bottom:1px solid var(--rule); text-decoration:none; color:inherit; transition:background .15s, padding-left .15s; }
+    a.row:hover { padding-left:10px; background:rgba(20,20,19,0.03); }
+    .num { font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--muted); }
+    .name { font-family:'Instrument Serif',serif; font-size:32px; line-height:1; }
+    .desc { font-size:14px; color:var(--muted); line-height:1.45; }
+    .go { font-family:'JetBrains Mono',monospace; font-size:11px; text-transform:uppercase; letter-spacing:.08em; text-align:right; color:var(--ink); }
+    @media (max-width:720px) {
+      a.row { grid-template-columns:42px 1fr; gap:8px 12px; }
+      .desc, .go { grid-column:2; text-align:left; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="meta">
+      <span>Riga Concept Archive</span>
+      <span>LV / RU Interactive Previews</span>
+    </div>
+    <h1>Three local businesses, <em>three distinct directions.</em></h1>
+    <p class="lead">Mobile-first redesign concepts built with each company's real photography, verified service data, bilingual LV/RU switching, and working calculators.</p>
+    <div class="list">
+      <a class="row" href="./matriks/">
+        <span class="num">01</span>
+        <span class="name">MATRIKS</span>
+        <span class="desc">Exhaust &amp; muffler workshop — Raw Motorsport Brutalism, work-order price ledger, real warehouse &amp; parts archive.</span>
+        <span class="go">Open demo &rarr;</span>
+      </a>
+      <a class="row" href="./gelacks/">
+        <span class="num">02</span>
+        <span class="name">SIA &laquo;Gelacks&raquo;</span>
+        <span class="desc">Powder coating &amp; shot blasting — Swiss Industrial Monograph, live proportional 2D CAD chamber fit checker, RAL chips.</span>
+        <span class="go">Open demo &rarr;</span>
+      </a>
+      <a class="row" href="./totovet/">
+        <span class="num">03</span>
+        <span class="name">TOTO vet</span>
+        <span class="desc">Imanta veterinary clinic (est. 1995) — Warm Scandinavian Editorial, real team portraits, printed-menu fee planner.</span>
+        <span class="go">Open demo &rarr;</span>
+      </a>
+    </div>
+  </div>
+</body>
+</html>
