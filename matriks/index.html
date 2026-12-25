@@ -1738,7 +1738,7 @@
   <div class="demo-strip" role="note">
     <div class="wrap demo-strip-inner">
       <span data-i18n="demoLeft">DEMO KONCEPTS // MATRIKS — JŪRMALAS GATVE 16</span>
-      <span class="demo-strip-note" data-i18n="demoRight">ATJAUNINĀTAIS MAKETS</span>
+      <span class="demo-strip-note" data-i18n="demoRight">ATJAUNINĀTAIS MAKETS · LV / EN</span>
     </div>
   </div>
 
@@ -1761,6 +1761,10 @@
       </nav>
 
       <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn" id="btn-lv" data-lang="lv" aria-pressed="true">LV</button>
+          <button type="button" class="lang-btn" id="btn-en" data-lang="en" aria-pressed="false">EN</button>
+        </div>
         <a href="tel:+37120387828" class="header-phone tabular">+371 20387828</a>
       </div>
     </div>
@@ -2220,26 +2224,26 @@
       var WA_NUMBER = '37126955591';
 
       var SERVICES = [
-        { id: '01', base: 0, fixedFree: true, lv: 'Izplūdes sistēmas diagnostika', lvSub: 'PĀRBAUDE UZ PACĒLĀJA' },
-        { id: '02', base: 20, lv: 'Gofru maiņa', lvSub: 'METINĀŠANAS DARBI' },
-        { id: '03', base: 20, lv: 'Katalizators zem grīdas', lvSub: 'EURO-3 / EURO-4 UZSTĀDĪŠANA' },
-        { id: '04', base: 30, lv: 'Kvēpu filtra (DPF) maiņa', lvSub: 'NOŅEMŠANA / UZSTĀDĪŠANA' },
-        { id: '05', base: 35, lv: 'Pieņemšanas caurule', lvSub: 'DOWNPIPE NOŅEMŠANA / MONTĀŽA' },
-        { id: '06', base: 50, lv: 'Katalizators zem kolektora', lvSub: 'SAREŽĢĪTĀ PIEKĻUVE' },
-        { id: '07', base: 60, lv: 'Izplūdes kolektors', lvSub: 'NOŅEMŠANA / UZSTĀDĪŠANA' }
+        { id: '01', base: 0, fixedFree: true, lv: 'Izplūdes sistēmas diagnostika', lvSub: 'PĀRBAUDE UZ PACĒLĀJA', en: 'Exhaust system diagnostics', enSub: 'LIFT INSPECTION' },
+        { id: '02', base: 20, lv: 'Gofru maiņa', lvSub: 'METINĀŠANAS DARBI', en: 'Flex pipe replacement', enSub: 'WELDING WORK' },
+        { id: '03', base: 20, lv: 'Katalizators zem grīdas', lvSub: 'EURO-3 / EURO-4 UZSTĀDĪŠANA', en: 'Underfloor catalytic converter', enSub: 'EURO-3 / EURO-4 FITTING' },
+        { id: '04', base: 30, lv: 'Kvēpu filtra (DPF) maiņa', lvSub: 'NOŅEMŠANA / UZSTĀDĪŠANA', en: 'DPF filter replacement', enSub: 'REMOVAL / INSTALLATION' },
+        { id: '05', base: 35, lv: 'Pieņemšanas caurule', lvSub: 'DOWNPIPE NOŅEMŠANA / MONTĀŽA', en: 'Downpipe replacement', enSub: 'REMOVAL / INSTALLATION' },
+        { id: '06', base: 50, lv: 'Katalizators zem kolektora', lvSub: 'SAREŽĢĪTĀ PIEKĻUVE', en: 'Manifold catalytic converter', enSub: 'RESTRICTED ACCESS' },
+        { id: '07', base: 60, lv: 'Izplūdes kolektors', lvSub: 'NOŅEMŠANA / UZSTĀDĪŠANA', en: 'Exhaust manifold', enSub: 'REMOVAL / INSTALLATION' }
       ];
 
       var CLASSES = {
-        car: { mult: 1.0, lv: 'VIEGLAIS' },
-        suv: { mult: 1.2, lv: 'SUV' },
-        bus: { mult: 1.35, lv: 'BUS' }
+        car: { mult: 1.0, lv: 'VIEGLAIS', en: 'PASSENGER' },
+        suv: { mult: 1.2, lv: 'SUV', en: 'SUV' },
+        bus: { mult: 1.35, lv: 'BUS', en: 'VAN' }
       };
 
       var COPY = {
         lv: {
           pageTitle: 'MATRIKS — Izplūdes sistēmu servisa centrs | Jūrmalas gatve 16, Rīga',
           demoLeft: 'DEMO KONCEPTS // MATRIKS — JŪRMALAS GATVE 16',
-          demoRight: 'ATJAUNINĀTAIS MAKETS',
+          demoRight: 'ATJAUNINĀTAIS MAKETS · LV / EN',
           headerTag: 'IZPŪTĒJU SERVISS',
           navCalc: 'KALKULATORS',
           navArchive: 'DETAĻAS',
@@ -2357,6 +2361,128 @@
           waCar: 'Auto',
           waTotal: 'Orientējošā darba summa (bez detaļām)',
           waEmpty: 'Labdien, MATRIKS! Vēlos pieteikties bezmaksas izplūdes sistēmas diagnostikai (Jūrmalas gatve 16).'
+        },
+        en: {
+          pageTitle: 'MATRIKS — Exhaust System Service Center | Jūrmalas gatve 16, Rīga',
+          demoLeft: 'DEMO CONCEPT // MATRIKS — JŪRMALAS GATVE 16',
+          demoRight: 'UPDATED MOCKUP · LV / EN',
+          headerTag: 'EXHAUST SERVICE',
+          navCalc: 'CALCULATOR',
+          navArchive: 'PARTS',
+          navServices: 'SERVICES',
+          navContact: 'LOCATION',
+          heroDoc: 'DOC // MTRK-RIGA · JŪRMALAS GATVE 16',
+          heroDocRight: 'DIAGNOSTICS: 0 EUR',
+          heroTitleHtml: 'EXHAUST SYSTEM<br /><span class="line-crimson">REPAIR &amp;</span><br />WELDING',
+          heroLead: 'Free exhaust system diagnostics in Rīga at Jūrmalas gatve 16. Flex pipe replacement from 20 €, EURO-3/EURO-4 catalytic converters, DPF service, custom and classic exhaust fabrication on BEND PACK equipment, plus an on-site wholesale warehouse.',
+          heroCtaCalc: 'OPEN CALCULATOR',
+          spec01: 'FREE DIAGNOSTICS',
+          spec02: 'YEAR WORK WARRANTY',
+          spec03: 'BEND PACK BENDING',
+          fig01Label: 'SERVICE FACADE',
+          fig01Foot: 'WORKSHOP',
+          fig02Label: 'WAREHOUSE',
+          fig02Foot: 'PARTS STOCK',
+          ticker: [
+            'DIAGNOSTICS: 0 EUR',
+            'WARRANTY: 1+ YEAR',
+            'BEND PACK (USA)',
+            'WHOLESALE WAREHOUSE',
+            'POLMOSTROW · JMJ · AWG · KUMSUNG · FISCHER',
+            'JŪRMALAS GATVE 16, RĪGA'
+          ],
+          calcKicker: '01 / WORK ORDER',
+          calcTitle: 'ESTIMATE CALCULATOR',
+          calcMeta: 'FORM. MTRK-01<br />PUBLISHED BASE LABOR RATES (FROM €)',
+          classLabel: 'VEHICLE CLASS / MULTIPLIER',
+          colOp: 'OPERATION',
+          colBase: 'BASE',
+          colCalc: 'ESTIMATE',
+          colPick: 'SELECT',
+          carNoteLabel: 'MAKE, MODEL, YEAR, ENGINE (OPTIONAL)',
+          carNotePh: 'E.g.: VW Golf 2012, 2.0 TDI',
+          btnClear: 'CLEAR',
+          calcNote: 'Prices reflect minimum labor rates only (parts excluded), based on the published matriks.lv price list. Final cost is confirmed after a free lift inspection at Jūrmalas gatve 16.',
+          ticketOrderLabel: 'WORK ORDER',
+          ticketStamp: 'REQUEST',
+          ticketClassLabel: 'CLASS',
+          ticketTotalLabel: 'ESTIMATED LABOR TOTAL',
+          ticketPos: 'ITEMS',
+          ticketEmpty: 'Select one or more operations in the list to build a WhatsApp work order.',
+          ticketWaBtn: 'SEND TO WHATSAPP',
+          ticketCallBtn: 'CALL +371 20387828',
+          ticketFoot: 'DIAGNOSTICS: 0 € // WARRANTY: 1+ YEAR',
+          freeWord: 'FREE',
+          fromPrefix: 'from ',
+          fromPrefixUpper: 'FROM ',
+          noSelectionTotal: '— €',
+          subBase: 'BASE RATE',
+          subParts: 'PARTS EXCL.',
+          archKicker: '02 / PARTS ARCHIVE',
+          archTitle: 'WAREHOUSE COMPONENTS',
+          archMeta: 'PHOTO ARCHIVE &amp; WHOLESALE<br />DIRECT FROM MATRIKS RĪGA WAREHOUSE',
+          p01Name: 'WELDED MUFFLERS',
+          p01Note: 'Universal and custom steel bodies for exhaust rebuilds.',
+          p02Name: 'FLAME ARRESTORS',
+          p02Note: 'Multiple lengths and diameters with directional flow.',
+          p03Name: 'CORE CONSTRUCTION',
+          p03Note: 'Perforated inner structure for smooth exhaust flow.',
+          p04Name: 'CATALYTIC CONVERTERS',
+          p04Note: 'Universal EURO-3 and EURO-4 units in stock.',
+          p05Name: 'RESONATORS & MUFFLERS',
+          p05Note: 'Aluminized and stainless steel replacement silencers.',
+          brandsHead: 'SUPPLIERS & WORKSHOP EQUIPMENT',
+          brPol: 'EXHAUST SYSTEMS',
+          brJmj: 'CATALYTIC & DPF',
+          brAwg: 'RESONATORS & FLEX PIPES',
+          brFis: 'GASKETS & HARDWARE',
+          brBp: 'USA · TUBE BENDER',
+          srvKicker: '03 / SERVICE SCOPE',
+          srvTitle: 'WHAT WE DO',
+          srvMeta: 'SERVICE · WELDING · WAREHOUSE<br />1+ YEAR WORK WARRANTY',
+          s01Price: '0 €',
+          s01Title: 'FREE DIAGNOSTICS',
+          s01Desc: 'Full visual and leak inspection of the exhaust system on a lift before any repair. Clear scope assessment with zero hidden costs.',
+          s01Tag: 'INSPECTION · ADVICE · ESTIMATE',
+          s02Price: 'FROM 20 €',
+          s02Title: 'FLEX PIPES & WELDING',
+          s02Desc: 'Flex pipe replacement, flange and hanger repairs, welding corroded pipe sections, and gasket replacement using FISCHER components.',
+          s02Tag: 'FLEX PIPES · FLANGES · GASKETS',
+          s03Price: 'FROM 20 € / 30 €',
+          s03Title: 'CATALYTIC CONVERTERS & DPF',
+          s03Desc: 'Installation of universal EURO-3 and EURO-4 catalytic converters underfloor or manifold-mounted, plus DPF removal and mounting.',
+          s03Tag: 'JMJ · EURO-3 · EURO-4 · DPF',
+          s04Title: 'CUSTOM & CLASSIC SYSTEMS',
+          s04Desc: 'Bespoke exhaust fabrication and tube bending on American BEND PACK equipment for custom builds and classic cars.',
+          s04Tag: 'TUBE BENDING · CUSTOM · CLASSIC',
+          s05Price: 'WAREHOUSE',
+          s05Title: 'WHOLESALE & RETAIL',
+          s05Desc: 'Large on-site parts stock: POLMOSTROW, JMJ, AWG, KUMSUNG (Korea) and FISCHER mufflers, resonators, catalytic converters, and mounting hardware.',
+          s05Tag: 'TRADE & PRIVATE CUSTOMERS',
+          s06Price: '1+ YEAR',
+          s06Title: 'WARRANTY & SUPPORT',
+          s06Desc: 'Every completed job is backed by at least a 1-year workmanship warranty. Straightforward communication and post-repair technical support.',
+          s06Tag: 'WARRANTY · QUALITY CONTROL',
+          cntKicker: '04 / LOCATION & CONTACT',
+          cntTitle: 'CALL OR STOP BY',
+          cntMeta: 'SERVICE CENTER «MATRIKS»<br />JŪRMALAS GATVE 16, RĪGA',
+          addrKicker: 'WORKSHOP & WAREHOUSE ADDRESS',
+          addrNote: 'Located in Rīga at Jūrmalas gatve 16. Entrance at the «IZPŪTĒJU SERVISA CENTRS» sign. For faster booking, send your car details or estimate via WhatsApp.',
+          mapsBtn: 'OPEN GOOGLE MAPS ->',
+          fact01Label: 'COMPANY',
+          fact02Label: 'WARRANTY',
+          fact02Val: '1+ YEAR ON WORK',
+          phoneLabel: 'PHONE (BOOKING & ADVICE)',
+          waLabel: 'WHATSAPP (ESTIMATE & PHOTOS)',
+          contactWaBtn: 'MESSAGE ON WHATSAPP',
+          contactCallBtn: 'CALL NOW',
+          footerDemo: 'DEMO MOCKUP',
+          mbCall: 'CALL',
+          waHeader: 'Hello MATRIKS! I would like to request a labor estimate (Jūrmalas gatve 16):',
+          waClass: 'Vehicle class',
+          waCar: 'Vehicle',
+          waTotal: 'Estimated labor total (parts excluded)',
+          waEmpty: 'Hello MATRIKS! I would like to book a free exhaust system inspection (Jūrmalas gatve 16).'
         }
       };
 
@@ -2389,7 +2515,7 @@
         btns.forEach(function (btn) {
           var key = btn.getAttribute('data-class-key');
           var cfg = CLASSES[key];
-          var label = state.lang === 'lv' ? cfg.lv : cfg.ru;
+          var label = state.lang === 'lv' ? cfg.lv : cfg.en;
           btn.textContent = label + ' ' + cfg.mult.toFixed(cfg.mult === 1.35 ? 2 : 1) + '×';
           btn.setAttribute('aria-pressed', state.classKey === key ? 'true' : 'false');
         });
@@ -2406,8 +2532,8 @@
           var calc = scaledPrice(svc, mult);
           var baseStr = svc.fixedFree ? '0 €' : c.fromPrefix + svc.base + ' €';
           var calcStr = svc.fixedFree ? c.freeWord : c.fromPrefix + calc + ' €';
-          var title = state.lang === 'lv' ? svc.lv : svc.ru;
-          var sub = state.lang === 'lv' ? svc.lvSub : svc.ruSub;
+          var title = state.lang === 'lv' ? svc.lv : svc.en;
+          var sub = state.lang === 'lv' ? svc.lvSub : svc.enSub;
 
           var row = document.createElement('label');
           row.className = 'ledger-row' + (checked ? ' is-selected' : '');
@@ -2472,7 +2598,7 @@
         var cls = CLASSES[state.classKey];
         var mult = cls.mult;
         var multStr = mult.toFixed(mult === 1.35 ? 2 : 1) + '×';
-        var classLabel = state.lang === 'lv' ? cls.lv : cls.ru;
+        var classLabel = state.lang === 'lv' ? cls.lv : cls.en;
 
         document.getElementById('ticket-class-val').textContent = classLabel + ' (' + multStr + ')';
 
@@ -2489,7 +2615,7 @@
             }
             chosen.push({
               svc: svc,
-              title: state.lang === 'lv' ? svc.lv : svc.ru,
+              title: state.lang === 'lv' ? svc.lv : svc.en,
               price: price
             });
           }
@@ -2537,7 +2663,7 @@
         document.title = COPY[lang].pageTitle;
 
         document.getElementById('btn-lv').setAttribute('aria-pressed', lang === 'lv' ? 'true' : 'false');
-        document.getElementById('btn-ru').setAttribute('aria-pressed', lang === 'ru' ? 'true' : 'false');
+        document.getElementById('btn-en').setAttribute('aria-pressed', lang === 'en' ? 'true' : 'false');
 
         var c = COPY[lang];
         document.getElementById('hero-title').innerHTML = c.heroTitleHtml;
@@ -2558,6 +2684,12 @@
         renderLedger();
         renderTicket();
       }
+
+      document.querySelectorAll('.lang-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyLanguage(btn.getAttribute('data-lang'));
+        });
+      });
 
       document.querySelectorAll('.class-btn').forEach(function (btn) {
         btn.addEventListener('click', function () {
