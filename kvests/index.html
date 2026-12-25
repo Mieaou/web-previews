@@ -1,0 +1,2580 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; script-src 'self' 'unsafe-inline'; base-uri 'self'; form-action 'self';">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="robots" content="noindex, nofollow">
+  <title>KVESTS — Grāmatvedības un juridiskais birojs Rīgā</title>
+  <meta name="description" content="SIA Grāmatvedības un juridiskais birojs KVESTS — pilna cikla grāmatvedība, nodokļu konsultācijas, zvērināta revidenta un advokāta pakalpojumi Rīgas centrā.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23132620'/%3E%3Crect x='7' y='7' width='50' height='50' fill='none' stroke='%239C7A3C' stroke-width='1.5'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-size='32' fill='%23F6F4EE'%3EK%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F6F4EE;
+      --paper: #FFFFFF;
+      --tint: #EFECE3;
+      --ink: #132620;
+      --ink-soft: #2A3D37;
+      --muted: #52605B;
+      --rule: #D5D0C5;
+      --rule-strong: #B4AB99;
+      --brass: #9C7A3C;
+      --brass-text: #7A5C27;
+      --brass-on-dark: #C8A96B;
+      --footer-muted: #B6C2BC;
+      --footer-rule: #2A4038;
+      --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --container: 1220px;
+      --pad-x: clamp(20px, 4vw, 44px);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: clip;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--brass);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin-inline: auto;
+      padding-inline: var(--pad-x);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Demo concept bar */
+    .demo-strip {
+      background-color: var(--ink);
+      color: #E7E2D5;
+      font-size: 0.74rem;
+      letter-spacing: 0.01em;
+      border-bottom: 1px solid #223A32;
+    }
+
+    .demo-strip-inner {
+      min-height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-block: 5px;
+    }
+
+    .demo-strip-text {
+      color: #D7D1C3;
+      min-width: 0;
+    }
+
+    .demo-strip-link {
+      color: var(--brass-on-dark);
+      white-space: nowrap;
+      flex-shrink: 0;
+      border-bottom: 1px solid rgba(200, 169, 107, 0.35);
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .demo-strip-link:hover {
+      color: #E2C890;
+      border-bottom-color: #E2C890;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: rgba(246, 244, 238, 0.96);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .header-inner {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      font-family: var(--font-serif);
+      font-size: 1.32rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      line-height: 1;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .brand-divider {
+      width: 1px;
+      height: 18px;
+      background-color: var(--rule-strong);
+      flex-shrink: 0;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+      white-space: nowrap;
+      line-height: 1.2;
+    }
+
+    .nav-desktop {
+      display: flex;
+      align-items: center;
+      gap: clamp(16px, 2.2vw, 30px);
+    }
+
+    .nav-link {
+      font-size: 0.86rem;
+      font-weight: 400;
+      color: var(--ink-soft);
+      white-space: nowrap;
+      padding-block: 4px;
+      border-bottom: 1px solid transparent;
+      transition: color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--ink);
+      border-bottom-color: var(--brass);
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .lang-btn {
+      background: none;
+      border: 0;
+      padding: 4px 2px;
+      cursor: pointer;
+      color: var(--muted);
+      border-bottom: 1.5px solid transparent;
+      transition: color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .lang-btn:hover {
+      color: var(--ink);
+    }
+
+    .lang-btn[aria-pressed="true"] {
+      color: var(--ink);
+      font-weight: 500;
+      border-bottom-color: var(--brass);
+    }
+
+    .lang-sep {
+      color: var(--rule-strong);
+      user-select: none;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--rule-strong);
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .mobile-drawer {
+      display: none;
+      background-color: var(--bg);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .mobile-drawer.is-open {
+      display: block;
+    }
+
+    .mobile-nav-list {
+      display: flex;
+      flex-direction: column;
+      padding-block: 8px 18px;
+    }
+
+    .mobile-nav-link {
+      padding-block: 12px;
+      border-bottom: 1px solid var(--rule);
+      font-family: var(--font-serif);
+      font-size: 1.18rem;
+      color: var(--ink);
+    }
+
+    .mobile-nav-link:last-child {
+      border-bottom: 0;
+    }
+
+    /* Typography helpers */
+    .section-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--brass-text);
+      margin: 0 0 14px;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(1.9rem, 3vw, 2.7rem);
+      line-height: 1.14;
+      letter-spacing: -0.015em;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .section-title em {
+      font-style: italic;
+      color: var(--ink-soft);
+    }
+
+    .section-lead {
+      font-size: 0.98rem;
+      line-height: 1.62;
+      color: var(--muted);
+      margin: 14px 0 0;
+      max-width: 60ch;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      border: 1px solid var(--ink);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--ink);
+      color: var(--bg);
+    }
+
+    .btn-primary:hover {
+      background-color: #1F3B32;
+      border-color: #1F3B32;
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--ink);
+      border-color: var(--rule-strong);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--ink);
+      background-color: var(--tint);
+    }
+
+    /* Hero section (calibrated for 1366x768 laptop ergonomics) */
+    .hero {
+      padding-block: clamp(32px, 4.4vh, 52px) clamp(32px, 4.2vh, 52px);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: clamp(28px, 4.2vw, 60px);
+      align-items: center;
+    }
+
+    .hero-copy {
+      min-width: 0;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--brass-text);
+      margin: 0 0 18px;
+      padding-left: 28px;
+      position: relative;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 50%;
+      width: 18px;
+      height: 1px;
+      background-color: var(--brass);
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(2.2rem, 3.6vw, 3.45rem);
+      line-height: 1.09;
+      letter-spacing: -0.02em;
+      margin: 0;
+      color: var(--ink);
+      overflow-wrap: break-word;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--ink-soft);
+    }
+
+    .hero-lead {
+      font-size: 1rem;
+      line-height: 1.62;
+      color: var(--muted);
+      margin: 20px 0 0;
+      max-width: 49ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .hero-figure {
+      margin: 0;
+      min-width: 0;
+    }
+
+    .hero-frame {
+      border: 1px solid var(--rule);
+      padding: 8px;
+      background-color: var(--paper);
+    }
+
+    .hero-img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      object-position: 24% 50%;
+    }
+
+    .hero-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 10px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .hero-caption-place {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 0.86rem;
+      color: var(--ink-soft);
+    }
+
+    .hero-caption-hours {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    /* Trust ledger row directly inside opening viewport */
+    .trust-row {
+      margin-top: clamp(30px, 4.4vh, 48px);
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .trust-cell {
+      padding: 20px 26px 20px 0;
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .trust-cell + .trust-cell {
+      padding-left: 26px;
+      border-left: 1px solid var(--rule);
+    }
+
+    .trust-figure {
+      font-family: var(--font-serif);
+      font-size: clamp(1.85rem, 2.5vw, 2.35rem);
+      font-weight: 400;
+      line-height: 1;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .trust-meta {
+      min-width: 0;
+    }
+
+    .trust-label {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1.28;
+    }
+
+    .trust-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.4;
+      margin-top: 2px;
+    }
+
+    /* Generic section spacing */
+    .section {
+      padding-block: clamp(56px, 7vw, 88px);
+      border-top: 1px solid var(--rule);
+    }
+
+    .section--no-border {
+      border-top: 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 28px;
+      margin-bottom: clamp(28px, 3.6vw, 42px);
+    }
+
+    .section-head-note {
+      font-size: 0.82rem;
+      color: var(--muted);
+      max-width: 34ch;
+      text-align: right;
+      line-height: 1.5;
+    }
+
+    /* Interactive Calculator */
+    .calc-sheet {
+      background-color: var(--paper);
+      border: 1px solid var(--rule);
+      display: grid;
+      grid-template-columns: minmax(0, 1.38fr) minmax(0, 0.92fr);
+    }
+
+    .calc-main {
+      padding: clamp(24px, 3.2vw, 38px);
+      min-width: 0;
+    }
+
+    .calc-step-label {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .calc-label-title {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .calc-label-active {
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      color: var(--brass-text);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    /* Custom architectural slider */
+    .slider-wrap {
+      margin: 8px 0 22px;
+    }
+
+    .tier-range {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(
+        to right,
+        var(--brass) 0%,
+        var(--brass) var(--slider-pct, 21.4%),
+        var(--rule) var(--slider-pct, 21.4%),
+        var(--rule) 100%
+      );
+      outline: none;
+      cursor: pointer;
+      margin: 12px 0;
+    }
+
+    .tier-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      background-color: var(--ink);
+      border: 2px solid var(--paper);
+      box-shadow: 0 0 0 1px var(--ink);
+      cursor: pointer;
+      transition: transform 0.14s ease, background-color 0.14s ease;
+    }
+
+    .tier-range::-webkit-slider-thumb:hover {
+      background-color: var(--brass-text);
+      box-shadow: 0 0 0 1px var(--brass-text);
+      transform: scale(1.1);
+    }
+
+    .tier-range::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 0;
+      background-color: var(--ink);
+      border: 2px solid var(--paper);
+      box-shadow: 0 0 0 1px var(--ink);
+      cursor: pointer;
+    }
+
+    .slider-scale {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+
+    /* 15-tier button grid */
+    .tier-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      border-top: 1px solid var(--rule);
+      border-left: 1px solid var(--rule);
+      margin-bottom: 24px;
+    }
+
+    .tier-btn {
+      background-color: var(--paper);
+      border: 0;
+      border-right: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      padding: 10px 6px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--ink-soft);
+      cursor: pointer;
+      text-align: center;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .tier-btn:hover {
+      background-color: var(--tint);
+      color: var(--ink);
+    }
+
+    .tier-btn.is-active {
+      background-color: var(--ink);
+      color: var(--bg);
+      font-weight: 500;
+    }
+
+    /* VAT toggle */
+    .vat-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-block: 14px;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 24px;
+    }
+
+    .vat-group {
+      display: inline-flex;
+      border: 1px solid var(--rule-strong);
+      max-width: 100%;
+    }
+
+    .vat-btn {
+      background: transparent;
+      border: 0;
+      padding: 8px 13px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .vat-btn + .vat-btn {
+      border-left: 1px solid var(--rule-strong);
+    }
+
+    .vat-btn.is-active {
+      background-color: var(--tint);
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .vat-hint {
+      font-size: 0.75rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    /* Optional inquiry inputs */
+    .inquiry-fields {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .field-label {
+      font-size: 0.74rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .field-input {
+      width: 100%;
+      border: 0;
+      border-bottom: 1px solid var(--rule-strong);
+      background-color: transparent;
+      padding: 9px 0;
+      font-size: 0.9rem;
+      color: var(--ink);
+      transition: border-color 0.18s ease;
+    }
+
+    .field-input::placeholder {
+      color: #8A918B;
+    }
+
+    .field-input:focus {
+      outline: none;
+      border-bottom-color: var(--brass);
+    }
+
+    /* Included scope checklist */
+    .included-block {
+      border-top: 1px solid var(--rule);
+      padding-top: 22px;
+    }
+
+    .included-heading {
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin: 0 0 14px;
+    }
+
+    .included-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 24px;
+    }
+
+    .included-item {
+      font-size: 0.84rem;
+      line-height: 1.45;
+      color: var(--ink-soft);
+      padding-left: 16px;
+      position: relative;
+    }
+
+    .included-item::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.56em;
+      width: 7px;
+      height: 1px;
+      background-color: var(--brass);
+    }
+
+    /* Summary panel */
+    .calc-summary {
+      background-color: var(--tint);
+      border-left: 1px solid var(--rule);
+      padding: clamp(24px, 3.2vw, 38px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-width: 0;
+    }
+
+    .summary-top {
+      min-width: 0;
+    }
+
+    .summary-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--brass-text);
+      margin: 0 0 10px;
+    }
+
+    .summary-tier {
+      font-family: var(--font-serif);
+      font-size: 1.3rem;
+      font-weight: 400;
+      color: var(--ink);
+      margin: 0 0 22px;
+      line-height: 1.25;
+    }
+
+    .summary-price-box {
+      border-top: 1px solid var(--rule-strong);
+      border-bottom: 1px solid var(--rule-strong);
+      padding-block: 22px;
+      margin-bottom: 20px;
+    }
+
+    .summary-price {
+      font-family: var(--font-mono);
+      font-size: clamp(2rem, 3.2vw, 2.75rem);
+      font-weight: 500;
+      letter-spacing: -0.025em;
+      line-height: 1.05;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      overflow-wrap: break-word;
+    }
+
+    .summary-price.is-agreement {
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 2.6vw, 2.25rem);
+      font-weight: 400;
+      letter-spacing: -0.01em;
+    }
+
+    .summary-price-caption {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 8px;
+      line-height: 1.45;
+    }
+
+    .ledger-lines {
+      margin: 0 0 26px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .ledger-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 14px;
+      padding-block: 9px;
+      border-bottom: 1px solid var(--rule);
+      font-size: 0.84rem;
+    }
+
+    .ledger-line-key {
+      color: var(--muted);
+      min-width: 0;
+    }
+
+    .ledger-line-val {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      text-align: right;
+    }
+
+    .summary-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .summary-actions .btn {
+      width: 100%;
+    }
+
+    .summary-phone {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--rule);
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .summary-phone a {
+      font-family: var(--font-mono);
+      color: var(--ink);
+      border-bottom: 1px solid var(--rule-strong);
+      transition: border-color 0.15s ease;
+    }
+
+    .summary-phone a:hover {
+      border-bottom-color: var(--brass);
+    }
+
+    /* Full 15-tier rate ledger */
+    .rate-ledger-wrap {
+      margin-top: clamp(36px, 4.5vw, 56px);
+    }
+
+    .rate-ledger-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .rate-ledger-title {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 400;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .rate-ledger-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .rate-tables {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 36px;
+      border-top: 1px solid var(--ink);
+    }
+
+    .rate-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .rate-table th {
+      text-align: left;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 12px 10px 10px;
+      border-bottom: 1px solid var(--rule-strong);
+    }
+
+    .rate-table th:last-child {
+      text-align: right;
+    }
+
+    .rate-row {
+      cursor: pointer;
+      transition: background-color 0.14s ease;
+    }
+
+    .rate-row td {
+      padding: 11px 10px;
+      border-bottom: 1px solid var(--rule);
+      font-size: 0.88rem;
+      color: var(--ink-soft);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .rate-row td:first-child {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--ink);
+      border-left: 3px solid transparent;
+    }
+
+    .rate-row td:last-child {
+      text-align: right;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .rate-row:hover {
+      background-color: var(--tint);
+    }
+
+    .rate-row.is-active {
+      background-color: var(--tint);
+    }
+
+    .rate-row.is-active td:first-child {
+      border-left-color: var(--brass);
+      font-weight: 500;
+    }
+
+    .rate-row.is-active td:last-child {
+      color: var(--brass-text);
+      font-weight: 500;
+    }
+
+    .rate-row-hint {
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-left: 8px;
+    }
+
+    /* Practice chapters (hairline 2x2 grid) */
+    .practices-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border-top: 1px solid var(--rule);
+      border-left: 1px solid var(--rule);
+    }
+
+    .practice-item {
+      padding: clamp(26px, 3.4vw, 42px);
+      border-right: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      background-color: var(--bg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      min-width: 0;
+      transition: background-color 0.2s ease;
+    }
+
+    .practice-item:hover {
+      background-color: var(--paper);
+    }
+
+    .practice-num {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--brass-text);
+      letter-spacing: 0.06em;
+    }
+
+    .practice-title {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(1.35rem, 1.9vw, 1.68rem);
+      line-height: 1.2;
+      color: var(--ink);
+      margin: 10px 0 12px;
+    }
+
+    .practice-desc {
+      font-size: 0.92rem;
+      line-height: 1.62;
+      color: var(--muted);
+      margin: 0;
+      max-width: 50ch;
+    }
+
+    .practice-link {
+      align-self: flex-start;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--ink);
+      border-bottom: 1px solid var(--rule-strong);
+      padding-bottom: 2px;
+      transition: border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .practice-link:hover {
+      color: var(--brass-text);
+      border-bottom-color: var(--brass);
+    }
+
+    /* Office Monograph plate (hero_2.jpg) */
+    .monograph-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: clamp(32px, 5vw, 68px);
+      align-items: center;
+    }
+
+    .monograph-frame {
+      border: 1px solid var(--rule);
+      padding: 8px;
+      background-color: var(--paper);
+    }
+
+    .monograph-img {
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .monograph-copy {
+      min-width: 0;
+    }
+
+    .monograph-body {
+      font-size: 0.98rem;
+      line-height: 1.68;
+      color: var(--muted);
+      margin: 18px 0 28px;
+      max-width: 52ch;
+    }
+
+    .office-facts {
+      border-top: 1px solid var(--rule);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .office-fact {
+      display: grid;
+      grid-template-columns: minmax(110px, 150px) minmax(0, 1fr);
+      gap: 16px;
+      padding-block: 12px;
+      border-bottom: 1px solid var(--rule);
+      font-size: 0.9rem;
+      align-items: baseline;
+    }
+
+    .office-fact-key {
+      font-size: 0.74rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .office-fact-val {
+      color: var(--ink);
+      min-width: 0;
+      overflow-wrap: break-word;
+    }
+
+    .office-fact-val a {
+      border-bottom: 1px solid var(--rule-strong);
+      transition: border-color 0.15s ease;
+    }
+
+    .office-fact-val a:hover {
+      border-bottom-color: var(--brass);
+    }
+
+    /* Client roster */
+    .clients-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 1px solid var(--rule);
+      border-left: 1px solid var(--rule);
+    }
+
+    .client-cell {
+      padding: 28px 24px;
+      border-right: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      background-color: var(--bg);
+      display: flex;
+      align-items: center;
+      min-height: 92px;
+      transition: background-color 0.18s ease;
+    }
+
+    .client-cell:hover {
+      background-color: var(--paper);
+    }
+
+    .client-name {
+      font-family: var(--font-serif);
+      font-size: clamp(1.12rem, 1.5vw, 1.32rem);
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1.25;
+      overflow-wrap: break-word;
+    }
+
+    /* Contact & Footer */
+    .site-footer {
+      background-color: var(--ink);
+      color: var(--bg);
+      padding-top: clamp(56px, 7vw, 84px);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: clamp(32px, 5vw, 72px);
+      padding-bottom: clamp(44px, 5vw, 64px);
+    }
+
+    .footer-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--brass-on-dark);
+      margin: 0 0 14px;
+    }
+
+    .footer-title {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(1.95rem, 3.1vw, 2.75rem);
+      line-height: 1.12;
+      color: var(--bg);
+      margin: 0;
+      max-width: 18ch;
+    }
+
+    .footer-title em {
+      font-style: italic;
+      color: #DDD5C5;
+    }
+
+    .footer-lead {
+      font-size: 0.94rem;
+      line-height: 1.62;
+      color: var(--footer-muted);
+      margin: 16px 0 28px;
+      max-width: 44ch;
+    }
+
+    .footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-footer-primary {
+      background-color: var(--bg);
+      color: var(--ink);
+      border-color: var(--bg);
+    }
+
+    .btn-footer-primary:hover {
+      background-color: #E7E1D3;
+      border-color: #E7E1D3;
+    }
+
+    .btn-footer-secondary {
+      background-color: transparent;
+      color: var(--bg);
+      border-color: #466057;
+    }
+
+    .btn-footer-secondary:hover {
+      border-color: var(--brass-on-dark);
+      color: var(--brass-on-dark);
+    }
+
+    .footer-directory {
+      border-top: 1px solid var(--footer-rule);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .footer-dir-row {
+      display: grid;
+      grid-template-columns: minmax(96px, 130px) minmax(0, 1fr);
+      gap: 16px;
+      padding-block: 14px;
+      border-bottom: 1px solid var(--footer-rule);
+      font-size: 0.92rem;
+      align-items: baseline;
+    }
+
+    .footer-dir-key {
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--footer-muted);
+    }
+
+    .footer-dir-val {
+      color: var(--bg);
+      min-width: 0;
+      overflow-wrap: break-word;
+    }
+
+    .footer-dir-val a {
+      color: var(--bg);
+      border-bottom: 1px solid rgba(246, 244, 238, 0.28);
+      transition: color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .footer-dir-val a:hover {
+      color: var(--brass-on-dark);
+      border-bottom-color: var(--brass-on-dark);
+    }
+
+    .footer-dir-val a.map-link {
+      color: var(--brass-on-dark);
+      border-bottom-color: rgba(200, 169, 107, 0.45);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid var(--footer-rule);
+      padding-block: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 0.78rem;
+      color: var(--footer-muted);
+    }
+
+    /* Responsive breakpoints */
+    @media (max-width: 1024px) {
+      .calc-sheet {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .calc-summary {
+        border-left: 0;
+        border-top: 1px solid var(--rule);
+      }
+
+      .hero-grid {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
+      }
+
+      .brand-sub, .brand-divider {
+        display: none;
+      }
+    }
+
+    @media (max-width: 880px) {
+      .nav-desktop {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+        align-items: center;
+      }
+
+      .hero-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px;
+      }
+
+      .monograph-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px;
+      }
+
+      .rate-tables {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+      }
+
+      .rate-table + .rate-table thead {
+        display: none;
+      }
+
+      .section-head {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+
+      .section-head-note {
+        text-align: left;
+      }
+
+      .footer-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 36px;
+      }
+
+      .practices-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .clients-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .trust-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .trust-cell {
+        padding: 16px 0;
+      }
+
+      .trust-cell + .trust-cell {
+        padding-left: 0;
+        border-left: 0;
+        border-top: 1px solid var(--rule);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .demo-strip-inner {
+        font-size: 0.7rem;
+      }
+
+      .tier-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .inquiry-fields {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .included-list {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .clients-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .client-cell {
+        min-height: 68px;
+        padding: 20px 18px;
+      }
+
+      .hero-actions .btn,
+      .footer-actions .btn {
+        width: 100%;
+      }
+
+      .vat-group {
+        width: 100%;
+      }
+
+      .vat-btn {
+        flex: 1 1 0;
+        padding: 8px 8px;
+        font-size: 0.73rem;
+        white-space: normal;
+        text-align: center;
+      }
+
+      .office-fact,
+      .footer-dir-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 4px;
+      }
+
+      .hero-caption {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2px;
+      }
+
+      .calc-step-label {
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .rate-row-hint {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Unobtrusive demo concept strip -->
+  <div class="demo-strip" role="region" aria-label="Demo preview notice">
+    <div class="container demo-strip-inner">
+      <span class="demo-strip-text" data-i18n="demoText">Dizaina koncepts · Sagatavots uzņēmumam SIA «KVESTS» (kvests.lv)</span>
+      <a class="demo-strip-link" href="#contact" data-i18n="demoCta">Sazināties →</a>
+    </div>
+  </div>
+
+  <!-- Single-line sticky navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="KVESTS">
+        <span class="brand-mark">KVESTS</span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-sub" data-i18n="brandSub">Grāmatvedība &amp; Juridiskais birojs</span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Primary navigation">
+        <a class="nav-link" href="#calculator" data-i18n="navCalc">Kalkulators</a>
+        <a class="nav-link" href="#rates" data-i18n="navRates">Tarifi</a>
+        <a class="nav-link" href="#practices" data-i18n="navPractices">Pakalpojumi</a>
+        <a class="nav-link" href="#clients" data-i18n="navClients">Klienti</a>
+        <a class="nav-link" href="#contact" data-i18n="navContact">Kontakti</a>
+      </nav>
+
+      <div class="header-controls">
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button type="button" class="lang-btn" data-lang="lv" aria-pressed="true">LV</button>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer" data-i18n="menuOpen">Izvēlne</button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <nav class="container mobile-nav-list" aria-label="Mobile navigation">
+        <a class="mobile-nav-link" href="#calculator" data-i18n="navCalc">Kalkulators</a>
+        <a class="mobile-nav-link" href="#rates" data-i18n="navRates">Tarifi</a>
+        <a class="mobile-nav-link" href="#practices" data-i18n="navPractices">Pakalpojumi</a>
+        <a class="mobile-nav-link" href="#office" data-i18n="navOffice">Birojs</a>
+        <a class="mobile-nav-link" href="#clients" data-i18n="navClients">Klienti</a>
+        <a class="mobile-nav-link" href="#contact" data-i18n="navContact">Kontakti</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- Asymmetric Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="hero-eyebrow" data-i18n="heroEyebrow">Grāmatvedības un juridiskais birojs</p>
+            <h1 class="hero-title" data-i18n-html="heroTitleHtml">Grāmatvedība, nodokļi un juridiskais atbalsts <em>Rīgas centrā.</em></h1>
+            <p class="hero-lead" data-i18n="heroLead">SIA «Grāmatvedības un juridiskais birojs KVESTS» apvieno pilna cikla grāmatvedības uzskaiti, sertificēta nodokļu konsultanta, zvērināta revidenta un advokāta pakalpojumus vienā birojā.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#calculator" data-i18n="heroCtaPrimary">Aprēķināt mēneša maksu</a>
+              <a class="btn btn-secondary" href="#practices" data-i18n="heroCtaSecondary">Skatīt pakalpojumus</a>
+            </div>
+          </div>
+
+          <figure class="hero-figure">
+            <div class="hero-frame">
+              <img
+                class="hero-img"
+                src="./img/hero_1.jpg"
+                width="1903"
+                height="873"
+                alt="Grāmatvedības dokumenti, kalkulators un pildspalva uz biroja galda"
+                data-i18n-alt="heroImgAlt"
+                fetchpriority="high"
+                decoding="async"
+              >
+            </div>
+            <figcaption class="hero-caption">
+              <span class="hero-caption-place" data-i18n="heroCaptionPlace">Elizabetes iela 33-10, Rīga</span>
+              <span class="hero-caption-hours" data-i18n="heroCaptionHours">Pr.–Pk. 09:00–17:00</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- Clean hairline trust ledger row -->
+        <div class="trust-row">
+          <div class="trust-cell">
+            <div class="trust-figure">20</div>
+            <div class="trust-meta">
+              <div class="trust-label" data-i18n="trust1Label">gadu pieredze</div>
+              <div class="trust-sub" data-i18n="trust1Sub">Grāmatvedība, nodokļi un tiesības</div>
+            </div>
+          </div>
+          <div class="trust-cell">
+            <div class="trust-figure">129</div>
+            <div class="trust-meta">
+              <div class="trust-label" data-i18n="trust2Label">klienti</div>
+              <div class="trust-sub" data-i18n="trust2Sub">Uzņēmumi visā Latvijā</div>
+            </div>
+          </div>
+          <div class="trust-cell">
+            <div class="trust-figure">4</div>
+            <div class="trust-meta">
+              <div class="trust-label" data-i18n="trust3Label">prakses virzieni</div>
+              <div class="trust-sub" data-i18n="trust3Sub">Uzskaite, nodokļi, revīzija, advokatūra</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Monthly Fee Calculator + Complete 15-tier Ledger -->
+    <section class="section" id="calculator">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow" data-i18n="calcEyebrow">Mēneša maksas aprēķins</p>
+            <h2 class="section-title" data-i18n-html="calcTitleHtml">Skaidrs tarifs pēc <em>grāmatojumu skaita.</em></h2>
+          </div>
+          <p class="section-head-note" data-i18n="calcHeadNote">Aprēķins balstīts uz SIA «KVESTS» publicēto oficiālo tarifu tabulu (EUR bez PVN).</p>
+        </div>
+
+        <div class="calc-sheet">
+          <!-- Controls column -->
+          <div class="calc-main">
+            <div class="calc-step-label">
+              <span class="calc-label-title" data-i18n="calcStepLabel">1. Izvēlieties grāmatojumu apjomu mēnesī</span>
+              <span class="calc-label-active" id="activeTierBadge">151–200</span>
+            </div>
+
+            <div class="slider-wrap">
+              <label for="tierSlider" class="sr-only" data-i18n="calcSliderAria">Grāmatojumu skaits mēnesī</label>
+              <input id="tierSlider" class="tier-range" type="range" min="0" max="14" step="1" value="3">
+              <div class="slider-scale">
+                <span>1–50</span>
+                <span>301–350</span>
+                <span>601–700</span>
+                <span>1000+</span>
+              </div>
+            </div>
+
+            <div class="tier-grid" id="tierGrid" role="group" aria-label="Monthly accounting entry tiers"></div>
+
+            <div class="vat-bar">
+              <div class="vat-group" role="group" aria-label="VAT display mode">
+                <button type="button" class="vat-btn is-active" id="vatExBtn" data-vat="ex" aria-pressed="true" data-i18n="vatEx">Bez PVN (publicētais)</button>
+                <button type="button" class="vat-btn" id="vatIncBtn" data-vat="inc" aria-pressed="false" data-i18n="vatInc">Indikatīvi ar PVN 21%</button>
+              </div>
+              <span class="vat-hint" data-i18n="vatHint">PVN 21% tiek aprēķināts indikatīvi pie bāzes tarifa.</span>
+            </div>
+
+            <div class="inquiry-fields">
+              <div class="field-group">
+                <label class="field-label" for="companyInput" data-i18n="companyLabel">Uzņēmuma nosaukums (pēc izvēles)</label>
+                <input class="field-input" type="text" id="companyInput" maxlength="100" autocomplete="organization" placeholder="piem., SIA Bērziņš un Partneri">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="noteInput" data-i18n="noteLabel">Īss komentārs (pēc izvēles)</label>
+                <input class="field-input" type="text" id="noteInput" maxlength="200" placeholder="piem., darbinieku skaits vai jautājums">
+              </div>
+            </div>
+
+            <div class="included-block">
+              <h3 class="included-heading" data-i18n="includedHeading">Mēneša maksā iekļauts</h3>
+              <ul class="included-list" id="includedList"></ul>
+            </div>
+          </div>
+
+          <!-- Summary column -->
+          <aside class="calc-summary" aria-live="polite">
+            <div class="summary-top">
+              <p class="summary-eyebrow" data-i18n="summaryEyebrow">Orientējošais kopsavilkums</p>
+              <p class="summary-tier" id="summaryTier">151–200 grāmatojumi / mēnesī</p>
+
+              <div class="summary-price-box">
+                <div class="summary-price" id="summaryPrice">€250.00</div>
+                <div class="summary-price-caption" id="summaryPriceCaption">mēnesī, bez PVN</div>
+              </div>
+
+              <ul class="ledger-lines">
+                <li class="ledger-line">
+                  <span class="ledger-line-key" data-i18n="lineBaseKey">Publicētais tarifs (bez PVN)</span>
+                  <span class="ledger-line-val" id="lineBaseVal">€250.00</span>
+                </li>
+                <li class="ledger-line" id="vatLineRow" hidden>
+                  <span class="ledger-line-key" data-i18n="lineVatKey">Indikatīvais PVN 21%</span>
+                  <span class="ledger-line-val" id="lineVatVal">€52.50</span>
+                </li>
+                <li class="ledger-line">
+                  <span class="ledger-line-key" data-i18n="linePerEntryKey">Aptuvenā cena par 1 grāmatojumu</span>
+                  <span class="ledger-line-val" id="linePerEntryVal">€1.25–€1.66</span>
+                </li>
+                <li class="ledger-line">
+                  <span class="ledger-line-key" id="lineAnnualKey">12 mēneši (indikatīvi, bez PVN)</span>
+                  <span class="ledger-line-val" id="lineAnnualVal">€3 000.00</span>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <div class="summary-actions">
+                <a class="btn btn-primary" id="calcMailtoBtn" href="mailto:birojs@kvests.lv" data-i18n="calcMailtoCta">Nosūtīt pieprasījumu e-pastā</a>
+                <button type="button" class="btn btn-secondary" id="copySummaryBtn" data-i18n="copyBtn">Kopēt aprēķinu</button>
+              </div>
+              <div class="summary-phone">
+                <span data-i18n="summaryPhoneLabel">Tiešā saziņa ar biroju:</span>
+                <a href="tel:+37167199036">+371 67199036</a>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Complete 15-tier hairline rate ledger -->
+        <div class="rate-ledger-wrap" id="rates">
+          <div class="rate-ledger-head">
+            <h3 class="rate-ledger-title" data-i18n="ledgerTitle">Pilnais mēneša tarifu saraksts</h3>
+            <span class="rate-ledger-note" data-i18n="ledgerNote">EUR bez PVN · Klikšķiniet uz rindas, lai izvēlētos kalkulatorā</span>
+          </div>
+          <div class="rate-tables">
+            <table class="rate-table">
+              <thead>
+                <tr>
+                  <th data-i18n="thRange">Grāmatojumi / mēn.</th>
+                  <th data-i18n="thPrice">Maksa, EUR bez PVN</th>
+                </tr>
+              </thead>
+              <tbody id="ledgerColA"></tbody>
+            </table>
+            <table class="rate-table">
+              <thead>
+                <tr>
+                  <th data-i18n="thRange">Grāmatojumi / mēn.</th>
+                  <th data-i18n="thPrice">Maksa, EUR bez PVN</th>
+                </tr>
+              </thead>
+              <tbody id="ledgerColB"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 Practice Chapters -->
+    <section class="section" id="practices">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow" data-i18n="pracEyebrow">Pakalpojumi</p>
+            <h2 class="section-title" data-i18n-html="pracTitleHtml">Četras savstarpēji saistītas <em>prakses.</em></h2>
+          </div>
+          <p class="section-head-note" data-i18n="pracHeadNote">Kad grāmatvedība, nodokļi, revīzija un juridiskais atbalsts atrodas vienā birojā, jautājumi tiek risināti ātrāk un bez starpniekiem.</p>
+        </div>
+
+        <div class="practices-grid">
+          <article class="practice-item">
+            <div>
+              <span class="practice-num">01</span>
+              <h3 class="practice-title" data-i18n="p1Title">Pilna cikla grāmatvedības pakalpojumi</h3>
+              <p class="practice-desc" data-i18n="p1Desc">Ikdienas uzskaite atbilstoši LR tiesību normām: rēķini, bankas operācijas, avansu norēķini, komandējumi, pamatlīdzekļu reģistri, algu aprēķins līdz 50 darbiniekiem, grāmatvedības politika, deklarācijas un operatīvās atskaites.</p>
+            </div>
+            <a class="practice-link" href="#calculator" data-i18n="p1Link">Aprēķināt mēneša maksu →</a>
+          </article>
+
+          <article class="practice-item">
+            <div>
+              <span class="practice-num">02</span>
+              <h3 class="practice-title" data-i18n="p2Title">Sertificēta nodokļu konsultanta konsultācijas</h3>
+              <p class="practice-desc" data-i18n="p2Desc">Praktiskas konsultācijas par nodokļu piemērošanu darījumiem, saimnieciskās darbības plānošanu, deklarāciju sagatavošanu un saziņu ar Valsts ieņēmumu dienestu.</p>
+            </div>
+            <a class="practice-link" href="mailto:birojs@kvests.lv?subject=Nodok%C4%BCu%20konsult%C4%81cija" data-mailto-key="tax" data-i18n="p2Link">Pieteikt konsultāciju →</a>
+          </article>
+
+          <article class="practice-item">
+            <div>
+              <span class="practice-num">03</span>
+              <h3 class="practice-title" data-i18n="p3Title">Zvērināta revidenta (auditora) pakalpojumi</h3>
+              <p class="practice-desc" data-i18n="p3Desc">Neatkarīga finanšu pārskatu pārbaude un revīzija, kas sniedz vadībai, dalībniekiem un partneriem objektīvu pārliecību par uzskaites atbilstību un precizitāti.</p>
+            </div>
+            <a class="practice-link" href="mailto:birojs@kvests.lv?subject=Rev%C4%ABzijas%20pakalpojumi" data-mailto-key="audit" data-i18n="p3Link">Pieprasīt informāciju →</a>
+          </article>
+
+          <article class="practice-item">
+            <div>
+              <span class="practice-num">04</span>
+              <h3 class="practice-title" data-i18n="p4Title">Zvērināta advokāta pakalpojumi</h3>
+              <p class="practice-desc" data-i18n="p4Desc">Juridiskais atbalsts uzņēmējdarbībā, līgumu un tiesisko jautājumu risināšanā, kā arī pārstāvība sarežģītās situācijās ciešā sasaistē ar biroja grāmatvedības un nodokļu praksi.</p>
+            </div>
+            <a class="practice-link" href="mailto:birojs@kvests.lv?subject=Juridiskais%20atbalsts" data-mailto-key="legal" data-i18n="p4Link">Sazināties par konsultāciju →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Office Monograph Plate (hero_2.jpg) -->
+    <section class="section" id="office">
+      <div class="container">
+        <div class="monograph-grid">
+          <div class="monograph-frame">
+            <img
+              class="monograph-img"
+              src="./img/hero_2.jpg"
+              width="810"
+              height="540"
+              alt="Monētu krājumi un klasisks biroja pulkstenis"
+              data-i18n-alt="officeImgAlt"
+              loading="lazy"
+              decoding="async"
+            >
+          </div>
+          <div class="monograph-copy">
+            <p class="section-eyebrow" data-i18n="officeEyebrow">Birojs Rīgas centrā</p>
+            <h2 class="section-title" data-i18n-html="officeTitleHtml">Pastāvīgā kontaktā — <em>ne tikai e-pastā.</em></h2>
+            <p class="monograph-body" data-i18n="officeBody">Klientu ikdienas darbs neaprobežojas ar mēneša beigām. Mēs esam sasniedzami darba dienās gan klātienē Elizabetes ielā, gan pa tālruni — operatīvi sagatavojam bilances un peļņas vai zaudējumu aprēķinus pēc pieprasījuma un pārstāvam klientus komunikācijā ar VID.</p>
+            <ul class="office-facts">
+              <li class="office-fact">
+                <span class="office-fact-key" data-i18n="factAddrKey">Adrese</span>
+                <span class="office-fact-val">Elizabetes iela 33-10, Rīga, LV-1010</span>
+              </li>
+              <li class="office-fact">
+                <span class="office-fact-key" data-i18n="factHoursKey">Darba laiks</span>
+                <span class="office-fact-val" data-i18n="factHoursVal">Pr.–Pk. 09:00–17:00</span>
+              </li>
+              <li class="office-fact">
+                <span class="office-fact-key" data-i18n="factPhoneKey">Tālrunis</span>
+                <span class="office-fact-val"><a href="tel:+37167199036">+371 67199036</a></span>
+              </li>
+              <li class="office-fact">
+                <span class="office-fact-key" data-i18n="factEmailKey">E-pasts</span>
+                <span class="office-fact-val"><a href="mailto:birojs@kvests.lv">birojs@kvests.lv</a></span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Verified Client Roster -->
+    <section class="section" id="clients">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow" data-i18n="clientsEyebrow">Klienti</p>
+            <h2 class="section-title" data-i18n-html="clientsTitleHtml">Uzņēmumi, kas mums <em>uzticas.</em></h2>
+          </div>
+          <p class="section-head-note" data-i18n="clientsHeadNote">Daži no mūsu prakses uzņēmumiem, kas publicēti kvests.lv.</p>
+        </div>
+
+        <div class="clients-grid">
+          <div class="client-cell"><span class="client-name">SIA Grotes AB</span></div>
+          <div class="client-cell"><span class="client-name">SIA Homeopātija</span></div>
+          <div class="client-cell"><span class="client-name">SIA Woodmaster</span></div>
+          <div class="client-cell"><span class="client-name">SIA Baltijas Izklaides Aģentūra</span></div>
+          <div class="client-cell"><span class="client-name">SIA 3S</span></div>
+          <div class="client-cell"><span class="client-name">SIA Zidtauriņš</span></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Contact & Footer -->
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-eyebrow" data-i18n="footerEyebrow">Kontakti</p>
+          <h2 class="footer-title" data-i18n-html="footerTitleHtml">Pārrunāsim jūsu uzņēmuma <em>grāmatvedību.</em></h2>
+          <p class="footer-lead" data-i18n="footerLead">Atsūtiet īsu ziņu par savu uzņēmumu un aptuveno dokumentu apjomu vai piezvaniet darba dienās no 09:00 līdz 17:00.</p>
+          <div class="footer-actions">
+            <a class="btn btn-footer-primary" href="mailto:birojs@kvests.lv" data-i18n="footerMailCta">Rakstīt birojs@kvests.lv</a>
+            <a class="btn btn-footer-secondary" href="tel:+37167199036">+371 67199036</a>
+          </div>
+        </div>
+
+        <ul class="footer-directory">
+          <li class="footer-dir-row">
+            <span class="footer-dir-key" data-i18n="dirOfficeKey">Birojs</span>
+            <span class="footer-dir-val">SIA «Grāmatvedības un juridiskais birojs KVESTS»</span>
+          </li>
+          <li class="footer-dir-row">
+            <span class="footer-dir-key" data-i18n="factAddrKey">Adrese</span>
+            <span class="footer-dir-val">Elizabetes iela 33-10, Rīga, LV-1010</span>
+          </li>
+          <li class="footer-dir-row">
+            <span class="footer-dir-key" data-i18n="factHoursKey">Darba laiks</span>
+            <span class="footer-dir-val" data-i18n="factHoursVal">Pr.–Pk. 09:00–17:00</span>
+          </li>
+          <li class="footer-dir-row">
+            <span class="footer-dir-key" data-i18n="factPhoneKey">Tālrunis</span>
+            <span class="footer-dir-val"><a href="tel:+37167199036">+371 67199036</a></span>
+          </li>
+          <li class="footer-dir-row">
+            <span class="footer-dir-key" data-i18n="factEmailKey">E-pasts</span>
+            <span class="footer-dir-val"><a href="mailto:birojs@kvests.lv">birojs@kvests.lv</a></span>
+          </li>
+          <li class="footer-dir-row">
+            <span class="footer-dir-key" data-i18n="dirMapKey">Karte</span>
+            <span class="footer-dir-val"><a class="map-link" href="https://maps.google.com/?q=Elizabetes+iela+33-10,+Riga,+LV-1010" target="_blank" rel="noopener noreferrer" data-i18n="dirMapLink">Skatīt Google Maps →</a></span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="footer-bottom">
+        <span data-i18n="footerCopy">© SIA «Grāmatvedības un juridiskais birojs KVESTS»</span>
+        <span data-i18n="footerDemoNote">Dizaina koncepta paraugs · kvests.lv</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var TIERS = [
+        { label: '1–50', min: 1, max: 50, price: 150 },
+        { label: '51–100', min: 51, max: 100, price: 180 },
+        { label: '101–150', min: 101, max: 150, price: 210 },
+        { label: '151–200', min: 151, max: 200, price: 250 },
+        { label: '201–250', min: 201, max: 250, price: 290 },
+        { label: '251–300', min: 251, max: 300, price: 340 },
+        { label: '301–350', min: 301, max: 350, price: 385 },
+        { label: '351–400', min: 351, max: 400, price: 430 },
+        { label: '401–500', min: 401, max: 500, price: 520 },
+        { label: '501–600', min: 501, max: 600, price: 610 },
+        { label: '601–700', min: 601, max: 700, price: 700 },
+        { label: '701–800', min: 701, max: 800, price: 790 },
+        { label: '801–900', min: 801, max: 900, price: 890 },
+        { label: '901–1000', min: 901, max: 1000, price: 960 },
+        { label: '1000+', min: 1001, max: null, price: null }
+      ];
+
+      var I18N = {
+        lv: {
+          pageTitle: 'KVESTS — Grāmatvedības un juridiskais birojs Rīgā',
+          pageDesc: 'SIA Grāmatvedības un juridiskais birojs KVESTS — pilna cikla grāmatvedība, nodokļu konsultācijas, zvērināta revidenta un advokāta pakalpojumi Rīgas centrā.',
+          demoText: 'Dizaina koncepts · Sagatavots uzņēmumam SIA «KVESTS» (kvests.lv)',
+          demoCta: 'Sazināties →',
+          brandSub: 'Grāmatvedība & Juridiskais birojs',
+          navCalc: 'Kalkulators',
+          navRates: 'Tarifi',
+          navPractices: 'Pakalpojumi',
+          navOffice: 'Birojs',
+          navClients: 'Klienti',
+          navContact: 'Kontakti',
+          menuOpen: 'Izvēlne',
+          menuClose: 'Aizvērt',
+          heroEyebrow: 'Grāmatvedības un juridiskais birojs',
+          heroTitleHtml: 'Grāmatvedība, nodokļi un juridiskais atbalsts <em>Rīgas centrā.</em>',
+          heroLead: 'SIA «Grāmatvedības un juridiskais birojs KVESTS» apvieno pilna cikla grāmatvedības uzskaiti, sertificēta nodokļu konsultanta, zvērināta revidenta un advokāta pakalpojumus vienā birojā.',
+          heroCtaPrimary: 'Aprēķināt mēneša maksu',
+          heroCtaSecondary: 'Skatīt pakalpojumus',
+          heroImgAlt: 'Grāmatvedības dokumenti, kalkulators un pildspalva uz biroja galda',
+          heroCaptionPlace: 'Elizabetes iela 33-10, Rīga',
+          heroCaptionHours: 'Pr.–Pk. 09:00–17:00',
+          trust1Label: 'gadu pieredze',
+          trust1Sub: 'Grāmatvedība, nodokļi un tiesības',
+          trust2Label: 'klienti',
+          trust2Sub: 'Uzņēmumi visā Latvijā',
+          trust3Label: 'prakses virzieni',
+          trust3Sub: 'Uzskaite, nodokļi, revīzija, advokatūra',
+          calcEyebrow: 'Mēneša maksas aprēķins',
+          calcTitleHtml: 'Skaidrs tarifs pēc <em>grāmatojumu skaita.</em>',
+          calcHeadNote: 'Aprēķins balstīts uz SIA «KVESTS» publicēto oficiālo tarifu tabulu (EUR bez PVN).',
+          calcStepLabel: '1. Izvēlieties grāmatojumu apjomu mēnesī',
+          calcSliderAria: 'Grāmatojumu skaits mēnesī',
+          vatEx: 'Bez PVN (publicētais)',
+          vatInc: 'Indikatīvi ar PVN 21%',
+          vatHint: 'PVN 21% tiek aprēķināts indikatīvi pie bāzes tarifa.',
+          companyLabel: 'Uzņēmuma nosaukums (pēc izvēles)',
+          companyPlaceholder: 'piem., SIA Bērziņš un Partneri',
+          noteLabel: 'Īss komentārs (pēc izvēles)',
+          notePlaceholder: 'piem., darbinieku skaits vai jautājums',
+          includedHeading: 'Mēneša maksā iekļauts',
+          includedItems: [
+            'Grāmatvedības uzskaite atbilstoši LR tiesību normām',
+            'Ikmēneša nodokļu deklarāciju iesniegšana VID',
+            'Pamatlīdzekļu reģistri un amortizācija',
+            'Saņemto un izrakstīto rēķinu iegrāmatošana',
+            'Avansu norēķini un komandējumi',
+            'Bankas operācijas',
+            'Grāmatvedības politika un kontu plāns',
+            'Algu aprēķins līdz 50 darbiniekiem',
+            'Pārstāvība VID (zvani un vēstules)',
+            'Operatīvās bilances un PZA pēc pieprasījuma'
+          ],
+          summaryEyebrow: 'Orientējošais kopsavilkums',
+          tierSuffix: 'grāmatojumi / mēnesī',
+          agreement: 'Pēc vienošanās',
+          agreementCaption: 'Virs 1000 grāmatojumiem mēnesī — individuāls piedāvājums pēc apjoma.',
+          priceCaptionEx: 'mēnesī, bez PVN (publicētais tarifs)',
+          priceCaptionInc: 'mēnesī, indikatīvi ar PVN 21%',
+          lineBaseKey: 'Publicētais tarifs (bez PVN)',
+          lineVatKey: 'Indikatīvais PVN 21%',
+          linePerEntryKey: 'Aptuvenā cena par 1 grāmatojumu',
+          lineAnnualExKey: '12 mēneši (indikatīvi, bez PVN)',
+          lineAnnualIncKey: '12 mēneši (indikatīvi, ar PVN 21%)',
+          fromPerEntry: 'no',
+          individual: 'Individuāli',
+          calcMailtoCta: 'Nosūtīt pieprasījumu e-pastā',
+          copyBtn: 'Kopēt aprēķinu',
+          copiedBtn: 'Nokopēts',
+          summaryPhoneLabel: 'Tiešā saziņa ar biroju:',
+          ledgerTitle: 'Pilnais mēneša tarifu saraksts',
+          ledgerNote: 'EUR bez PVN · Klikšķiniet uz rindas, lai izvēlētos kalkulatorā',
+          thRange: 'Grāmatojumi / mēn.',
+          thPrice: 'Maksa, EUR bez PVN',
+          rowSelectedHint: 'izvēlēts',
+          pracEyebrow: 'Pakalpojumi',
+          pracTitleHtml: 'Četras savstarpēji saistītas <em>prakses.</em>',
+          pracHeadNote: 'Kad grāmatvedība, nodokļi, revīzija un juridiskais atbalsts atrodas vienā birojā, jautājumi tiek risināti ātrāk un bez starpniekiem.',
+          p1Title: 'Pilna cikla grāmatvedības pakalpojumi',
+          p1Desc: 'Ikdienas uzskaite atbilstoši LR tiesību normām: rēķini, bankas operācijas, avansu norēķini, komandējumi, pamatlīdzekļu reģistri, algu aprēķins līdz 50 darbiniekiem, grāmatvedības politika, deklarācijas un operatīvās atskaites.',
+          p1Link: 'Aprēķināt mēneša maksu →',
+          p2Title: 'Sertificēta nodokļu konsultanta konsultācijas',
+          p2Desc: 'Praktiskas konsultācijas par nodokļu piemērošanu darījumiem, saimnieciskās darbības plānošanu, deklarāciju sagatavošanu un saziņu ar Valsts ieņēmumu dienestu.',
+          p2Link: 'Pieteikt konsultāciju →',
+          p3Title: 'Zvērināta revidenta (auditora) pakalpojumi',
+          p3Desc: 'Neatkarīga finanšu pārskatu pārbaude un revīzija, kas sniedz vadībai, dalībniekiem un partneriem objektīvu pārliecību par uzskaites atbilstību un precizitāti.',
+          p3Link: 'Pieprasīt informāciju →',
+          p4Title: 'Zvērināta advokāta pakalpojumi',
+          p4Desc: 'Juridiskais atbalsts uzņēmējdarbībā, līgumu un tiesisko jautājumu risināšanā, kā arī pārstāvība sarežģītās situācijās ciešā sasaistē ar biroja grāmatvedības un nodokļu praksi.',
+          p4Link: 'Sazināties par konsultāciju →',
+          officeEyebrow: 'Birojs Rīgas centrā',
+          officeTitleHtml: 'Pastāvīgā kontaktā — <em>ne tikai e-pastā.</em>',
+          officeBody: 'Klientu ikdienas darbs neaprobežojas ar mēneša beigām. Mēs esam sasniedzami darba dienās gan klātienē Elizabetes ielā, gan pa tālruni — operatīvi sagatavojam bilances un peļņas vai zaudējumu aprēķinus pēc pieprasījuma un pārstāvam klientus komunikācijā ar VID.',
+          officeImgAlt: 'Monētu krājumi un klasisks biroja pulkstenis',
+          factAddrKey: 'Adrese',
+          factHoursKey: 'Darba laiks',
+          factHoursVal: 'Pr.–Pk. 09:00–17:00',
+          factPhoneKey: 'Tālrunis',
+          factEmailKey: 'E-pasts',
+          clientsEyebrow: 'Klienti',
+          clientsTitleHtml: 'Uzņēmumi, kas mums <em>uzticas.</em>',
+          clientsHeadNote: 'Daži no mūsu prakses uzņēmumiem, kas publicēti kvests.lv.',
+          footerEyebrow: 'Kontakti',
+          footerTitleHtml: 'Pārrunāsim jūsu uzņēmuma <em>grāmatvedību.</em>',
+          footerLead: 'Atsūtiet īsu ziņu par savu uzņēmumu un aptuveno dokumentu apjomu vai piezvaniet darba dienās no 09:00 līdz 17:00.',
+          footerMailCta: 'Rakstīt birojs@kvests.lv',
+          dirOfficeKey: 'Birojs',
+          dirMapKey: 'Karte',
+          dirMapLink: 'Skatīt Google Maps →',
+          footerCopy: '© SIA «Grāmatvedības un juridiskais birojs KVESTS»',
+          footerDemoNote: 'Dizaina koncepta paraugs · kvests.lv',
+          subjectTax: 'Nodokļu konsultācija — pieprasījums',
+          subjectAudit: 'Revīzijas pakalpojumi — pieprasījums',
+          subjectLegal: 'Juridiskais atbalsts — pieprasījums',
+          mailSubjectPrefix: 'Grāmatvedības piedāvājums:',
+          mailGreeting: 'Labdien!',
+          mailIntro: 'Vēlos saņemt informāciju par pilna cikla grāmatvedības pakalpojumiem SIA «KVESTS».',
+          mailTier: 'Grāmatojumu apjoms mēnesī',
+          mailPublished: 'Publicētais tarifs (bez PVN)',
+          mailIndicativeVat: 'Indikatīvi ar PVN 21%',
+          mailCompany: 'Uzņēmums',
+          mailNote: 'Komentārs',
+          mailClosing: 'Ar cieņu,'
+        },
+        en: {
+          pageTitle: 'KVESTS — Accounting & Legal Office in Riga',
+          pageDesc: 'SIA Grāmatvedības un juridiskais birojs KVESTS — full-cycle accounting, certified tax advisory, sworn auditing and legal counsel in central Riga.',
+          demoText: 'Design concept · Prepared for SIA "KVESTS" (kvests.lv)',
+          demoCta: 'Contact →',
+          brandSub: 'Accounting & Legal Office',
+          navCalc: 'Calculator',
+          navRates: 'Rates',
+          navPractices: 'Services',
+          navOffice: 'Office',
+          navClients: 'Clients',
+          navContact: 'Contact',
+          menuOpen: 'Menu',
+          menuClose: 'Close',
+          heroEyebrow: 'Accounting & legal office',
+          heroTitleHtml: 'Accounting, tax advisory and legal counsel <em>in central Riga.</em>',
+          heroLead: 'SIA "Grāmatvedības un juridiskais birojs KVESTS" brings together full-cycle bookkeeping, certified tax advisory, sworn auditing and legal representation under one roof.',
+          heroCtaPrimary: 'Estimate monthly fee',
+          heroCtaSecondary: 'View services',
+          heroImgAlt: 'Accounting invoices, calculator and pen on an office desk',
+          heroCaptionPlace: 'Elizabetes iela 33-10, Riga',
+          heroCaptionHours: 'Mon–Fri 09:00–17:00',
+          trust1Label: 'years of experience',
+          trust1Sub: 'Accounting, tax and law',
+          trust2Label: 'clients',
+          trust2Sub: 'Businesses across Latvia',
+          trust3Label: 'core practices',
+          trust3Sub: 'Accounting, tax, audit, legal',
+          calcEyebrow: 'Monthly fee estimate',
+          calcTitleHtml: 'Clear pricing by <em>monthly entry volume.</em>',
+          calcHeadNote: 'Based on SIA "KVESTS" published monthly rate schedule (EUR ex. VAT).',
+          calcStepLabel: '1. Select monthly accounting entries',
+          calcSliderAria: 'Monthly accounting entries',
+          vatEx: 'Excl. VAT (published)',
+          vatInc: 'Indicative incl. 21% VAT',
+          vatHint: '21% VAT is shown as an indicative calculation on top of the published ex-VAT rate.',
+          companyLabel: 'Company name (optional)',
+          companyPlaceholder: 'e.g. Example SIA',
+          noteLabel: 'Short note (optional)',
+          notePlaceholder: 'e.g. headcount or specific question',
+          includedHeading: 'Included in the monthly fee',
+          includedItems: [
+            'Bookkeeping in compliance with Latvian legislation',
+            'Monthly tax return filing with the State Revenue Service (VID)',
+            'Fixed-asset registers and depreciation',
+            'Posting of incoming and outgoing invoices',
+            'Expense advances and business travel settlements',
+            'Bank transaction processing',
+            'Accounting policy and chart of accounts',
+            'Payroll calculation for up to 50 employees',
+            'Representation before VID (calls and letters)',
+            'Interim balance sheets and P&L statements on request'
+          ],
+          summaryEyebrow: 'Estimated summary',
+          tierSuffix: 'entries / month',
+          agreement: 'By agreement',
+          agreementCaption: 'Above 1,000 entries per month — tailored quotation by volume.',
+          priceCaptionEx: 'per month, excl. VAT (published rate)',
+          priceCaptionInc: 'per month, indicative incl. 21% VAT',
+          lineBaseKey: 'Published rate (excl. VAT)',
+          lineVatKey: 'Indicative 21% VAT',
+          linePerEntryKey: 'Approx. rate per entry',
+          lineAnnualExKey: '12 months (indicative, excl. VAT)',
+          lineAnnualIncKey: '12 months (indicative, incl. 21% VAT)',
+          fromPerEntry: 'from',
+          individual: 'Custom',
+          calcMailtoCta: 'Send inquiry by email',
+          copyBtn: 'Copy summary',
+          copiedBtn: 'Copied',
+          summaryPhoneLabel: 'Direct office line:',
+          ledgerTitle: 'Complete monthly fee schedule',
+          ledgerNote: 'EUR excl. VAT · Click any row to select it in the calculator',
+          thRange: 'Entries / month',
+          thPrice: 'Monthly fee, EUR ex. VAT',
+          rowSelectedHint: 'selected',
+          pracEyebrow: 'Services',
+          pracTitleHtml: 'Four connected <em>practices.</em>',
+          pracHeadNote: 'Keeping accounting, tax advisory, audit and legal counsel in one office resolves questions faster and without hand-offs.',
+          p1Title: 'Full-cycle accounting services',
+          p1Desc: 'Day-to-day bookkeeping under Latvian law: invoices, bank operations, advance and travel settlements, fixed-asset registers, payroll for up to 50 employees, accounting policy, filings and interim reporting.',
+          p1Link: 'Estimate monthly fee →',
+          p2Title: 'Certified tax consultant advisory',
+          p2Desc: 'Practical guidance on tax treatment of transactions, business planning, return preparation and communication with the Latvian State Revenue Service (VID).',
+          p2Link: 'Request consultation →',
+          p3Title: 'Sworn auditor services',
+          p3Desc: 'Independent examination and audit of financial statements, giving management, shareholders and partners objective assurance on accuracy and compliance.',
+          p3Link: 'Request details →',
+          p4Title: 'Sworn attorney-at-law services',
+          p4Desc: 'Legal counsel for business operations, contracts and disputes, coordinated closely with the firm’s accounting and tax practice.',
+          p4Link: 'Inquire about counsel →',
+          officeEyebrow: 'Central Riga office',
+          officeTitleHtml: 'In steady contact — <em>not only by email.</em>',
+          officeBody: 'Your business questions do not wait until month-end. We are reachable on weekdays both in person on Elizabetes Street and by phone — providing interim balance sheets and P&L statements on request and representing clients before VID.',
+          officeImgAlt: 'Stacked coins beside a classic office clock',
+          factAddrKey: 'Address',
+          factHoursKey: 'Office hours',
+          factHoursVal: 'Mon–Fri 09:00–17:00',
+          factPhoneKey: 'Phone',
+          factEmailKey: 'Email',
+          clientsEyebrow: 'Clients',
+          clientsTitleHtml: 'Companies that <em>work with us.</em>',
+          clientsHeadNote: 'Selected client companies listed on kvests.lv.',
+          footerEyebrow: 'Contact',
+          footerTitleHtml: 'Let’s discuss your company’s <em>accounting.</em>',
+          footerLead: 'Send a brief note about your company and approximate entry volume, or call us on weekdays from 09:00 to 17:00.',
+          footerMailCta: 'Email birojs@kvests.lv',
+          dirOfficeKey: 'Office',
+          dirMapKey: 'Map',
+          dirMapLink: 'Open in Google Maps →',
+          footerCopy: '© SIA "Grāmatvedības un juridiskais birojs KVESTS"',
+          footerDemoNote: 'Design concept preview · kvests.lv',
+          subjectTax: 'Tax advisory inquiry',
+          subjectAudit: 'Audit services inquiry',
+          subjectLegal: 'Legal counsel inquiry',
+          mailSubjectPrefix: 'Accounting inquiry:',
+          mailGreeting: 'Hello,',
+          mailIntro: 'I would like to request information regarding full-cycle accounting services at SIA "KVESTS".',
+          mailTier: 'Monthly entry volume',
+          mailPublished: 'Published rate (excl. VAT)',
+          mailIndicativeVat: 'Indicative incl. 21% VAT',
+          mailCompany: 'Company',
+          mailNote: 'Note',
+          mailClosing: 'Best regards,'
+        }
+      };
+
+      var state = {
+        lang: 'lv',
+        tierIndex: 3, // default 151–200 (€250.00)
+        includeVat: false
+      };
+
+      var el = {
+        tierSlider: document.getElementById('tierSlider'),
+        tierGrid: document.getElementById('tierGrid'),
+        activeTierBadge: document.getElementById('activeTierBadge'),
+        vatExBtn: document.getElementById('vatExBtn'),
+        vatIncBtn: document.getElementById('vatIncBtn'),
+        companyInput: document.getElementById('companyInput'),
+        noteInput: document.getElementById('noteInput'),
+        includedList: document.getElementById('includedList'),
+        summaryTier: document.getElementById('summaryTier'),
+        summaryPrice: document.getElementById('summaryPrice'),
+        summaryPriceCaption: document.getElementById('summaryPriceCaption'),
+        lineBaseVal: document.getElementById('lineBaseVal'),
+        vatLineRow: document.getElementById('vatLineRow'),
+        lineVatVal: document.getElementById('lineVatVal'),
+        linePerEntryVal: document.getElementById('linePerEntryVal'),
+        lineAnnualKey: document.getElementById('lineAnnualKey'),
+        lineAnnualVal: document.getElementById('lineAnnualVal'),
+        calcMailtoBtn: document.getElementById('calcMailtoBtn'),
+        copySummaryBtn: document.getElementById('copySummaryBtn'),
+        ledgerColA: document.getElementById('ledgerColA'),
+        ledgerColB: document.getElementById('ledgerColB'),
+        menuToggle: document.getElementById('menuToggle'),
+        mobileDrawer: document.getElementById('mobileDrawer')
+      };
+
+      var tierButtons = [];
+      var ledgerRows = [];
+      var copyResetTimer = null;
+
+      function formatEur(amount, withThousands) {
+        var fixed = amount.toFixed(2);
+        if (!withThousands) return '€' + fixed;
+        var parts = fixed.split('.');
+        var intPart = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+        return '€' + intPart + '.' + parts[1];
+      }
+
+      function buildTierGrid() {
+        el.tierGrid.textContent = '';
+        tierButtons = [];
+        for (var i = 0; i < TIERS.length; i++) {
+          (function (idx) {
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'tier-btn';
+            btn.textContent = TIERS[idx].label;
+            btn.setAttribute('aria-pressed', 'false');
+            btn.addEventListener('click', function () {
+              state.tierIndex = idx;
+              updateCalculator();
+            });
+            el.tierGrid.appendChild(btn);
+            tierButtons.push(btn);
+          })(i);
+        }
+      }
+
+      function buildLedgerTables() {
+        el.ledgerColA.textContent = '';
+        el.ledgerColB.textContent = '';
+        ledgerRows = [];
+        var t = I18N[state.lang];
+
+        for (var i = 0; i < TIERS.length; i++) {
+          (function (idx) {
+            var tier = TIERS[idx];
+            var tr = document.createElement('tr');
+            tr.className = 'rate-row';
+            tr.tabIndex = 0;
+            tr.setAttribute('role', 'button');
+            tr.setAttribute('aria-label', tier.label);
+
+            var tdRange = document.createElement('td');
+            tdRange.textContent = tier.label;
+
+            var hintSpan = document.createElement('span');
+            hintSpan.className = 'rate-row-hint';
+            hintSpan.textContent = '';
+            tdRange.appendChild(hintSpan);
+
+            var tdPrice = document.createElement('td');
+            tdPrice.textContent = tier.price === null ? t.agreement : formatEur(tier.price, true);
+
+            tr.appendChild(tdRange);
+            tr.appendChild(tdPrice);
+
+            function selectTier() {
+              state.tierIndex = idx;
+              updateCalculator();
+            }
+
+            tr.addEventListener('click', selectTier);
+            tr.addEventListener('keydown', function (ev) {
+              if (ev.key === 'Enter' || ev.key === ' ') {
+                ev.preventDefault();
+                selectTier();
+              }
+            });
+
+            if (idx < 8) {
+              el.ledgerColA.appendChild(tr);
+            } else {
+              el.ledgerColB.appendChild(tr);
+            }
+            ledgerRows.push({ tr: tr, hint: hintSpan, priceCell: tdPrice });
+          })(i);
+        }
+      }
+
+      function buildIncludedList() {
+        el.includedList.textContent = '';
+        var items = I18N[state.lang].includedItems;
+        for (var i = 0; i < items.length; i++) {
+          var li = document.createElement('li');
+          li.className = 'included-item';
+          li.textContent = items[i];
+          el.includedList.appendChild(li);
+        }
+      }
+
+      function buildSummaryText() {
+        var t = I18N[state.lang];
+        var tier = TIERS[state.tierIndex];
+        var lines = [];
+        lines.push(t.mailGreeting);
+        lines.push('');
+        lines.push(t.mailIntro);
+        lines.push('');
+        lines.push(t.mailTier + ': ' + tier.label);
+        if (tier.price === null) {
+          lines.push(t.mailPublished + ': ' + t.agreement);
+        } else {
+          lines.push(t.mailPublished + ': ' + formatEur(tier.price, true));
+          if (state.includeVat) {
+            lines.push(t.mailIndicativeVat + ': ' + formatEur(tier.price * 1.21, true));
+          }
+        }
+        var comp = el.companyInput.value.trim();
+        var note = el.noteInput.value.trim();
+        if (comp) {
+          lines.push(t.mailCompany + ': ' + comp);
+        }
+        if (note) {
+          lines.push(t.mailNote + ': ' + note);
+        }
+        lines.push('');
+        lines.push(t.mailClosing);
+        return lines.join('\n');
+      }
+
+      function updateCalculator() {
+        var t = I18N[state.lang];
+        var idx = state.tierIndex;
+        var tier = TIERS[idx];
+
+        el.tierSlider.value = String(idx);
+        var pct = (idx / (TIERS.length - 1)) * 100;
+        el.tierSlider.style.setProperty('--slider-pct', pct.toFixed(2) + '%');
+        el.activeTierBadge.textContent = tier.label;
+
+        for (var i = 0; i < tierButtons.length; i++) {
+          var active = i === idx;
+          tierButtons[i].classList.toggle('is-active', active);
+          tierButtons[i].setAttribute('aria-pressed', active ? 'true' : 'false');
+        }
+
+        for (var j = 0; j < ledgerRows.length; j++) {
+          var rowObj = ledgerRows[j];
+          var isRowActive = j === idx;
+          rowObj.tr.classList.toggle('is-active', isRowActive);
+          rowObj.hint.textContent = isRowActive ? t.rowSelectedHint : '';
+          rowObj.priceCell.textContent = TIERS[j].price === null ? t.agreement : formatEur(TIERS[j].price, true);
+        }
+
+        el.vatExBtn.classList.toggle('is-active', !state.includeVat);
+        el.vatExBtn.setAttribute('aria-pressed', !state.includeVat ? 'true' : 'false');
+        el.vatIncBtn.classList.toggle('is-active', state.includeVat);
+        el.vatIncBtn.setAttribute('aria-pressed', state.includeVat ? 'true' : 'false');
+
+        el.summaryTier.textContent = tier.label + ' ' + t.tierSuffix;
+
+        if (tier.price === null) {
+          el.summaryPrice.textContent = t.agreement;
+          el.summaryPrice.classList.add('is-agreement');
+          el.summaryPriceCaption.textContent = t.agreementCaption;
+          el.lineBaseVal.textContent = t.agreement;
+          el.vatLineRow.hidden = true;
+          el.linePerEntryVal.textContent = t.individual;
+          el.lineAnnualKey.textContent = state.includeVat ? t.lineAnnualIncKey : t.lineAnnualExKey;
+          el.lineAnnualVal.textContent = t.agreement;
+        } else {
+          var base = tier.price;
+          var vat = base * 0.21;
+          var gross = base + vat;
+          var shown = state.includeVat ? gross : base;
+
+          el.summaryPrice.textContent = formatEur(shown, true);
+          el.summaryPrice.classList.remove('is-agreement');
+          el.summaryPriceCaption.textContent = state.includeVat ? t.priceCaptionInc : t.priceCaptionEx;
+          el.lineBaseVal.textContent = formatEur(base, true);
+
+          if (state.includeVat) {
+            el.vatLineRow.hidden = false;
+            el.lineVatVal.textContent = formatEur(vat, true);
+          } else {
+            el.vatLineRow.hidden = true;
+          }
+
+          if (tier.min === 1) {
+            el.linePerEntryVal.textContent = t.fromPerEntry + ' ' + formatEur(shown / tier.max, false);
+          } else {
+            var low = shown / tier.max;
+            var high = shown / tier.min;
+            el.linePerEntryVal.textContent = formatEur(low, false) + '–' + formatEur(high, false);
+          }
+
+          el.lineAnnualKey.textContent = state.includeVat ? t.lineAnnualIncKey : t.lineAnnualExKey;
+          el.lineAnnualVal.textContent = formatEur(shown * 12, true);
+        }
+
+        var subject = t.mailSubjectPrefix + ' ' + tier.label + ' ' + t.tierSuffix;
+        var body = buildSummaryText();
+        el.calcMailtoBtn.href = 'mailto:birojs@kvests.lv?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      }
+
+      function applyLanguage(lang) {
+        state.lang = lang === 'en' ? 'en' : 'lv';
+        var t = I18N[state.lang];
+        document.documentElement.lang = state.lang;
+        document.title = t.pageTitle;
+
+        var metaDesc = document.querySelector('meta[name="description"]');
+        if (metaDesc) metaDesc.setAttribute('content', t.pageDesc);
+
+        var textNodes = document.querySelectorAll('[data-i18n]');
+        for (var i = 0; i < textNodes.length; i++) {
+          var key = textNodes[i].getAttribute('data-i18n');
+          if (Object.prototype.hasOwnProperty.call(t, key)) {
+            textNodes[i].textContent = t[key];
+          }
+        }
+
+        var htmlNodes = document.querySelectorAll('[data-i18n-html]');
+        for (var j = 0; j < htmlNodes.length; j++) {
+          var htmlKey = htmlNodes[j].getAttribute('data-i18n-html');
+          if (Object.prototype.hasOwnProperty.call(t, htmlKey)) {
+            htmlNodes[j].innerHTML = t[htmlKey];
+          }
+        }
+
+        var altNodes = document.querySelectorAll('[data-i18n-alt]');
+        for (var k = 0; k < altNodes.length; k++) {
+          var altKey = altNodes[k].getAttribute('data-i18n-alt');
+          if (Object.prototype.hasOwnProperty.call(t, altKey)) {
+            altNodes[k].setAttribute('alt', t[altKey]);
+          }
+        }
+
+        el.companyInput.setAttribute('placeholder', t.companyPlaceholder);
+        el.noteInput.setAttribute('placeholder', t.notePlaceholder);
+
+        var practiceMailLinks = document.querySelectorAll('[data-mailto-key]');
+        for (var m = 0; m < practiceMailLinks.length; m++) {
+          var mKey = practiceMailLinks[m].getAttribute('data-mailto-key');
+          var subj = '';
+          if (mKey === 'tax') subj = t.subjectTax;
+          else if (mKey === 'audit') subj = t.subjectAudit;
+          else if (mKey === 'legal') subj = t.subjectLegal;
+          practiceMailLinks[m].href = 'mailto:birojs@kvests.lv?subject=' + encodeURIComponent(subj);
+        }
+
+        var langBtns = document.querySelectorAll('.lang-btn');
+        for (var b = 0; b < langBtns.length; b++) {
+          var isCurrent = langBtns[b].getAttribute('data-lang') === state.lang;
+          langBtns[b].setAttribute('aria-pressed', isCurrent ? 'true' : 'false');
+        }
+
+        var isDrawerOpen = el.mobileDrawer.classList.contains('is-open');
+        el.menuToggle.textContent = isDrawerOpen ? t.menuClose : t.menuOpen;
+
+        buildIncludedList();
+        updateCalculator();
+      }
+
+      function setDrawerOpen(open) {
+        var t = I18N[state.lang];
+        el.mobileDrawer.classList.toggle('is-open', open);
+        el.menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        el.menuToggle.textContent = open ? t.menuClose : t.menuOpen;
+      }
+
+      function fallbackCopy(text) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-9999px';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+        } catch (err) {
+          // ignore if blocked
+        }
+        document.body.removeChild(ta);
+      }
+
+      function showCopiedFeedback() {
+        var t = I18N[state.lang];
+        el.copySummaryBtn.textContent = t.copiedBtn;
+        if (copyResetTimer) clearTimeout(copyResetTimer);
+        copyResetTimer = setTimeout(function () {
+          el.copySummaryBtn.textContent = I18N[state.lang].copyBtn;
+        }, 1800);
+      }
+
+      // Wire events
+      el.tierSlider.addEventListener('input', function () {
+        state.tierIndex = Number(el.tierSlider.value);
+        updateCalculator();
+      });
+
+      el.vatExBtn.addEventListener('click', function () {
+        state.includeVat = false;
+        updateCalculator();
+      });
+
+      el.vatIncBtn.addEventListener('click', function () {
+        state.includeVat = true;
+        updateCalculator();
+      });
+
+      el.companyInput.addEventListener('input', updateCalculator);
+      el.noteInput.addEventListener('input', updateCalculator);
+
+      el.copySummaryBtn.addEventListener('click', function () {
+        var text = buildSummaryText();
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard.writeText(text).then(showCopiedFeedback).catch(function () {
+            fallbackCopy(text);
+            showCopiedFeedback();
+          });
+        } else {
+          fallbackCopy(text);
+          showCopiedFeedback();
+        }
+      });
+
+      var langButtons = document.querySelectorAll('.lang-btn');
+      for (var i = 0; i < langButtons.length; i++) {
+        (function (btn) {
+          btn.addEventListener('click', function () {
+            applyLanguage(btn.getAttribute('data-lang'));
+          });
+        })(langButtons[i]);
+      }
+
+      el.menuToggle.addEventListener('click', function () {
+        setDrawerOpen(!el.mobileDrawer.classList.contains('is-open'));
+      });
+
+      var mobileLinks = el.mobileDrawer.querySelectorAll('.mobile-nav-link');
+      for (var n = 0; n < mobileLinks.length; n++) {
+        mobileLinks[n].addEventListener('click', function () {
+          setDrawerOpen(false);
+        });
+      }
+
+      window.addEventListener('resize', function () {
+        if (window.innerWidth > 880 && el.mobileDrawer.classList.contains('is-open')) {
+          setDrawerOpen(false);
+        }
+      });
+
+      // Initialize
+      buildTierGrid();
+      buildLedgerTables();
+      applyLanguage('lv');
+    })();
+  </script>
+</body>
+</html>

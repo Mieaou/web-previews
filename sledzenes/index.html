@@ -1,0 +1,3050 @@
+<!doctype html>
+<html lang="lv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; script-src 'self' 'unsafe-inline'; base-uri 'self'; form-action 'self';">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#16191D">
+  <title>SOLO-F / sledzenes.lv — Slēdzenes · Durvis · Seifi · SOS 24/7</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2316191D'/%3E%3Crect x='4' y='4' width='24' height='24' fill='none' stroke='%23B38B3F' stroke-width='1.5'/%3E%3Ccircle cx='16' cy='13' r='4.25' fill='none' stroke='%23F4F3EF' stroke-width='1.8'/%3E%3Cpath d='M13.8 16.5L12.6 23h6.8l-1.2-6.5' fill='none' stroke='%23F4F3EF' stroke-width='1.8' stroke-linejoin='miter'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --iron: #16191D;
+      --iron-deep: #101316;
+      --iron-plate: #1E2228;
+      --iron-rule: #2D333B;
+      --stone: #F4F3EF;
+      --paper: #FFFFFF;
+      --rule: #D2CFC7;
+      --rule-strong: #16191D;
+      --ink: #16191D;
+      --muted: #55595E;
+      --silver: #B4BAC2;
+      --chalk: #F4F3EF;
+      --brass: #B38B3F;
+      --brass-dark: #8C6A29;
+      --sos: #A62626;
+      --sos-dark: #861D1D;
+      --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+      --max-w: 1240px;
+      --gutter: 32px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--ink);
+      background: var(--stone);
+      overflow-x: hidden;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding-left: var(--gutter);
+      padding-right: var(--gutter);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Demo concept strip */
+    .demo-strip {
+      background: var(--iron-deep);
+      color: #A7AEB6;
+      border-bottom: 1px solid #23282E;
+      font-size: 11px;
+      letter-spacing: 0.02em;
+    }
+
+    .demo-strip__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 30px;
+      padding-top: 5px;
+      padding-bottom: 5px;
+    }
+
+    .demo-strip__text {
+      margin: 0;
+      min-width: 0;
+    }
+
+    .demo-strip__meta {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: #8E96A0;
+      white-space: nowrap;
+    }
+
+    /* Sticky Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--iron);
+      color: var(--chalk);
+      border-bottom: 1px solid var(--iron-rule);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      height: 62px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .brand__mark {
+      width: 26px;
+      height: 26px;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .brand__text {
+      display: flex;
+      align-items: baseline;
+      gap: 9px;
+      line-height: 1;
+    }
+
+    .brand__name {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--chalk);
+    }
+
+    .brand__domain {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--silver);
+      letter-spacing: 0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      color: #D6DAE0;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+      padding: 6px 0;
+      border-bottom: 1px solid transparent;
+      transition: color 150ms ease, border-color 150ms ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--chalk);
+      border-bottom-color: var(--brass);
+      outline: none;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .header-phone {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--chalk);
+      text-decoration: none;
+      white-space: nowrap;
+      letter-spacing: 0.01em;
+      transition: color 150ms ease;
+    }
+
+    .header-phone:hover,
+    .header-phone:focus-visible {
+      color: var(--brass);
+      outline: none;
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      border: 1px solid #3A414B;
+      background: var(--iron-deep);
+      flex-shrink: 0;
+    }
+
+    .lang-btn {
+      appearance: none;
+      background: transparent;
+      border: 0;
+      color: #A7AEB6;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      padding: 6px 9px;
+      line-height: 1;
+      letter-spacing: 0.04em;
+      transition: background 150ms ease, color 150ms ease;
+    }
+
+    .lang-btn + .lang-btn {
+      border-left: 1px solid #3A414B;
+    }
+
+    .lang-btn[aria-pressed="true"] {
+      background: var(--chalk);
+      color: var(--iron);
+    }
+
+    .lang-btn:focus-visible {
+      outline: 2px solid var(--brass);
+      outline-offset: -2px;
+    }
+
+    .header-sos {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--sos);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      padding: 8px 13px;
+      white-space: nowrap;
+      border: 1px solid var(--sos);
+      transition: background 150ms ease, border-color 150ms ease;
+    }
+
+    .header-sos:hover,
+    .header-sos:focus-visible {
+      background: var(--sos-dark);
+      border-color: var(--sos-dark);
+      outline: none;
+    }
+
+    .menu-btn {
+      display: none;
+      appearance: none;
+      background: transparent;
+      border: 1px solid #3A414B;
+      color: var(--chalk);
+      width: 38px;
+      height: 36px;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      flex-shrink: 0;
+    }
+
+    .menu-btn:focus-visible {
+      outline: 2px solid var(--brass);
+      outline-offset: 2px;
+    }
+
+    /* Mobile Drawer */
+    .mobile-nav {
+      display: none;
+      background: var(--iron-deep);
+      border-bottom: 1px solid var(--iron-rule);
+    }
+
+    .mobile-nav.is-open {
+      display: block;
+    }
+
+    .mobile-nav__inner {
+      padding: 12px var(--gutter) 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .mobile-nav a {
+      text-decoration: none;
+      color: var(--chalk);
+      padding: 12px 0;
+      border-bottom: 1px solid #252A31;
+      font-size: 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .mobile-nav a.mobile-nav__phone {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      color: var(--brass);
+      border-bottom: 0;
+      padding-top: 14px;
+      padding-bottom: 4px;
+    }
+
+    /* Hero */
+    .hero {
+      background: var(--iron);
+      color: var(--chalk);
+      border-bottom: 1px solid var(--iron-rule);
+    }
+
+    .hero-main {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      gap: 44px;
+      align-items: center;
+      padding-top: 52px;
+      padding-bottom: 48px;
+    }
+
+    .hero-copy {
+      min-width: 0;
+    }
+
+    .hero-kicker {
+      margin: 0 0 18px;
+      padding-left: 12px;
+      border-left: 2px solid var(--brass);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--silver);
+    }
+
+    .hero-title {
+      margin: 0 0 20px;
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 5.2vw, 4.75rem);
+      font-weight: 700;
+      line-height: 0.95;
+      letter-spacing: 0.015em;
+      text-transform: uppercase;
+      color: var(--chalk);
+    }
+
+    .hero-lead {
+      margin: 0 0 28px;
+      max-width: 44ch;
+      font-size: 15.5px;
+      line-height: 1.6;
+      color: #CDD2D8;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 20px;
+      border: 1px solid transparent;
+      border-radius: 0;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      transition: background 150ms ease, color 150ms ease, border-color 150ms ease;
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--brass);
+      outline-offset: 2px;
+    }
+
+    .btn-sos {
+      background: var(--sos);
+      color: #FFFFFF;
+      border-color: var(--sos);
+    }
+
+    .btn-sos:hover {
+      background: var(--sos-dark);
+      border-color: var(--sos-dark);
+    }
+
+    .btn-brass-outline {
+      background: transparent;
+      color: var(--chalk);
+      border-color: var(--brass);
+    }
+
+    .btn-brass-outline:hover {
+      background: var(--brass);
+      color: var(--iron);
+    }
+
+    .btn-iron {
+      background: var(--iron);
+      color: var(--chalk);
+      border-color: var(--iron);
+    }
+
+    .btn-iron:hover {
+      background: #2B3139;
+      border-color: #2B3139;
+    }
+
+    .btn-outline {
+      background: var(--paper);
+      color: var(--ink);
+      border-color: var(--rule-strong);
+    }
+
+    .btn-outline:hover {
+      background: var(--stone);
+    }
+
+    .hero-dial {
+      margin: 18px 0 0;
+      font-size: 13px;
+      color: var(--silver);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-dial a {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--chalk);
+      text-decoration: none;
+      border-bottom: 1px solid #4A525D;
+      padding-bottom: 1px;
+    }
+
+    .hero-dial a:hover {
+      border-bottom-color: var(--brass);
+      color: var(--brass);
+    }
+
+    /* Mottura hardware specimen frame */
+    .hero-plate {
+      position: relative;
+      min-width: 0;
+      background: var(--iron-plate);
+      border: 1px solid #303741;
+      padding: 10px;
+    }
+
+    .hero-plate::before,
+    .hero-plate::after {
+      content: "";
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      pointer-events: none;
+    }
+
+    .hero-plate::before {
+      top: -1px;
+      left: -1px;
+      border-top: 2px solid var(--brass);
+      border-left: 2px solid var(--brass);
+    }
+
+    .hero-plate::after {
+      bottom: -1px;
+      right: -1px;
+      border-bottom: 2px solid var(--brass);
+      border-right: 2px solid var(--brass);
+    }
+
+    .hero-plate__media {
+      background: #14171A;
+      overflow: hidden;
+      aspect-ratio: 2 / 1;
+    }
+
+    .hero-plate__media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .hero-plate__caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 4px 2px;
+      border-top: 1px solid #2D333B;
+      margin-top: 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #B6BDC5;
+      letter-spacing: 0.03em;
+    }
+
+    .hero-plate__caption span:last-child {
+      color: var(--brass);
+      text-align: right;
+    }
+
+    /* Quiet verified facts ledger bar */
+    .facts-bar {
+      border-top: 1px solid var(--iron-rule);
+      background: var(--iron-deep);
+    }
+
+    .facts-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .fact-cell {
+      padding: 16px 24px 16px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .fact-cell + .fact-cell {
+      padding-left: 24px;
+      border-left: 1px solid var(--iron-rule);
+    }
+
+    .fact-cell__primary {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: var(--chalk);
+      line-height: 1.15;
+    }
+
+    .fact-cell__secondary {
+      font-size: 12.5px;
+      color: #9DA5AF;
+    }
+
+    /* Partner Brand Index Bar */
+    .brands-bar {
+      background: var(--stone);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .brands-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      padding-top: 20px;
+      padding-bottom: 20px;
+    }
+
+    .brands-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .brands-list {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 14px 32px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .brands-list li {
+      font-family: var(--font-display);
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #2A2F36;
+      line-height: 1;
+    }
+
+    /* Section chrome */
+    .section {
+      padding: 72px 0;
+    }
+
+    .section--white {
+      background: var(--paper);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .section--stone {
+      background: var(--stone);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+      gap: 28px;
+      align-items: end;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--rule-strong);
+      margin-bottom: 36px;
+    }
+
+    .section-eyebrow {
+      margin: 0 0 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--brass-dark);
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 3.6vw, 3.1rem);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .section-desc {
+      margin: 0;
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    /* Dispatch Builder */
+    .dispatch-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border: 1px solid var(--rule-strong);
+      border-bottom: 0;
+      background: var(--stone);
+    }
+
+    .dispatch-tab {
+      appearance: none;
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid var(--rule-strong);
+      border-top: 3px solid transparent;
+      padding: 16px 18px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+      transition: background 150ms ease, color 150ms ease;
+    }
+
+    .dispatch-tab + .dispatch-tab {
+      border-left: 1px solid var(--rule);
+    }
+
+    .dispatch-tab__code {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .dispatch-tab__label {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      line-height: 1.1;
+      color: var(--ink);
+    }
+
+    .dispatch-tab[aria-selected="true"] {
+      background: var(--paper);
+      border-bottom-color: var(--paper);
+    }
+
+    .dispatch-tab[data-tab="sos"][aria-selected="true"] {
+      border-top-color: var(--sos);
+    }
+
+    .dispatch-tab[data-tab="sos"][aria-selected="true"] .dispatch-tab__code {
+      color: var(--sos);
+    }
+
+    .dispatch-tab[data-tab="hardware"][aria-selected="true"] {
+      border-top-color: var(--brass);
+    }
+
+    .dispatch-tab[data-tab="hardware"][aria-selected="true"] .dispatch-tab__code {
+      color: var(--brass-dark);
+    }
+
+    .dispatch-tab[data-tab="masterkey"][aria-selected="true"] {
+      border-top-color: var(--iron);
+    }
+
+    .dispatch-tab:focus-visible {
+      outline: 2px solid var(--brass);
+      outline-offset: -3px;
+    }
+
+    .dispatch-body {
+      display: grid;
+      grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.92fr);
+      border: 1px solid var(--rule-strong);
+      border-top: 0;
+      background: var(--paper);
+    }
+
+    .dispatch-form {
+      padding: 32px;
+      min-width: 0;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.is-active {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .field-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .chip-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .option-chip {
+      appearance: none;
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      padding: 9px 13px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1.25;
+      transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
+    }
+
+    .option-chip:hover {
+      border-color: var(--ink);
+    }
+
+    .option-chip.is-selected {
+      background: var(--iron);
+      border-color: var(--iron);
+      color: var(--chalk);
+    }
+
+    .option-chip--sos.is-selected {
+      background: var(--sos);
+      border-color: var(--sos);
+      color: #FFFFFF;
+    }
+
+    .option-chip:focus-visible {
+      outline: 2px solid var(--brass);
+      outline-offset: 2px;
+    }
+
+    .control-input,
+    .control-select,
+    .control-textarea {
+      width: 100%;
+      border: 1px solid #BDB9AF;
+      border-radius: 0;
+      background: var(--paper);
+      padding: 11px 12px;
+      font-size: 14px;
+      color: var(--ink);
+      min-height: 44px;
+      transition: border-color 150ms ease, box-shadow 150ms ease;
+    }
+
+    .control-textarea {
+      min-height: 80px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .control-input::placeholder,
+    .control-textarea::placeholder {
+      color: #777B80;
+    }
+
+    .control-input:focus,
+    .control-select:focus,
+    .control-textarea:focus {
+      outline: none;
+      border-color: var(--iron);
+      box-shadow: inset 0 0 0 1px var(--iron);
+    }
+
+    .control-select.is-highlighted {
+      border-color: var(--brass);
+      box-shadow: inset 0 0 0 1px var(--brass);
+      background: #FCF9F1;
+    }
+
+    .qty-stepper {
+      display: inline-flex;
+      border: 1px solid #BDB9AF;
+      background: var(--paper);
+      width: fit-content;
+    }
+
+    .qty-btn {
+      appearance: none;
+      border: 0;
+      background: var(--stone);
+      width: 42px;
+      height: 42px;
+      font-family: var(--font-mono);
+      font-size: 16px;
+      color: var(--ink);
+      transition: background 140ms ease;
+    }
+
+    .qty-btn:hover {
+      background: #E5E2DA;
+    }
+
+    .qty-input {
+      width: 58px;
+      height: 42px;
+      border: 0;
+      border-left: 1px solid #BDB9AF;
+      border-right: 1px solid #BDB9AF;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 500;
+      background: var(--paper);
+    }
+
+    .qty-input:focus {
+      outline: 2px solid var(--brass);
+      outline-offset: -2px;
+    }
+
+    .check-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px 14px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 13.5px;
+      line-height: 1.4;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .check-item input[type="checkbox"] {
+      margin: 2px 0 0;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--iron);
+      flex-shrink: 0;
+    }
+
+    /* Live Work-Order Summary Sheet */
+    .dispatch-summary {
+      background: var(--stone);
+      border-left: 1px solid var(--rule-strong);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+      min-width: 0;
+    }
+
+    .sheet-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--rule-strong);
+    }
+
+    .sheet-title {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    .sheet-code {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      padding: 2px 7px;
+      border: 1px solid var(--ink);
+      color: var(--ink);
+      background: var(--paper);
+      white-space: nowrap;
+    }
+
+    .sheet-code.is-sos {
+      border-color: var(--sos);
+      color: var(--sos);
+    }
+
+    .sheet-code.is-hardware {
+      border-color: var(--brass-dark);
+      color: var(--brass-dark);
+    }
+
+    .sheet-output {
+      margin: 16px 0 0;
+      padding: 16px;
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.6;
+      color: var(--ink);
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      min-height: 196px;
+    }
+
+    .sheet-note {
+      margin: 12px 0 0;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .sheet-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .sheet-actions-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .copy-feedback {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--brass-dark);
+      min-height: 16px;
+      margin: 0;
+    }
+
+    /* Hardware Catalog Ledger */
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 1px solid var(--rule-strong);
+      border-left: 1px solid var(--rule);
+      background: var(--paper);
+    }
+
+    .catalog-card {
+      appearance: none;
+      width: 100%;
+      background: var(--paper);
+      border: 0;
+      border-right: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      padding: 24px 22px 20px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      min-width: 0;
+      transition: background 150ms ease, color 150ms ease;
+    }
+
+    .catalog-card:hover {
+      background: #F9F8F4;
+    }
+
+    .catalog-card:hover .catalog-card__action {
+      color: var(--brass-dark);
+      transform: translateX(3px);
+    }
+
+    .catalog-card:hover .catalog-card__icon {
+      color: var(--brass-dark);
+    }
+
+    .catalog-card:focus-visible {
+      outline: 2px solid var(--brass);
+      outline-offset: -2px;
+    }
+
+    .catalog-card__top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .catalog-card__icon {
+      width: 24px;
+      height: 24px;
+      color: var(--iron);
+      flex-shrink: 0;
+      transition: color 150ms ease;
+    }
+
+    .catalog-card__index {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #6B7076;
+    }
+
+    .catalog-card__title {
+      margin: 0 0 6px;
+      font-family: var(--font-display);
+      font-size: 21px;
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: 0.015em;
+      color: var(--ink);
+    }
+
+    .catalog-card__desc {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .catalog-card__foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 12px;
+      border-top: 1px solid #ECEAE3;
+    }
+
+    .catalog-card__action {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--iron);
+      transition: color 150ms ease, transform 150ms ease;
+    }
+
+    /* Services Hairline Ledger */
+    .services-list {
+      border-top: 1px solid var(--rule-strong);
+    }
+
+    .service-row {
+      display: grid;
+      grid-template-columns: 56px minmax(0, 1.1fr) minmax(0, 1.45fr) auto;
+      gap: 24px;
+      align-items: center;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .service-row__num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .service-row__title-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .service-row__title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: 0.015em;
+      color: var(--ink);
+    }
+
+    .service-tag {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      padding: 2px 7px;
+      border: 1px solid var(--sos);
+      color: var(--sos);
+      white-space: nowrap;
+    }
+
+    .service-row__desc {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--muted);
+      min-width: 0;
+    }
+
+    .service-row__cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 38px;
+      padding: 0 14px;
+      border: 1px solid var(--rule-strong);
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 140ms ease, color 140ms ease, border-color 140ms ease;
+    }
+
+    .service-row__cta:hover {
+      background: var(--iron);
+      color: var(--chalk);
+    }
+
+    .service-row__cta--sos {
+      border-color: var(--sos);
+      color: var(--sos);
+    }
+
+    .service-row__cta--sos:hover {
+      background: var(--sos);
+      color: #FFFFFF;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--iron);
+      color: var(--chalk);
+      padding-top: 64px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: 48px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid var(--iron-rule);
+    }
+
+    .footer-brand-title {
+      margin: 0 0 8px;
+      font-family: var(--font-display);
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--chalk);
+      line-height: 1;
+    }
+
+    .footer-reg {
+      margin: 0 0 22px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--silver);
+    }
+
+    .footer-contacts {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-phone {
+      font-family: var(--font-mono);
+      font-size: 22px;
+      font-weight: 500;
+      color: var(--chalk);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      width: fit-content;
+    }
+
+    .footer-phone:hover {
+      color: var(--brass);
+    }
+
+    .footer-email {
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      color: #CFD5DC;
+      text-decoration: none;
+      width: fit-content;
+      border-bottom: 1px solid #3C444F;
+      padding-bottom: 1px;
+    }
+
+    .footer-email:hover {
+      color: var(--brass);
+      border-bottom-color: var(--brass);
+    }
+
+    .footer-sos-link {
+      margin-top: 10px;
+      width: fit-content;
+    }
+
+    .address-table {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border: 1px solid var(--iron-rule);
+      background: var(--iron-plate);
+    }
+
+    .address-cell {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .address-cell + .address-cell {
+      border-left: 1px solid var(--iron-rule);
+    }
+
+    .address-label {
+      margin: 0 0 10px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--brass);
+    }
+
+    .address-value {
+      margin: 0 0 8px;
+      font-size: 15.5px;
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--chalk);
+    }
+
+    .address-hours {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--silver);
+    }
+
+    .address-map {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--chalk);
+      text-decoration: none;
+      border-bottom: 1px solid #525B67;
+      padding-bottom: 2px;
+      width: fit-content;
+    }
+
+    .address-map:hover {
+      color: var(--brass);
+      border-bottom-color: var(--brass);
+    }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 20px 0 24px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #939BA5;
+    }
+
+    /* Responsive */
+    @media (max-width: 1080px) {
+      .nav-links {
+        gap: 18px;
+      }
+
+      .hero-main {
+        gap: 32px;
+      }
+
+      .catalog-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .service-row {
+        grid-template-columns: 44px minmax(0, 1fr) auto;
+      }
+
+      .service-row__desc {
+        grid-column: 2 / 4;
+        margin-top: -10px;
+      }
+    }
+
+    @media (max-width: 960px) {
+      .nav-links,
+      .header-phone {
+        display: none;
+      }
+
+      .menu-btn {
+        display: inline-flex;
+      }
+
+      .hero-main {
+        grid-template-columns: 1fr;
+        padding-top: 38px;
+        padding-bottom: 36px;
+        gap: 28px;
+      }
+
+      .facts-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .fact-cell {
+        padding: 13px 0;
+      }
+
+      .fact-cell + .fact-cell {
+        padding-left: 0;
+        border-left: 0;
+        border-top: 1px solid var(--iron-rule);
+      }
+
+      .brands-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+      }
+
+      .brands-list {
+        justify-content: flex-start;
+        gap: 12px 22px;
+      }
+
+      .section-head {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .dispatch-body {
+        grid-template-columns: 1fr;
+      }
+
+      .dispatch-summary {
+        border-left: 0;
+        border-top: 1px solid var(--rule-strong);
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+    }
+
+    @media (max-width: 680px) {
+      :root {
+        --gutter: 16px;
+      }
+
+      .demo-strip__inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2px;
+        padding-top: 6px;
+        padding-bottom: 6px;
+      }
+
+      .header-inner {
+        gap: 10px;
+        height: 58px;
+      }
+
+      .brand__domain {
+        display: none;
+      }
+
+      .brand__name {
+        font-size: 22px;
+      }
+
+      .header-actions {
+        gap: 8px;
+      }
+
+      .header-sos {
+        padding: 7px 10px;
+        font-size: 11px;
+      }
+
+      .lang-btn {
+        padding: 6px 8px;
+      }
+
+      .hero-title {
+        font-size: 2.65rem;
+      }
+
+      .hero-lead {
+        font-size: 14.5px;
+      }
+
+      .hero-cta-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .hero-cta-row .btn {
+        width: 100%;
+      }
+
+      .hero-plate__caption {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2px;
+      }
+
+      .hero-plate__caption span:last-child {
+        text-align: left;
+      }
+
+      .section {
+        padding: 52px 0;
+      }
+
+      .dispatch-tabs {
+        grid-template-columns: 1fr;
+      }
+
+      .dispatch-tab + .dispatch-tab {
+        border-left: 0;
+      }
+
+      .dispatch-tab {
+        padding: 13px 16px;
+      }
+
+      .dispatch-tab[aria-selected="true"] {
+        border-bottom-color: var(--rule-strong);
+      }
+
+      .dispatch-form,
+      .dispatch-summary {
+        padding: 20px 16px;
+      }
+
+      .field-row,
+      .check-list,
+      .sheet-actions-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .catalog-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .service-row {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        padding: 20px 0;
+      }
+
+      .service-row__desc {
+        grid-column: auto;
+        margin-top: 0;
+      }
+
+      .service-row__cta {
+        width: 100%;
+      }
+
+      .address-table {
+        grid-template-columns: 1fr;
+      }
+
+      .address-cell + .address-cell {
+        border-left: 0;
+        border-top: 1px solid var(--iron-rule);
+      }
+
+      .footer-phone {
+        font-size: 19px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Subtle Demo Preview Bar -->
+  <div class="demo-strip">
+    <div class="container demo-strip__inner">
+      <p class="demo-strip__text" data-i18n="demo.text">Koncepta priekšskatījums SIA "SOLO-F" / sledzenes.lv — oficiālie kontakti un produktu struktūra.</p>
+      <span class="demo-strip__meta" data-i18n="demo.meta">LV40003161239 · Rīga</span>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="SOLO-F sledzenes.lv">
+        <svg class="brand__mark" viewBox="0 0 28 28" aria-hidden="true">
+          <rect x="2" y="2" width="24" height="24" fill="none" stroke="#B38B3F" stroke-width="1.5"/>
+          <circle cx="14" cy="11.5" r="3.8" fill="none" stroke="#F4F3EF" stroke-width="1.6"/>
+          <path d="M12 14.8L10.8 21h6.4L16 14.8" fill="none" stroke="#F4F3EF" stroke-width="1.6"/>
+        </svg>
+        <span class="brand__text">
+          <span class="brand__name">SOLO-F</span>
+          <span class="brand__domain">sledzenes.lv</span>
+        </span>
+      </a>
+
+      <nav aria-label="Galvenā navigācija" id="desktop-nav">
+        <ul class="nav-links">
+          <li><a href="#dispatch" data-i18n="nav.dispatch">Pieteikums</a></li>
+          <li><a href="#catalog" data-i18n="nav.catalog">Katalogs</a></li>
+          <li><a href="#services" data-i18n="nav.services">Pakalpojumi</a></li>
+          <li><a href="#contacts" data-i18n="nav.contacts">Kontakti</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="tel:+37126445215" class="header-phone">+371 26445215</a>
+        <div class="lang-toggle" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn" data-lang="lv" aria-pressed="true">LV</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <a href="#dispatch" class="header-sos js-jump-tab" data-target-tab="sos" data-i18n="nav.sos">SOS 24/7</a>
+        <button type="button" class="menu-btn" id="menu-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Izvēlne">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <line x1="3" y1="5.5" x2="17" y2="5.5"/>
+            <line x1="3" y1="10" x2="17" y2="10"/>
+            <line x1="3" y1="14.5" x2="17" y2="14.5"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobile-nav">
+      <div class="mobile-nav__inner">
+        <a href="#dispatch" class="js-mobile-link" data-i18n="nav.dispatch">Pieteikums</a>
+        <a href="#catalog" class="js-mobile-link" data-i18n="nav.catalog">Katalogs</a>
+        <a href="#services" class="js-mobile-link" data-i18n="nav.services">Pakalpojumi</a>
+        <a href="#contacts" class="js-mobile-link" data-i18n="nav.contacts">Kontakti</a>
+        <a href="tel:+37126445215" class="mobile-nav__phone">+371 26445215</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-main">
+        <div class="hero-copy">
+          <p class="hero-kicker" data-i18n="hero.kicker">Rīga · Emīlijas Benjamiņas iela 21 · LV40003161239</p>
+          <h1 class="hero-title" data-i18n="hero.title">Slēdzenes. Durvis. Seifi. SOS 24/7.</h1>
+          <p class="hero-lead" data-i18n="hero.lead">25+ gadi Latvijas drošības furnitūras tirgū. Tirdzniecība, atslēgu kopēšana, Master Key sistēmas un diennakts SOS durvju atvēršana Rīgā.</p>
+          <div class="hero-cta-row">
+            <a href="#dispatch" class="btn btn-sos js-jump-tab" data-target-tab="sos" data-i18n="hero.ctaSos">SOS 24/7 izsaukums</a>
+            <a href="#dispatch" class="btn btn-brass-outline js-jump-tab" data-target-tab="hardware" data-i18n="hero.ctaHardware">Pieteikt slēdzeni vai cilindru</a>
+          </div>
+          <p class="hero-dial">
+            <span data-i18n="hero.dialLabel">Tiešais tālrunis un WhatsApp:</span>
+            <a href="tel:+37126445215">+371 26445215</a>
+          </p>
+        </div>
+
+        <figure class="hero-plate" style="margin:0;">
+          <div class="hero-plate__media">
+            <img src="./img/banner_1.png" width="880" height="440" fetchpriority="high" decoding="async" alt="Mottura Champions C48, PRO un C28 Plus augstas drošības cilindri ar aizsargātām atslēgu kartēm">
+          </div>
+          <figcaption class="hero-plate__caption">
+            <span>MOTTURA CHAMPIONS · C48 / PRO / C28 PLUS</span>
+            <span data-i18n="hero.plateRight">Aizsargāta atslēgu kopēšana</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="facts-bar">
+        <div class="container facts-grid">
+          <div class="fact-cell">
+            <span class="fact-cell__primary" data-i18n="fact1.primary">25+ gadi</span>
+            <span class="fact-cell__secondary" data-i18n="fact1.secondary">Darbība Latvijas drošības furnitūras tirgū</span>
+          </div>
+          <div class="fact-cell">
+            <span class="fact-cell__primary" data-i18n="fact2.primary">Emīlijas Benjamiņas iela 21</span>
+            <span class="fact-cell__secondary" data-i18n="fact2.secondary">Veikals · Pr.–Pk. 09:00–18:00 · S.–Sv. slēgts</span>
+          </div>
+          <div class="fact-cell">
+            <span class="fact-cell__primary">ASSA ABLOY · Mottura · KFV</span>
+            <span class="fact-cell__secondary" data-i18n="fact3.secondary">Vadošie ražotāji, vairumtirdzniecība un serviss</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Partner Brand Index -->
+    <div class="brands-bar" aria-label="Oficiālie zīmoli">
+      <div class="container brands-inner">
+        <span class="brands-label" data-i18n="brands.label">Pārstāvētie zīmoli</span>
+        <ul class="brands-list">
+          <li>ASSA ABLOY</li>
+          <li>MOTTURA</li>
+          <li>TESA</li>
+          <li>KFV</li>
+          <li>BMH</li>
+          <li>SILCA</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Interactive Dispatch Builder -->
+    <section class="section section--white" id="dispatch">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow" data-i18n="dispatch.eyebrow">01 / Pieteikums un SOS izsaukums</p>
+            <h2 class="section-title" data-i18n="dispatch.title">Slēdzenes, cilindra vai SOS pieprasījums</h2>
+          </div>
+          <p class="section-desc" data-i18n="dispatch.desc">Izvēlieties situāciju un norādiet galvenos parametrus. Sagatavoto aprakstu uzreiz varat nosūtīt pa tālruni, WhatsApp vai e-pastu — bez liekas sarakstes.</p>
+        </div>
+
+        <div class="dispatch-tabs" role="tablist" aria-label="Pieprasījuma veids">
+          <button type="button" class="dispatch-tab" role="tab" id="tab-sos" data-tab="sos" aria-selected="true" aria-controls="panel-sos">
+            <span class="dispatch-tab__code" data-i18n="tab.sos.code">Steidzami · 24/7</span>
+            <span class="dispatch-tab__label" data-i18n="tab.sos.label">SOS durvju atvēršana</span>
+          </button>
+          <button type="button" class="dispatch-tab" role="tab" id="tab-hardware" data-tab="hardware" aria-selected="false" aria-controls="panel-hardware">
+            <span class="dispatch-tab__code" data-i18n="tab.hardware.code">Furnitūra · Katalogs</span>
+            <span class="dispatch-tab__label" data-i18n="tab.hardware.label">Slēdzenes vai cilindra maiņa</span>
+          </button>
+          <button type="button" class="dispatch-tab" role="tab" id="tab-masterkey" data-tab="masterkey" aria-selected="false" aria-controls="panel-masterkey">
+            <span class="dispatch-tab__code" data-i18n="tab.mk.code">B2B · Objekti</span>
+            <span class="dispatch-tab__label" data-i18n="tab.mk.label">Master Key / objekts</span>
+          </button>
+        </div>
+
+        <div class="dispatch-body">
+          <div class="dispatch-form">
+            <!-- Panel 1: SOS -->
+            <div class="tab-panel is-active" id="panel-sos" role="tabpanel" aria-labelledby="tab-sos">
+              <div class="field-group">
+                <span class="field-label" data-i18n="sos.doorLabel">Durvju vai objekta tips</span>
+                <div class="chip-grid" id="sos-door-chips"></div>
+              </div>
+
+              <div class="field-group">
+                <span class="field-label" data-i18n="sos.issueLabel">Kas noticis</span>
+                <div class="chip-grid" id="sos-issue-chips"></div>
+              </div>
+
+              <div class="field-row">
+                <div class="field-group">
+                  <label class="field-label" for="sos-location" data-i18n="sos.locationLabel">Rajons / adrese</label>
+                  <input class="control-input" type="text" id="sos-location" data-i18n-placeholder="sos.locationPlaceholder" placeholder="Piem., Centrs, Purvciems, Āgenskalns">
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="sos-contact" data-i18n="sos.contactLabel">Kontaktpersona vai tālrunis (neobligāti)</label>
+                  <input class="control-input" type="text" id="sos-contact" data-i18n-placeholder="sos.contactPlaceholder" placeholder="Vārds / atzvanīšanas numurs">
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="sos-note" data-i18n="sos.noteLabel">Papildu informācija (neobligāti)</label>
+                <textarea class="control-textarea" id="sos-note" data-i18n-placeholder="sos.notePlaceholder" placeholder="Piem., papildslēdzene, aizvērta no iekšpuses, slēdzenes marka"></textarea>
+              </div>
+            </div>
+
+            <!-- Panel 2: Hardware / Cylinder -->
+            <div class="tab-panel" id="panel-hardware" role="tabpanel" aria-labelledby="tab-hardware">
+              <div class="field-group">
+                <label class="field-label" for="hw-category" data-i18n="hw.categoryLabel">Kataloga kategorija</label>
+                <select class="control-select" id="hw-category"></select>
+              </div>
+
+              <div class="field-row">
+                <div class="field-group">
+                  <label class="field-label" for="hw-door" data-i18n="hw.doorLabel">Durvju tips</label>
+                  <select class="control-select" id="hw-door"></select>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="hw-brand" data-i18n="hw.brandLabel">Vēlamais zīmols</label>
+                  <select class="control-select" id="hw-brand"></select>
+                </div>
+              </div>
+
+              <div class="field-row">
+                <div class="field-group">
+                  <label class="field-label" for="hw-reason" data-i18n="hw.reasonLabel">Uzdevums</label>
+                  <select class="control-select" id="hw-reason"></select>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="hw-qty" data-i18n="hw.qtyLabel">Daudzums (gab.)</label>
+                  <div class="qty-stepper">
+                    <button type="button" class="qty-btn" id="qty-minus" aria-label="Decrease quantity">−</button>
+                    <input class="qty-input" type="number" id="hw-qty" min="1" max="500" value="1">
+                    <button type="button" class="qty-btn" id="qty-plus" aria-label="Increase quantity">+</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="hw-note" data-i18n="hw.noteLabel">Izmēri vai piezīme (neobligāti)</label>
+                <textarea class="control-textarea" id="hw-note" data-i18n-placeholder="hw.notePlaceholder" placeholder="Piem., cilindra izmērs, durvju biezums, PZ attālums, nepieciešamā piegāde vai maiņa"></textarea>
+              </div>
+            </div>
+
+            <!-- Panel 3: Master Key / B2B -->
+            <div class="tab-panel" id="panel-masterkey" role="tabpanel" aria-labelledby="tab-masterkey">
+              <div class="field-row">
+                <div class="field-group">
+                  <label class="field-label" for="mk-object" data-i18n="mk.objectLabel">Objekta tips</label>
+                  <select class="control-select" id="mk-object"></select>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="mk-doors" data-i18n="mk.doorsLabel">Aptuvenais durvju skaits</label>
+                  <select class="control-select" id="mk-doors"></select>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <span class="field-label" data-i18n="mk.scopeLabel">Nepieciešamie risinājumi</span>
+                <div class="check-list" id="mk-scope-list"></div>
+              </div>
+
+              <div class="field-row">
+                <div class="field-group">
+                  <label class="field-label" for="mk-company" data-i18n="mk.companyLabel">Uzņēmums / kontaktpersona (neobligāti)</label>
+                  <input class="control-input" type="text" id="mk-company" data-i18n-placeholder="mk.companyPlaceholder" placeholder="SIA nosaukums un vārds">
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="mk-location" data-i18n="mk.locationLabel">Objekta pilsēta / adrese</label>
+                  <input class="control-input" type="text" id="mk-location" data-i18n-placeholder="mk.locationPlaceholder" placeholder="Piem., Rīga">
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="mk-note" data-i18n="mk.noteLabel">Projekta piezīme (neobligāti)</label>
+                <textarea class="control-textarea" id="mk-note" data-i18n-placeholder="mk.notePlaceholder" placeholder="Piem., piekļuves līmeņi, plānotais termiņš, ugunsdrošības prasības"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Summary Sheet -->
+          <aside class="dispatch-summary" aria-live="polite">
+            <div>
+              <div class="sheet-head">
+                <h3 class="sheet-title" data-i18n="sheet.title">Sagatavotais pieprasījums</h3>
+                <span class="sheet-code is-sos" id="sheet-code">SOS-24</span>
+              </div>
+              <pre class="sheet-output" id="dispatch-output"></pre>
+              <p class="sheet-note" data-i18n="sheet.note">Cena un izpildes laiks tiek precizēti tieši ar speciālistu pēc situācijas un durvju tipa izvērtēšanas.</p>
+            </div>
+
+            <div class="sheet-actions">
+              <a href="tel:+37126445215" class="btn btn-sos" id="action-call" data-i18n="action.call">Zvanīt +371 26445215</a>
+              <div class="sheet-actions-grid">
+                <a href="https://wa.me/37126445215" target="_blank" rel="noopener noreferrer" class="btn btn-iron" id="action-wa" data-i18n="action.wa">WhatsApp</a>
+                <a href="mailto:gogola@sledzenes.lv" class="btn btn-outline" id="action-email" data-i18n="action.email">E-pasts</a>
+              </div>
+              <button type="button" class="btn btn-outline" id="action-copy" data-i18n="action.copy">Kopēt aprakstu</button>
+              <p class="copy-feedback" id="copy-feedback" role="status"></p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hardware Catalog Ledger (12 real categories) -->
+    <section class="section section--stone" id="catalog">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow" data-i18n="catalog.eyebrow">02 / Produktu katalogs</p>
+            <h2 class="section-title" data-i18n="catalog.title">12 drošības furnitūras kategorijas</h2>
+          </div>
+          <p class="section-desc" data-i18n="catalog.desc">Spiediet uz jebkuras kategorijas, lai tā automātiski tiktu izvēlēta pieprasījuma veidlapā.</p>
+        </div>
+
+        <div class="catalog-grid">
+          <button type="button" class="catalog-card js-catalog-pick" data-category="scandinavian">
+            <div>
+              <div class="catalog-card__top">
+                <svg class="catalog-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <rect x="6" y="3" width="12" height="18"/>
+                  <circle cx="12" cy="9" r="2"/>
+                  <path d="M12 13v4"/>
+                  <line x1="18" y1="6" x2="20.5" y2="6"/>
+                  <line x1="18" y1="18" x2="20.5" y2="18"/>
+                </svg>
+                <span class="catalog-card__index">01</span>
+              </div>
+              <h3 class="catalog-card__title" data-cat-title="scandinavian">Skandināvu slēdzenes (ASSA ABLOY)</h3>
+              <p class="catalog-card__desc" data-cat-desc="scandinavian">Skandināvu standarta slēdzenes dzīvokļu, biroju un ārdurvīm.</p>
+            </div>
+            <div class="catalog-card__foot">
+              <span class="catalog-card__action" data-i18n="catalog.pick">Pieprasīt →</span>
+            </div>
+          </button>
+
+          <button type="button" class="catalog-card js-catalog-pick" data-category="euro_pz">
+            <div>
+              <div class="catalog-card__top">
+                <svg class="catalog-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <rect x="5" y="3" width="14" height="18"/>
+                  <circle cx="12" cy="9" r="2.2"/>
+                  <path d="M12 14.2a2 2 0 0 0-1 3.7V19h2v-1.1a2 2 0 0 0-1-3.7Z"/>
+                </svg>
+                <span class="catalog-card__index">02</span>
+              </div>
+              <h3 class="catalog-card__title" data-cat-title="euro_pz">Eirocilindra slēdzenes (PZ)</h3>
+              <p class="catalog-card__desc" data-cat-desc="euro_pz">Iegriežamās un virsū liekamās slēdzenes ar DIN/PZ profila cilindru.</p>
+            </div>
+            <div class="catalog-card__foot">
+              <span class="catalog-card__action" data-i18n="catalog.pick">Pieprasīt →</span>
+            </div>
+          </button>
+
+          <button type="button" class="catalog-card js-catalog-pick" data-category="multipoint_pvc">
+            <div>
+              <div class="catalog-card__top">
+                <svg class="catalog-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <rect x="10" y="2" width="4" height="20"/>
+                  <rect x="5" y="5" width="5" height="2"/>
+                  <rect x="5" y="11" width="5" height="2"/>
+                  <rect x="5" y="17" width="5" height="2"/>
+                  <line x1="14" y1="12" x2="19" y2="12"/>
+                </svg>
+                <span class="catalog-card__index">03</span>
+              </div>
+              <h3 class="catalog-card__title" data-cat-title="multipoint_pvc">Daudzpunktu un trīspunktu PVC durvju slēdzenes</h3>
+              <p class="catalog-card__desc" data-cat-desc="multipoint_pvc">Sloksnes slēdzenes PVC, koka un alumīnija ieejas durvīm (KFV u.c.).</p>
+            </div>
+            <div class="catalog-card__foot">
+              <span class="catalog-card__action" data-i18n="catalog.pick">Pieprasīt →</span>
+            </div>
+          </button>
+
+          <button type="button" class="catalog-card js-catalog-pick" data-category="fire_panic">
+            <div>
+              <div class="catalog-card__top">
+                <svg class="catalog-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <rect x="4" y="3" width="16" height="18"/>
+                  <line x1="6" y1="12" x2="18" y2="12" stroke-width="2.2"/>
+                  <line x1="8" y1="10" x2="8" y2="14"/>
+                  <line x1="16" y1="10" x2="16" y2="14"/>
+                </svg>
+                <span class="catalog-card__index">04</span>
+              </div>
+              <h3 class="catalog-card__title" data-cat-title="fire_panic">Ugunsdrošo un evakuācijas durvju aprīkojums (antipanika)</h3>
+              <p class="catalog-card__desc" data-cat-desc="fire_panic">Antipanikas stieņi, slēdzenes un furnitūra evakuācijas izejām.</p>
+            </div>
+            <div class="catalog-card__foot">
+              <span class="catalog-card__action" data-i18n="catalog.pick">Pieprasīt →</span>
+            </div>
+          </button>
+
+          <button type="button" class="catalog-card js-catalog-pick" data-category="electronic">
+            <div>
+              <div class="catalog-card__top">
+                <svg class="catalog-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <rect x="6" y="3" width="12" height="18"/>
+                  <circle cx="9.5" cy="7.5" r="0.9" fill="currentColor" stroke="none"/>
+                  <circle cx="12" cy="7.5" r="0.9" fill="currentColor" stroke="none"/>
+                  <circle cx="14.5" cy="7.5" r="0.9" fill="currentColor" stroke="none"/>
+                  <circle cx="9.5" cy="11" r="0.9" fill="currentColor" stroke="none"/>
+                  <circle cx="12" cy="11" r="0.9" fill="currentColor" stroke="none"/>
+                  <circle cx="14.5" cy="11" r="0.9" fill="currentColor" stroke="none"/>
+                  <line x1="9" y1="16" x2="15" y2="16"/>
+                </svg>
+                <span class="catalog-card__index">05</span>
+              </div>
+              <h3 class="catalog-card__title" data-cat-title="electronic">Elektroniskās un koda slēdzenes</h3>
+              <p class="catalog-card__desc" data-cat-desc="electronic">Koda rokturi, elektroniskās piekļuves slēdzenes birojiem un apartamentiem.</p>
+            </div>
+            <div class="catalog-card__foot">
+              <span class="catalog-card__action" data-i18n="catalog.pick">Pieprasīt →</span>
+            </div>
+          </button>
+
+          <button type="button" class="catalog-card js-catalog-pick" data-category="magnetic">
+            <div>
+              <div class="catalog-card__top">
+                <svg class="catalog-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <rect x="5" y="4" width="6" height="16"/>
+                  <rect x="13" y="4" width="6" height="16"/>
+                  <path d="M11 10h2M11 14h2"/>
+                  <circle cx="8" cy="12" r="1"/>
+                </svg>
+                <span class="catalog-card__index">06</span>
+              </div>
+              <h3 class="catalog-card__title" data-cat-title="magnetic">Magnētiskās un starpistabu slēdzenes</h3>
+              <p class="catalog-card__desc" data-cat-desc="magnetic">Klusa aizvēršanās iekšdurvīm un biroju starpistabām.</p>
+            </div>
+            <div class="catalog-card__foot">
+              <span class="catalog-card__action" data-i18n="catalog.pick">Pieprasīt →</span>
+            </div>
+          </button>
+
+          <button type="button" class="catalog-card js-catalog-pick" data-category="cylinders">
+            <div>
+              <div class="catalog-card__top">
+                <svg class="catalog-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <path d="M12 4a4 4 0 0 1 4 4c0 1.4-.7 2.6-1.8 3.3L16 19H8l1.8-7.7A4 4 0 0 1 12 4Z"/>
+                  <line x1="12" y1="7" x2="12" y2="11"/>
+                  <rect x="16" y="4" width="5" height="3.5"/>
+                </svg>
+                <span class="catalog-card__index">07</span>
+              </div>
+              <h3 class="catalog-card__title" data-cat-title="cylinders">Cilindri ar kopēšanas aizsardzību</h3>
+              <p class="catalog-card__desc" data-cat-desc="cylinders">Augstas drošības cilindri ar individuālo karti (Mottura, ASSA ABLOY, TESA).</p>
+            </div>
+            <div class="catalog-card__foot">
+              <span class="catalog-card__action" data-i18n="catalog.pick">Pieprasīt →</span>
+            </div>
+          </button>
+
+          <button type="button" class="catalog-card js-catalog-pick" data-category="safes">
+            <div>
+              <div class="catalog-card__top">
+                <svg class="catalog-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="16"/>
+                  <rect x="6" y="7" width="12" height="10"/>
+                  <circle cx="12" cy="12" r="2.5"/>
+                  <line x1="12" y1="9.5" x2="12" y2="8.5"/>
+                  <line x1="6" y1="20" x2="6" y2="21.5"/>
+                  <line x1="18" y1="20" x2="18" y2="21.5"/>
+                </svg>
+                <span class="catalog-card__index">08</span>
+              </div>
+              <h3 class="catalog-card__title" data-cat-title="safes">Seifi</h3>
+              <p class="catalog-card__desc" data-cat-desc="safes">Seifi dokumentiem, vērtslietām un drošai glabāšanai mājās vai birojā.</p>
+            </div>
+            <div class="catalog-card__foot">
+              <span class="catalog-card__action" data-i18n="catalog.pick">Pieprasīt →</span>
+            </div>
+          </button>
+
+          <button type="button" class="catalog-card js-catalog-pick" data-category="closers_hinges">
+            <div>
+              <div class="catalog-card__top">
+                <svg class="catalog-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <rect x="3" y="10" width="10" height="5"/>
+                  <path d="M11 10L16 5l5 3"/>
+                  <line x1="3" y1="19" x2="21" y2="19"/>
+                </svg>
+                <span class="catalog-card__index">09</span>
+              </div>
+              <h3 class="catalog-card__title" data-cat-title="closers_hinges">Durvju aizvērēji un eņģes</h3>
+              <p class="catalog-card__desc" data-cat-desc="closers_hinges">Hidrauliskie aizvērēji un pastiprinātās eņģes intensīvas noslodzes durvīm.</p>
+            </div>
+            <div class="catalog-card__foot">
+              <span class="catalog-card__action" data-i18n="catalog.pick">Pieprasīt →</span>
+            </div>
+          </button>
+
+          <button type="button" class="catalog-card js-catalog-pick" data-category="handles">
+            <div>
+              <div class="catalog-card__top">
+                <svg class="catalog-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <rect x="5" y="4" width="6" height="16"/>
+                  <line x1="8" y1="9" x2="19" y2="9" stroke-width="2"/>
+                  <circle cx="8" cy="15.5" r="1.4"/>
+                </svg>
+                <span class="catalog-card__index">10</span>
+              </div>
+              <h3 class="catalog-card__title" data-cat-title="handles">Rokturi un furnitūra</h3>
+              <p class="catalog-card__desc" data-cat-desc="handles">Durvju rokturi, rozetes, aizsarguzlikas un montāžas piederumi.</p>
+            </div>
+            <div class="catalog-card__foot">
+              <span class="catalog-card__action" data-i18n="catalog.pick">Pieprasīt →</span>
+            </div>
+          </button>
+
+          <button type="button" class="catalog-card js-catalog-pick" data-category="gates_access">
+            <div>
+              <div class="catalog-card__top">
+                <svg class="catalog-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <rect x="3" y="7" width="8" height="12"/>
+                  <rect x="13" y="7" width="8" height="12"/>
+                  <path d="M9 5a4.5 4.5 0 0 1 6 0"/>
+                  <line x1="7" y1="10" x2="7" y2="16"/>
+                  <line x1="17" y1="10" x2="17" y2="16"/>
+                </svg>
+                <span class="catalog-card__index">11</span>
+              </div>
+              <h3 class="catalog-card__title" data-cat-title="gates_access">Vārtu automātika un piekļuves sistēmas</h3>
+              <p class="catalog-card__desc" data-cat-desc="gates_access">Risinājumi vārtiem, pagalmam un kontrolējamai objektu piekļuvei.</p>
+            </div>
+            <div class="catalog-card__foot">
+              <span class="catalog-card__action" data-i18n="catalog.pick">Pieprasīt →</span>
+            </div>
+          </button>
+
+          <button type="button" class="catalog-card js-catalog-pick" data-category="auto_keys">
+            <div>
+              <div class="catalog-card__top">
+                <svg class="catalog-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <rect x="7" y="3" width="10" height="10"/>
+                  <path d="M10.5 13v8h3v-2h1.5v-2h-1.5v-4"/>
+                  <line x1="10" y1="7" x2="14" y2="7"/>
+                </svg>
+                <span class="catalog-card__index">12</span>
+              </div>
+              <h3 class="catalog-card__title" data-cat-title="auto_keys">Auto atslēgas</h3>
+              <p class="catalog-card__desc" data-cat-desc="auto_keys">Automašīnu atslēgu izgatavošana, korpusi un kopēšanas risinājumi.</p>
+            </div>
+            <div class="catalog-card__foot">
+              <span class="catalog-card__action" data-i18n="catalog.pick">Pieprasīt →</span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Hairline Ledger (6 real services) -->
+    <section class="section section--white" id="services">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow" data-i18n="services.eyebrow">03 / Pakalpojumi</p>
+            <h2 class="section-title" data-i18n="services.title">Serviss darbnīcā un izbraukumā</h2>
+          </div>
+          <p class="section-desc" data-i18n="services.desc">No ikdienas atslēgu kopēšanas līdz vienotās atslēgas (Master Key) plānam un diennakts SOS palīdzībai.</p>
+        </div>
+
+        <div class="services-list">
+          <div class="service-row">
+            <span class="service-row__num">01</span>
+            <div class="service-row__title-wrap">
+              <h3 class="service-row__title" data-i18n="srv1.title">SOS slēdzeņu serviss un durvju atvēršana</h3>
+              <span class="service-tag">24/7</span>
+            </div>
+            <p class="service-row__desc" data-i18n="srv1.desc">Diennakts palīdzība aizslēgtu durvju, bojātu slēdzeņu un pazaudētu atslēgu gadījumā. Tiešais izsaukums: +371 26445215.</p>
+            <a href="#dispatch" class="service-row__cta service-row__cta--sos js-jump-tab" data-target-tab="sos" data-i18n="srv1.cta">SOS pieteikums</a>
+          </div>
+
+          <div class="service-row">
+            <span class="service-row__num">02</span>
+            <div class="service-row__title-wrap">
+              <h3 class="service-row__title" data-i18n="srv2.title">Atslēgu kopēšana</h3>
+            </div>
+            <p class="service-row__desc" data-i18n="srv2.desc">Ikdienas un augstas drošības atslēgu kopēšana ar Silca iekārtām veikalā Emīlijas Benjamiņas ielā 21 (Pr.–Pk. 09:00–18:00).</p>
+            <a href="#dispatch" class="service-row__cta js-jump-category" data-category="cylinders" data-i18n="srv2.cta">Pieprasīt</a>
+          </div>
+
+          <div class="service-row">
+            <span class="service-row__num">03</span>
+            <div class="service-row__title-wrap">
+              <h3 class="service-row__title" data-i18n="srv3.title">Master Key sistēmas</h3>
+            </div>
+            <p class="service-row__desc" data-i18n="srv3.desc">Vienotā atslēga objektiem — pārdomāta piekļuves hierarhija birojiem, daudzdzīvokļu mājām un noliktavām.</p>
+            <a href="#dispatch" class="service-row__cta js-jump-tab" data-target-tab="masterkey" data-i18n="srv3.cta">Objekta pieprasījums</a>
+          </div>
+
+          <div class="service-row">
+            <span class="service-row__num">04</span>
+            <div class="service-row__title-wrap">
+              <h3 class="service-row__title" data-i18n="srv4.title">Vairumtirdzniecība</h3>
+            </div>
+            <p class="service-row__desc" data-i18n="srv4.desc">Furnitūras, cilindru un slēdzeņu piegāde uzņēmumiem, būvniekiem, apsaimniekotājiem un meistariem.</p>
+            <a href="#dispatch" class="service-row__cta js-jump-mk-object" data-object="wholesale" data-i18n="srv4.cta">B2B pieprasījums</a>
+          </div>
+
+          <div class="service-row">
+            <span class="service-row__num">05</span>
+            <div class="service-row__title-wrap">
+              <h3 class="service-row__title" data-i18n="srv5.title">Ražošana</h3>
+            </div>
+            <p class="service-row__desc" data-i18n="srv5.desc">Nestandarta drošības mezglu un individuālu pasūtījumu izgatavošana pēc objekta prasībām.</p>
+            <a href="mailto:office@sledzenes.lv" class="service-row__cta" data-i18n="srv5.cta">Rakstīt uz biroju</a>
+          </div>
+
+          <div class="service-row">
+            <span class="service-row__num">06</span>
+            <div class="service-row__title-wrap">
+              <h3 class="service-row__title" data-i18n="srv6.title">Asināšana</h3>
+            </div>
+            <p class="service-row__desc" data-i18n="srv6.desc">Instrumentu un asmeņu asināšana darbnīcā Emīlijas Benjamiņas ielā 21 darba dienās.</p>
+            <a href="#contacts" class="service-row__cta" data-i18n="srv6.cta">Skatīt darba laiku</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Dual-Address Footer -->
+  <footer class="site-footer" id="contacts">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-brand-title">SIA "SOLO-F"</h2>
+          <p class="footer-reg" data-i18n="footer.reg">sledzenes.lv · Reģ. nr. LV40003161239</p>
+          <div class="footer-contacts">
+            <a href="tel:+37126445215" class="footer-phone">+371 26445215</a>
+            <a href="mailto:gogola@sledzenes.lv" class="footer-email">gogola@sledzenes.lv</a>
+            <a href="mailto:office@sledzenes.lv" class="footer-email">office@sledzenes.lv</a>
+            <a href="#dispatch" class="btn btn-sos footer-sos-link js-jump-tab" data-target-tab="sos" data-i18n="footer.sosCta">Atvērt SOS 24/7 pieteikumu</a>
+          </div>
+        </div>
+
+        <div class="address-table">
+          <div class="address-cell">
+            <div>
+              <p class="address-label" data-i18n="addr.store.label">Veikals un darbnīca</p>
+              <p class="address-value">Emīlijas Benjamiņas iela 21,<br>Rīga, LV-1050</p>
+              <p class="address-hours" data-i18n="addr.store.hours">Pr.–Pk. 09:00–18:00<br>S.–Sv. slēgts</p>
+            </div>
+            <a class="address-map" href="https://www.google.com/maps/search/?api=1&amp;query=Emilijas+Benjaminas+iela+21+Riga+LV-1050" target="_blank" rel="noopener noreferrer" data-i18n="addr.mapLink">Kartē →</a>
+          </div>
+
+          <div class="address-cell">
+            <div>
+              <p class="address-label" data-i18n="addr.legal.label">Juridiskā adrese un noliktava</p>
+              <p class="address-value">Caunes iela 1A,<br>Rīga, LV-1006</p>
+              <p class="address-hours" data-i18n="addr.legal.note">SIA "SOLO-F" · LV40003161239<br>B2B un noliktavas jautājumiem</p>
+            </div>
+            <a class="address-map" href="https://www.google.com/maps/search/?api=1&amp;query=Caunes+iela+1A+Riga+LV-1006" target="_blank" rel="noopener noreferrer" data-i18n="addr.mapLink">Kartē →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>SIA "SOLO-F" · LV40003161239</span>
+        <span data-i18n="footer.bottomRight">Slēdzenes · Durvis · Seifi · SOS 24/7</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var PHONE_RAW = '+37126445215';
+      var PHONE_WA = '37126445215';
+      var PHONE_DISPLAY = '+371 26445215';
+      var EMAIL_DIRECT = 'gogola@sledzenes.lv';
+
+      var UI = {
+        lv: {
+          pageTitle: 'SOLO-F / sledzenes.lv — Slēdzenes · Durvis · Seifi · SOS 24/7',
+          'demo.text': 'Koncepta priekšskatījums SIA "SOLO-F" / sledzenes.lv — oficiālie kontakti un produktu struktūra.',
+          'demo.meta': 'LV40003161239 · Rīga',
+          'nav.dispatch': 'Pieteikums',
+          'nav.catalog': 'Katalogs',
+          'nav.services': 'Pakalpojumi',
+          'nav.contacts': 'Kontakti',
+          'nav.sos': 'SOS 24/7',
+          'hero.kicker': 'Rīga · Emīlijas Benjamiņas iela 21 · LV40003161239',
+          'hero.title': 'Slēdzenes. Durvis. Seifi. SOS 24/7.',
+          'hero.lead': '25+ gadi Latvijas drošības furnitūras tirgū. Tirdzniecība, atslēgu kopēšana, Master Key sistēmas un diennakts SOS durvju atvēršana Rīgā.',
+          'hero.ctaSos': 'SOS 24/7 izsaukums',
+          'hero.ctaHardware': 'Pieteikt slēdzeni vai cilindru',
+          'hero.dialLabel': 'Tiešais tālrunis un WhatsApp:',
+          'hero.plateRight': 'Aizsargāta atslēgu kopēšana',
+          'fact1.primary': '25+ gadi',
+          'fact1.secondary': 'Darbība Latvijas drošības furnitūras tirgū',
+          'fact2.primary': 'Emīlijas Benjamiņas iela 21',
+          'fact2.secondary': 'Veikals · Pr.–Pk. 09:00–18:00 · S.–Sv. slēgts',
+          'fact3.secondary': 'Vadošie ražotāji, vairumtirdzniecība un serviss',
+          'brands.label': 'Pārstāvētie zīmoli',
+          'dispatch.eyebrow': '01 / Pieteikums un SOS izsaukums',
+          'dispatch.title': 'Slēdzenes, cilindra vai SOS pieprasījums',
+          'dispatch.desc': 'Izvēlieties situāciju un norādiet galvenos parametrus. Sagatavoto aprakstu uzreiz varat nosūtīt pa tālruni, WhatsApp vai e-pastu — bez liekas sarakstes.',
+          'tab.sos.code': 'Steidzami · 24/7',
+          'tab.sos.label': 'SOS durvju atvēršana',
+          'tab.hardware.code': 'Furnitūra · Katalogs',
+          'tab.hardware.label': 'Slēdzenes vai cilindra maiņa',
+          'tab.mk.code': 'B2B · Objekti',
+          'tab.mk.label': 'Master Key / objekts',
+          'sos.doorLabel': 'Durvju vai objekta tips',
+          'sos.issueLabel': 'Kas noticis',
+          'sos.locationLabel': 'Rajons / adrese',
+          'sos.locationPlaceholder': 'Piem., Centrs, Purvciems, Āgenskalns',
+          'sos.contactLabel': 'Kontaktpersona vai tālrunis (neobligāti)',
+          'sos.contactPlaceholder': 'Vārds / atzvanīšanas numurs',
+          'sos.noteLabel': 'Papildu informācija (neobligāti)',
+          'sos.notePlaceholder': 'Piem., papildslēdzene, aizvērta no iekšpuses, slēdzenes marka',
+          'hw.categoryLabel': 'Kataloga kategorija',
+          'hw.doorLabel': 'Durvju tips',
+          'hw.brandLabel': 'Vēlamais zīmols',
+          'hw.reasonLabel': 'Uzdevums',
+          'hw.qtyLabel': 'Daudzums (gab.)',
+          'hw.noteLabel': 'Izmēri vai piezīme (neobligāti)',
+          'hw.notePlaceholder': 'Piem., cilindra izmērs, durvju biezums, PZ attālums, nepieciešamā piegāde vai maiņa',
+          'mk.objectLabel': 'Objekta tips',
+          'mk.doorsLabel': 'Aptuvenais durvju skaits',
+          'mk.scopeLabel': 'Nepieciešamie risinājumi',
+          'mk.companyLabel': 'Uzņēmums / kontaktpersona (neobligāti)',
+          'mk.companyPlaceholder': 'SIA nosaukums un vārds',
+          'mk.locationLabel': 'Objekta pilsēta / adrese',
+          'mk.locationPlaceholder': 'Piem., Rīga',
+          'mk.noteLabel': 'Projekta piezīme (neobligāti)',
+          'mk.notePlaceholder': 'Piem., piekļuves līmeņi, plānotais termiņš, ugunsdrošības prasības',
+          'sheet.title': 'Sagatavotais pieprasījums',
+          'sheet.note': 'Cena un izpildes laiks tiek precizēti tieši ar speciālistu pēc situācijas un durvju tipa izvērtēšanas.',
+          'action.call': 'Zvanīt +371 26445215',
+          'action.wa': 'WhatsApp',
+          'action.email': 'E-pasts',
+          'action.copy': 'Kopēt aprakstu',
+          'copied': 'Apraksts nokopēts starpliktuvē.',
+          'copyFail': 'Neizdevās nokopēt automātiski — iezīmējiet tekstu augstāk.',
+          'catalog.eyebrow': '02 / Produktu katalogs',
+          'catalog.title': '12 drošības furnitūras kategorijas',
+          'catalog.desc': 'Spiediet uz jebkuras kategorijas, lai tā automātiski tiktu izvēlēta pieprasījuma veidlapā.',
+          'catalog.pick': 'Pieprasīt →',
+          'services.eyebrow': '03 / Pakalpojumi',
+          'services.title': 'Serviss darbnīcā un izbraukumā',
+          'services.desc': 'No ikdienas atslēgu kopēšanas līdz vienotās atslēgas (Master Key) plānam un diennakts SOS palīdzībai.',
+          'srv1.title': 'SOS slēdzeņu serviss un durvju atvēršana',
+          'srv1.desc': 'Diennakts palīdzība aizslēgtu durvju, bojātu slēdzeņu un pazaudētu atslēgu gadījumā. Tiešais izsaukums: +371 26445215.',
+          'srv1.cta': 'SOS pieteikums',
+          'srv2.title': 'Atslēgu kopēšana',
+          'srv2.desc': 'Ikdienas un augstas drošības atslēgu kopēšana ar Silca iekārtām veikalā Emīlijas Benjamiņas ielā 21 (Pr.–Pk. 09:00–18:00).',
+          'srv2.cta': 'Pieprasīt',
+          'srv3.title': 'Master Key sistēmas',
+          'srv3.desc': 'Vienotā atslēga objektiem — pārdomāta piekļuves hierarhija birojiem, daudzdzīvokļu mājām un noliktavām.',
+          'srv3.cta': 'Objekta pieprasījums',
+          'srv4.title': 'Vairumtirdzniecība',
+          'srv4.desc': 'Furnitūras, cilindru un slēdzeņu piegāde uzņēmumiem, būvniekiem, apsaimniekotājiem un meistariem.',
+          'srv4.cta': 'B2B pieprasījums',
+          'srv5.title': 'Ražošana',
+          'srv5.desc': 'Nestandarta drošības mezglu un individuālu pasūtījumu izgatavošana pēc objekta prasībām.',
+          'srv5.cta': 'Rakstīt uz biroju',
+          'srv6.title': 'Asināšana',
+          'srv6.desc': 'Instrumentu un asmeņu asināšana darbnīcā Emīlijas Benjamiņas ielā 21 darba dienās.',
+          'srv6.cta': 'Skatīt darba laiku',
+          'footer.reg': 'sledzenes.lv · Reģ. nr. LV40003161239',
+          'footer.sosCta': 'Atvērt SOS 24/7 pieteikumu',
+          'addr.store.label': 'Veikals un darbnīca',
+          'addr.store.hours': 'Pr.–Pk. 09:00–18:00\nS.–Sv. slēgts',
+          'addr.legal.label': 'Juridiskā adrese un noliktava',
+          'addr.legal.note': 'SIA "SOLO-F" · LV40003161239\nB2B un noliktavas jautājumiem',
+          'addr.mapLink': 'Kartē →',
+          'footer.bottomRight': 'Slēdzenes · Durvis · Seifi · SOS 24/7',
+          notSpecified: 'Nav norādīts'
+        },
+        en: {
+          pageTitle: 'SOLO-F / sledzenes.lv — Locks · Doors · Safes · SOS 24/7',
+          'demo.text': 'Concept preview for SIA "SOLO-F" / sledzenes.lv — verified contacts and product structure.',
+          'demo.meta': 'LV40003161239 · Riga',
+          'nav.dispatch': 'Request',
+          'nav.catalog': 'Catalog',
+          'nav.services': 'Services',
+          'nav.contacts': 'Contacts',
+          'nav.sos': 'SOS 24/7',
+          'hero.kicker': 'Riga · Emīlijas Benjamiņas iela 21 · LV40003161239',
+          'hero.title': 'Locks. Doors. Safes. SOS 24/7.',
+          'hero.lead': '25+ years in Latvia’s security hardware market. Supply, key duplication, Master Key systems, and 24/7 emergency door opening in Riga.',
+          'hero.ctaSos': 'SOS 24/7 dispatch',
+          'hero.ctaHardware': 'Request a lock or cylinder',
+          'hero.dialLabel': 'Direct phone & WhatsApp:',
+          'hero.plateRight': 'Protected key duplication',
+          'fact1.primary': '25+ years',
+          'fact1.secondary': 'Operating in Latvia’s security hardware market',
+          'fact2.primary': 'Emīlijas Benjamiņas iela 21',
+          'fact2.secondary': 'Showroom · Mon–Fri 09:00–18:00 · Sat–Sun closed',
+          'fact3.secondary': 'Leading manufacturers, wholesale and service',
+          'brands.label': 'Partner brands',
+          'dispatch.eyebrow': '01 / Dispatch & Service Request',
+          'dispatch.title': 'Lock, cylinder or SOS brief',
+          'dispatch.desc': 'Select your situation and fill in the key details. Send the structured brief straight by phone, WhatsApp, or email with zero back-and-forth.',
+          'tab.sos.code': 'Urgent · 24/7',
+          'tab.sos.label': 'SOS door opening',
+          'tab.hardware.code': 'Hardware · Catalog',
+          'tab.hardware.label': 'Lock or cylinder change',
+          'tab.mk.code': 'B2B · Sites',
+          'tab.mk.label': 'Master Key / project',
+          'sos.doorLabel': 'Door or object type',
+          'sos.issueLabel': 'What happened',
+          'sos.locationLabel': 'District / address',
+          'sos.locationPlaceholder': 'E.g., Center, Purvciems, Āgenskalns',
+          'sos.contactLabel': 'Contact name or phone (optional)',
+          'sos.contactPlaceholder': 'Name / callback number',
+          'sos.noteLabel': 'Additional details (optional)',
+          'sos.notePlaceholder': 'E.g., secondary deadlock, key inside, lock brand',
+          'hw.categoryLabel': 'Catalog category',
+          'hw.doorLabel': 'Door type',
+          'hw.brandLabel': 'Preferred brand',
+          'hw.reasonLabel': 'Request type',
+          'hw.qtyLabel': 'Quantity (pcs)',
+          'hw.noteLabel': 'Dimensions or note (optional)',
+          'hw.notePlaceholder': 'E.g., cylinder size, door thickness, PZ spacing, pickup or replacement',
+          'mk.objectLabel': 'Site type',
+          'mk.doorsLabel': 'Estimated door count',
+          'mk.scopeLabel': 'Required scope',
+          'mk.companyLabel': 'Company / contact (optional)',
+          'mk.companyPlaceholder': 'Company name and contact',
+          'mk.locationLabel': 'City / site address',
+          'mk.locationPlaceholder': 'E.g., Riga',
+          'mk.noteLabel': 'Project note (optional)',
+          'mk.notePlaceholder': 'E.g., access hierarchy, target schedule, fire-rating needs',
+          'sheet.title': 'Prepared dispatch brief',
+          'sheet.note': 'Pricing and scheduling are confirmed directly with our specialist after reviewing the door and situation.',
+          'action.call': 'Call +371 26445215',
+          'action.wa': 'WhatsApp',
+          'action.email': 'Email',
+          'action.copy': 'Copy brief',
+          'copied': 'Brief copied to clipboard.',
+          'copyFail': 'Automatic copy unavailable — please select the text above.',
+          'catalog.eyebrow': '02 / Product catalog',
+          'catalog.title': '12 security hardware categories',
+          'catalog.desc': 'Click any category to pre-select it directly inside the request builder above.',
+          'catalog.pick': 'Select →',
+          'services.eyebrow': '03 / Services',
+          'services.title': 'Workshop & on-site service',
+          'services.desc': 'From everyday key duplication to Master Key access plans and 24/7 SOS locksmith assistance.',
+          'srv1.title': 'SOS locksmith service & door opening',
+          'srv1.desc': '24/7 assistance for locked doors, jammed mechanisms, and lost keys. Direct dispatch line: +371 26445215.',
+          'srv1.cta': 'SOS request',
+          'srv2.title': 'Key duplication',
+          'srv2.desc': 'Standard and protected high-security key cutting on Silca equipment at Emīlijas Benjamiņas iela 21 (Mon–Fri 09:00–18:00).',
+          'srv2.cta': 'Request',
+          'srv3.title': 'Master Key systems',
+          'srv3.desc': 'Single-key access plans tailored for offices, apartment buildings, and warehouse facilities.',
+          'srv3.cta': 'Project brief',
+          'srv4.title': 'Wholesale supply',
+          'srv4.desc': 'Hardware, cylinders, and locks supplied to businesses, builders, property managers, and installers.',
+          'srv4.cta': 'B2B inquiry',
+          'srv5.title': 'Manufacturing',
+          'srv5.desc': 'Custom security components and tailored fabrication according to site requirements.',
+          'srv5.cta': 'Email office',
+          'srv6.title': 'Sharpening',
+          'srv6.desc': 'Tool and blade sharpening at the Emīlijas Benjamiņas iela 21 workshop on weekdays.',
+          'srv6.cta': 'View hours',
+          'footer.reg': 'sledzenes.lv · Reg. No. LV40003161239',
+          'footer.sosCta': 'Open SOS 24/7 brief',
+          'addr.store.label': 'Showroom & workshop',
+          'addr.store.hours': 'Mon–Fri 09:00–18:00\nSat–Sun closed',
+          'addr.legal.label': 'Legal address & warehouse',
+          'addr.legal.note': 'SIA "SOLO-F" · LV40003161239\nFor B2B & warehouse inquiries',
+          'addr.mapLink': 'Open map →',
+          'footer.bottomRight': 'Locks · Doors · Safes · SOS 24/7',
+          notSpecified: 'Not specified'
+        }
+      };
+
+      var CATEGORIES = [
+        { id: 'scandinavian', lv: 'Skandināvu slēdzenes (ASSA ABLOY)', en: 'Scandinavian locks (ASSA ABLOY)', descLv: 'Skandināvu standarta slēdzenes dzīvokļu, biroju un ārdurvīm.', descEn: 'Scandinavian-standard mortise locks for residential, office, and entry doors.' },
+        { id: 'euro_pz', lv: 'Eirocilindra slēdzenes (PZ)', en: 'Euro cylinder locks (PZ)', descLv: 'Iegriežamās un virsū liekamās slēdzenes ar DIN/PZ profila cilindru.', descEn: 'Mortise and surface-mounted locks accepting Euro-profile (PZ) cylinders.' },
+        { id: 'multipoint_pvc', lv: 'Daudzpunktu un trīspunktu PVC durvju slēdzenes', en: 'Multipoint & 3-point PVC door locks', descLv: 'Sloksnes slēdzenes PVC, koka un alumīnija ieejas durvīm (KFV u.c.).', descEn: 'Multipoint locking strips for PVC, timber, and aluminum entrance doors (KFV, etc.).' },
+        { id: 'fire_panic', lv: 'Ugunsdrošo un evakuācijas durvju aprīkojums (antipanika)', en: 'Fire & evacuation door hardware (panic exit)', descLv: 'Antipanikas stieņi, slēdzenes un furnitūra evakuācijas izejām.', descEn: 'Panic bars, exit locks, and certified hardware for evacuation routes.' },
+        { id: 'electronic', lv: 'Elektroniskās un koda slēdzenes', en: 'Electronic & code locks', descLv: 'Koda rokturi, elektroniskās piekļuves slēdzenes birojiem un apartamentiem.', descEn: 'Keypad handles and electronic access locks for offices and apartments.' },
+        { id: 'magnetic', lv: 'Magnētiskās un starpistabu slēdzenes', en: 'Magnetic & interior door locks', descLv: 'Klusa aizvēršanās iekšdurvīm un biroju starpistabām.', descEn: 'Quiet-latching magnetic locks for interior rooms and office doors.' },
+        { id: 'cylinders', lv: 'Cilindri ar kopēšanas aizsardzību', en: 'Copy-protected security cylinders', descLv: 'Augstas drošības cilindri ar individuālo karti (Mottura, ASSA ABLOY, TESA).', descEn: 'High-security cylinders with owner key cards (Mottura, ASSA ABLOY, TESA).' },
+        { id: 'safes', lv: 'Seifi', en: 'Safes', descLv: 'Seifi dokumentiem, vērtslietām un drošai glabāšanai mājās vai birojā.', descEn: 'Safes for documents, valuables, and secure home or office storage.' },
+        { id: 'closers_hinges', lv: 'Durvju aizvērēji un eņģes', en: 'Door closers & hinges', descLv: 'Hidrauliskie aizvērēji un pastiprinātās eņģes intensīvas noslodzes durvīm.', descEn: 'Hydraulic closers and heavy-duty hinges for high-traffic doors.' },
+        { id: 'handles', lv: 'Rokturi un furnitūra', en: 'Handles & architectural hardware', descLv: 'Durvju rokturi, rozetes, aizsarguzlikas un montāžas piederumi.', descEn: 'Lever handles, escutcheons, security roses, and fitting accessories.' },
+        { id: 'gates_access', lv: 'Vārtu automātika un piekļuves sistēmas', en: 'Gate automation & access systems', descLv: 'Risinājumi vārtiem, pagalmam un kontrolējamai objektu piekļuvei.', descEn: 'Automation and access control hardware for gates and perimeter entries.' },
+        { id: 'auto_keys', lv: 'Auto atslēgas', en: 'Automotive keys', descLv: 'Automašīnu atslēgu izgatavošana, korpusi un kopēšanas risinājumi.', descEn: 'Vehicle key cutting, shells, and replacement key solutions.' }
+      ];
+
+      var SOS_DOORS = [
+        { id: 'metal', lv: 'Metāla durvis', en: 'Metal door' },
+        { id: 'wood', lv: 'Koka durvis', en: 'Wooden door' },
+        { id: 'pvc', lv: 'PVC durvis', en: 'PVC door' },
+        { id: 'alu', lv: 'Alumīnija durvis', en: 'Aluminum door' },
+        { id: 'safe', lv: 'Seifs', en: 'Safe' },
+        { id: 'auto', lv: 'Auto', en: 'Vehicle' }
+      ];
+
+      var SOS_ISSUES = [
+        { id: 'locked_in', lv: 'Aizslēgta atslēga iekšpusē', en: 'Key locked inside' },
+        { id: 'broken_cyl', lv: 'Salūzis cilindrs / iesprūdusi atslēga', en: 'Broken cylinder / jammed key' },
+        { id: 'lost', lv: 'Pazaudētas atslēgas', en: 'Lost keys' },
+        { id: 'fault', lv: 'Slēdzene neatveras / bojāta', en: 'Lock stuck / damaged' }
+      ];
+
+      var HW_DOORS = [
+        { id: 'metal', lv: 'Metāla durvis', en: 'Metal door' },
+        { id: 'wood', lv: 'Koka durvis', en: 'Wooden door' },
+        { id: 'pvc', lv: 'PVC durvis', en: 'PVC door' },
+        { id: 'alu', lv: 'Alumīnija durvis', en: 'Aluminum door' },
+        { id: 'fire', lv: 'Ugunsdrošās / evakuācijas', en: 'Fire / evacuation door' },
+        { id: 'interior', lv: 'Starpistabu durvis', en: 'Interior door' },
+        { id: 'safe_gate', lv: 'Seifs / vārti / auto', en: 'Safe / gate / auto' }
+      ];
+
+      var HW_BRANDS = [
+        { id: 'any', lv: 'Nav preferences (ieteikt)', en: 'No preference (advise)' },
+        { id: 'assa', lv: 'ASSA ABLOY', en: 'ASSA ABLOY' },
+        { id: 'mottura', lv: 'Mottura', en: 'Mottura' },
+        { id: 'tesa', lv: 'TESA', en: 'TESA' },
+        { id: 'kfv', lv: 'KFV', en: 'KFV' },
+        { id: 'bmh', lv: 'BMH', en: 'BMH' },
+        { id: 'silca', lv: 'Silca', en: 'Silca' }
+      ];
+
+      var HW_REASONS = [
+        { id: 'replace', lv: 'Nomaiņa pēc bojājuma', en: 'Replacement after fault' },
+        { id: 'lost', lv: 'Pazaudētas atslēgas', en: 'Lost keys' },
+        { id: 'upgrade', lv: 'Drošības uzlabošana (pret kopēšanu)', en: 'Security upgrade (copy-protected)' },
+        { id: 'new_install', lv: 'Jauna uzstādīšana', en: 'New installation' },
+        { id: 'copy', lv: 'Atslēgu kopēšana ar karti', en: 'Protected key duplication' }
+      ];
+
+      var MK_OBJECTS = [
+        { id: 'office', lv: 'Birojs / komerctelpas', en: 'Office / commercial premises' },
+        { id: 'apartment', lv: 'Daudzdzīvokļu māja', en: 'Apartment building' },
+        { id: 'warehouse', lv: 'Noliktava / ražotne', en: 'Warehouse / industrial site' },
+        { id: 'hotel', lv: 'Viesnīca / apartamenti', en: 'Hotel / serviced apartments' },
+        { id: 'wholesale', lv: 'Vairumtirdzniecības pasūtījums', en: 'Wholesale order' }
+      ];
+
+      var MK_DOOR_COUNTS = [
+        { id: '2-5', lv: '2–5 durvis', en: '2–5 doors' },
+        { id: '6-15', lv: '6–15 durvis', en: '6–15 doors' },
+        { id: '16-50', lv: '16–50 durvis', en: '16–50 doors' },
+        { id: '50+', lv: '50+ durvis', en: '50+ doors' }
+      ];
+
+      var MK_SCOPES = [
+        { id: 'mk_plan', lv: 'Master Key (vienotās atslēgas) plāns', en: 'Master Key access plan' },
+        { id: 'panic', lv: 'Ugunsdrošo / antipanikas furnitūra', en: 'Fire-rated / panic exit hardware' },
+        { id: 'electronic', lv: 'Elektroniskā / koda piekļuve', en: 'Electronic / code access' },
+        { id: 'closers', lv: 'Durvju aizvērēji un eņģes', en: 'Door closers & hinges' },
+        { id: 'production', lv: 'Ražošana / individuāls pasūtījums', en: 'Custom manufacturing' }
+      ];
+
+      var state = {
+        lang: 'lv',
+        tab: 'sos',
+        sosDoor: 'metal',
+        sosIssue: 'locked_in',
+        hwCategory: 'cylinders',
+        hwDoor: 'metal',
+        hwBrand: 'any',
+        hwReason: 'upgrade',
+        hwQty: 1,
+        mkObject: 'office',
+        mkDoors: '6-15',
+        mkScope: { mk_plan: true, panic: false, electronic: false, closers: false, production: false }
+      };
+
+      var el = {
+        langButtons: document.querySelectorAll('.lang-btn'),
+        menuToggle: document.getElementById('menu-toggle'),
+        mobileNav: document.getElementById('mobile-nav'),
+        tabs: document.querySelectorAll('.dispatch-tab'),
+        panels: {
+          sos: document.getElementById('panel-sos'),
+          hardware: document.getElementById('panel-hardware'),
+          masterkey: document.getElementById('panel-masterkey')
+        },
+        sosDoorChips: document.getElementById('sos-door-chips'),
+        sosIssueChips: document.getElementById('sos-issue-chips'),
+        sosLocation: document.getElementById('sos-location'),
+        sosContact: document.getElementById('sos-contact'),
+        sosNote: document.getElementById('sos-note'),
+        hwCategory: document.getElementById('hw-category'),
+        hwDoor: document.getElementById('hw-door'),
+        hwBrand: document.getElementById('hw-brand'),
+        hwReason: document.getElementById('hw-reason'),
+        hwQty: document.getElementById('hw-qty'),
+        qtyMinus: document.getElementById('qty-minus'),
+        qtyPlus: document.getElementById('qty-plus'),
+        hwNote: document.getElementById('hw-note'),
+        mkObject: document.getElementById('mk-object'),
+        mkDoors: document.getElementById('mk-doors'),
+        mkScopeList: document.getElementById('mk-scope-list'),
+        mkCompany: document.getElementById('mk-company'),
+        mkLocation: document.getElementById('mk-location'),
+        mkNote: document.getElementById('mk-note'),
+        sheetCode: document.getElementById('sheet-code'),
+        output: document.getElementById('dispatch-output'),
+        actionCall: document.getElementById('action-call'),
+        actionWa: document.getElementById('action-wa'),
+        actionEmail: document.getElementById('action-email'),
+        actionCopy: document.getElementById('action-copy'),
+        copyFeedback: document.getElementById('copy-feedback')
+      };
+
+      function byId(list, id) {
+        for (var i = 0; i < list.length; i++) {
+          if (list[i].id === id) return list[i];
+        }
+        return list[0];
+      }
+
+      function clearChildren(node) {
+        while (node.firstChild) {
+          node.removeChild(node.firstChild);
+        }
+      }
+
+      function populateSelect(selectNode, items, selectedId) {
+        clearChildren(selectNode);
+        for (var i = 0; i < items.length; i++) {
+          var opt = document.createElement('option');
+          opt.value = items[i].id;
+          opt.textContent = items[i][state.lang];
+          if (items[i].id === selectedId) {
+            opt.selected = true;
+          }
+          selectNode.appendChild(opt);
+        }
+      }
+
+      function renderChipGroup(container, items, activeId, isSos, onSelect) {
+        clearChildren(container);
+        for (var i = 0; i < items.length; i++) {
+          (function (item) {
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'option-chip' + (isSos ? ' option-chip--sos' : '') + (item.id === activeId ? ' is-selected' : '');
+            btn.setAttribute('aria-pressed', item.id === activeId ? 'true' : 'false');
+            btn.textContent = item[state.lang];
+            btn.addEventListener('click', function () {
+              onSelect(item.id);
+            });
+            container.appendChild(btn);
+          })(items[i]);
+        }
+      }
+
+      function renderScopeCheckboxes() {
+        clearChildren(el.mkScopeList);
+        for (var i = 0; i < MK_SCOPES.length; i++) {
+          (function (item) {
+            var label = document.createElement('label');
+            label.className = 'check-item';
+            var input = document.createElement('input');
+            input.type = 'checkbox';
+            input.checked = Boolean(state.mkScope[item.id]);
+            input.addEventListener('change', function () {
+              state.mkScope[item.id] = input.checked;
+              updateSummary();
+            });
+            var span = document.createElement('span');
+            span.textContent = item[state.lang];
+            label.appendChild(input);
+            label.appendChild(span);
+            el.mkScopeList.appendChild(label);
+          })(MK_SCOPES[i]);
+        }
+      }
+
+      function renderDynamicControls() {
+        renderChipGroup(el.sosDoorChips, SOS_DOORS, state.sosDoor, true, function (id) {
+          state.sosDoor = id;
+          renderDynamicControls();
+          updateSummary();
+        });
+        renderChipGroup(el.sosIssueChips, SOS_ISSUES, state.sosIssue, true, function (id) {
+          state.sosIssue = id;
+          renderDynamicControls();
+          updateSummary();
+        });
+        populateSelect(el.hwCategory, CATEGORIES, state.hwCategory);
+        populateSelect(el.hwDoor, HW_DOORS, state.hwDoor);
+        populateSelect(el.hwBrand, HW_BRANDS, state.hwBrand);
+        populateSelect(el.hwReason, HW_REASONS, state.hwReason);
+        populateSelect(el.mkObject, MK_OBJECTS, state.mkObject);
+        populateSelect(el.mkDoors, MK_DOOR_COUNTS, state.mkDoors);
+        renderScopeCheckboxes();
+      }
+
+      function applyLanguage(lang) {
+        state.lang = lang;
+        document.documentElement.lang = lang;
+        var dict = UI[lang];
+        document.title = dict.pageTitle;
+
+        for (var i = 0; i < el.langButtons.length; i++) {
+          var b = el.langButtons[i];
+          b.setAttribute('aria-pressed', b.getAttribute('data-lang') === lang ? 'true' : 'false');
+        }
+
+        var textNodes = document.querySelectorAll('[data-i18n]');
+        for (var j = 0; j < textNodes.length; j++) {
+          var key = textNodes[j].getAttribute('data-i18n');
+          if (dict[key] !== undefined) {
+            if (dict[key].indexOf('\n') !== -1) {
+              var parts = dict[key].split('\n');
+              clearChildren(textNodes[j]);
+              for (var p = 0; p < parts.length; p++) {
+                if (p > 0) {
+                  textNodes[j].appendChild(document.createElement('br'));
+                }
+                textNodes[j].appendChild(document.createTextNode(parts[p]));
+              }
+            } else {
+              textNodes[j].textContent = dict[key];
+            }
+          }
+        }
+
+        var placeholderNodes = document.querySelectorAll('[data-i18n-placeholder]');
+        for (var k = 0; k < placeholderNodes.length; k++) {
+          var pKey = placeholderNodes[k].getAttribute('data-i18n-placeholder');
+          if (dict[pKey] !== undefined) {
+            placeholderNodes[k].setAttribute('placeholder', dict[pKey]);
+          }
+        }
+
+        for (var c = 0; c < CATEGORIES.length; c++) {
+          var cat = CATEGORIES[c];
+          var titleEl = document.querySelector('[data-cat-title="' + cat.id + '"]');
+          var descEl = document.querySelector('[data-cat-desc="' + cat.id + '"]');
+          if (titleEl) titleEl.textContent = cat[lang];
+          if (descEl) descEl.textContent = lang === 'lv' ? cat.descLv : cat.descEn;
+        }
+
+        var altText = lang === 'lv'
+          ? 'Mottura Champions C48, PRO un C28 Plus augstas drošības cilindri ar aizsargātām atslēgu kartēm'
+          : 'Mottura Champions C48, PRO and C28 Plus high-security cylinders with protected key cards';
+        var heroImg = document.querySelector('.hero-plate__media img');
+        if (heroImg) heroImg.setAttribute('alt', altText);
+
+        el.copyFeedback.textContent = '';
+        renderDynamicControls();
+        updateSummary();
+      }
+
+      function buildBrief() {
+        var isLv = state.lang === 'lv';
+        var fallback = UI[state.lang].notSpecified;
+        var lines = [];
+        var subject = '';
+
+        if (state.tab === 'sos') {
+          var door = byId(SOS_DOORS, state.sosDoor)[state.lang];
+          var issue = byId(SOS_ISSUES, state.sosIssue)[state.lang];
+          var loc = el.sosLocation.value.trim() || fallback;
+          var contact = el.sosContact.value.trim();
+          var note = el.sosNote.value.trim();
+
+          subject = isLv ? 'SOS 24/7 izsaukums — ' + door : 'SOS 24/7 dispatch — ' + door;
+          lines.push(isLv ? 'SOLO-F / SOS 24/7 PIEPRASĪJUMS' : 'SOLO-F / SOS 24/7 DISPATCH BRIEF');
+          lines.push('--------------------------------');
+          lines.push((isLv ? 'Tips: ' : 'Door / object: ') + door);
+          lines.push((isLv ? 'Situācija: ' : 'Situation: ') + issue);
+          lines.push((isLv ? 'Atrašanās vieta: ' : 'Location: ') + loc);
+          if (contact) lines.push((isLv ? 'Kontakts: ' : 'Contact: ') + contact);
+          if (note) lines.push((isLv ? 'Piezīme: ' : 'Note: ') + note);
+          lines.push('');
+          lines.push((isLv ? 'Tiešais tālrunis: ' : 'Direct line: ') + PHONE_DISPLAY);
+        } else if (state.tab === 'hardware') {
+          var cat = byId(CATEGORIES, state.hwCategory)[state.lang];
+          var hDoor = byId(HW_DOORS, state.hwDoor)[state.lang];
+          var brand = byId(HW_BRANDS, state.hwBrand)[state.lang];
+          var reason = byId(HW_REASONS, state.hwReason)[state.lang];
+          var qty = Math.max(1, Math.min(500, parseInt(el.hwQty.value, 10) || 1));
+          var hNote = el.hwNote.value.trim();
+
+          subject = (isLv ? 'Slēdzenes / cilindra pieprasījums — ' : 'Hardware inquiry — ') + cat;
+          lines.push(isLv ? 'SOLO-F / FURNITŪRAS PIEPRASĪJUMS' : 'SOLO-F / HARDWARE INQUIRY');
+          lines.push('--------------------------------');
+          lines.push((isLv ? 'Kategorija: ' : 'Category: ') + cat);
+          lines.push((isLv ? 'Durvju tips: ' : 'Door type: ') + hDoor);
+          lines.push((isLv ? 'Uzdevums: ' : 'Task: ') + reason);
+          lines.push((isLv ? 'Zīmols: ' : 'Brand: ') + brand);
+          lines.push((isLv ? 'Daudzums: ' : 'Quantity: ') + qty + (isLv ? ' gab.' : ' pcs'));
+          if (hNote) lines.push((isLv ? 'Izmēri / piezīme: ' : 'Dimensions / note: ') + hNote);
+          lines.push('');
+          lines.push(isLv ? 'Lūgums precizēt pieejamību un cenu.' : 'Please confirm availability and pricing.');
+        } else {
+          var obj = byId(MK_OBJECTS, state.mkObject)[state.lang];
+          var count = byId(MK_DOOR_COUNTS, state.mkDoors)[state.lang];
+          var selectedScopes = [];
+          for (var i = 0; i < MK_SCOPES.length; i++) {
+            if (state.mkScope[MK_SCOPES[i].id]) {
+              selectedScopes.push(MK_SCOPES[i][state.lang]);
+            }
+          }
+          var company = el.mkCompany.value.trim();
+          var mLoc = el.mkLocation.value.trim() || fallback;
+          var mNote = el.mkNote.value.trim();
+
+          subject = (isLv ? 'Master Key / B2B objekts — ' : 'Master Key / B2B project — ') + obj;
+          lines.push(isLv ? 'SOLO-F / MASTER KEY & B2B PIEPRASĪJUMS' : 'SOLO-F / MASTER KEY & B2B BRIEF');
+          lines.push('--------------------------------------');
+          lines.push((isLv ? 'Objekts: ' : 'Site type: ') + obj);
+          lines.push((isLv ? 'Durvju skaits: ' : 'Door count: ') + count);
+          lines.push((isLv ? 'Adrese / pilsēta: ' : 'Location: ') + mLoc);
+          lines.push((isLv ? 'Risinājumi: ' : 'Scope: ') + (selectedScopes.length ? selectedScopes.join('; ') : fallback));
+          if (company) lines.push((isLv ? 'Uzņēmums / kontakts: ' : 'Company / contact: ') + company);
+          if (mNote) lines.push((isLv ? 'Piezīme: ' : 'Note: ') + mNote);
+          lines.push('');
+          lines.push(isLv ? 'Lūgums sazināties par risinājumu un piedāvājumu.' : 'Please contact us regarding specification and quote.');
+        }
+
+        return { subject: subject, body: lines.join('\n') };
+      }
+
+      function updateSummary() {
+        var brief = buildBrief();
+        el.output.textContent = brief.body;
+
+        el.sheetCode.classList.remove('is-sos', 'is-hardware');
+        el.actionCall.classList.remove('btn-sos', 'btn-iron');
+        if (state.tab === 'sos') {
+          el.sheetCode.textContent = 'SOS-24';
+          el.sheetCode.classList.add('is-sos');
+          el.actionCall.classList.add('btn-sos');
+        } else if (state.tab === 'hardware') {
+          el.sheetCode.textContent = 'HW-SPEC';
+          el.sheetCode.classList.add('is-hardware');
+          el.actionCall.classList.add('btn-iron');
+        } else {
+          el.sheetCode.textContent = 'MK-B2B';
+          el.actionCall.classList.add('btn-iron');
+        }
+
+        el.actionCall.setAttribute('href', 'tel:' + PHONE_RAW);
+        el.actionWa.setAttribute('href', 'https://wa.me/' + PHONE_WA + '?text=' + encodeURIComponent(brief.body));
+        el.actionEmail.setAttribute(
+          'href',
+          'mailto:' + EMAIL_DIRECT + '?subject=' + encodeURIComponent(brief.subject) + '&body=' + encodeURIComponent(brief.body)
+        );
+      }
+
+      function setActiveTab(tabId) {
+        if (!el.panels[tabId]) return;
+        state.tab = tabId;
+        for (var i = 0; i < el.tabs.length; i++) {
+          var t = el.tabs[i];
+          var active = t.getAttribute('data-tab') === tabId;
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+        }
+        var keys = ['sos', 'hardware', 'masterkey'];
+        for (var k = 0; k < keys.length; k++) {
+          var panel = el.panels[keys[k]];
+          if (keys[k] === tabId) {
+            panel.classList.add('is-active');
+          } else {
+            panel.classList.remove('is-active');
+          }
+        }
+        el.copyFeedback.textContent = '';
+        updateSummary();
+      }
+
+      function jumpToDispatch(tabId) {
+        setActiveTab(tabId);
+        var section = document.getElementById('dispatch');
+        if (section) {
+          section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+
+      function highlightCategorySelect() {
+        el.hwCategory.classList.add('is-highlighted');
+        setTimeout(function () {
+          el.hwCategory.classList.remove('is-highlighted');
+        }, 1600);
+      }
+
+      function selectCategoryAndJump(catId) {
+        state.hwCategory = catId;
+        el.hwCategory.value = catId;
+        jumpToDispatch('hardware');
+        highlightCategorySelect();
+      }
+
+      function copyBrief() {
+        var text = el.output.textContent;
+        var dict = UI[state.lang];
+        function onSuccess() {
+          el.copyFeedback.textContent = dict.copied;
+          setTimeout(function () {
+            el.copyFeedback.textContent = '';
+          }, 2600);
+        }
+        function fallbackCopy() {
+          try {
+            var ta = document.createElement('textarea');
+            ta.value = text;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            var ok = document.execCommand('copy');
+            document.body.removeChild(ta);
+            el.copyFeedback.textContent = ok ? dict.copied : dict.copyFail;
+          } catch (err) {
+            el.copyFeedback.textContent = dict.copyFail;
+          }
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(onSuccess, fallbackCopy);
+        } else {
+          fallbackCopy();
+        }
+      }
+
+      // Wire language toggle
+      for (var lb = 0; lb < el.langButtons.length; lb++) {
+        el.langButtons[lb].addEventListener('click', function () {
+          applyLanguage(this.getAttribute('data-lang'));
+        });
+      }
+
+      // Wire mobile nav drawer
+      el.menuToggle.addEventListener('click', function () {
+        var open = el.mobileNav.classList.toggle('is-open');
+        el.menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+
+      var mobileLinks = document.querySelectorAll('.js-mobile-link');
+      for (var ml = 0; ml < mobileLinks.length; ml++) {
+        mobileLinks[ml].addEventListener('click', function () {
+          el.mobileNav.classList.remove('is-open');
+          el.menuToggle.setAttribute('aria-expanded', 'false');
+        });
+      }
+
+      // Wire tabs + keyboard arrow support
+      var tabOrder = ['sos', 'hardware', 'masterkey'];
+      for (var ti = 0; ti < el.tabs.length; ti++) {
+        (function (tabBtn, idx) {
+          tabBtn.addEventListener('click', function () {
+            setActiveTab(tabBtn.getAttribute('data-tab'));
+          });
+          tabBtn.addEventListener('keydown', function (ev) {
+            var nextIdx = -1;
+            if (ev.key === 'ArrowRight') nextIdx = (idx + 1) % tabOrder.length;
+            if (ev.key === 'ArrowLeft') nextIdx = (idx - 1 + tabOrder.length) % tabOrder.length;
+            if (nextIdx !== -1) {
+              ev.preventDefault();
+              setActiveTab(tabOrder[nextIdx]);
+              el.tabs[nextIdx].focus();
+            }
+          });
+        })(el.tabs[ti], ti);
+      }
+
+      // Wire jump triggers
+      var jumpTabBtns = document.querySelectorAll('.js-jump-tab');
+      for (var jt = 0; jt < jumpTabBtns.length; jt++) {
+        jumpTabBtns[jt].addEventListener('click', function (ev) {
+          ev.preventDefault();
+          el.mobileNav.classList.remove('is-open');
+          el.menuToggle.setAttribute('aria-expanded', 'false');
+          jumpToDispatch(this.getAttribute('data-target-tab'));
+        });
+      }
+
+      var jumpCatBtns = document.querySelectorAll('.js-jump-category');
+      for (var jc = 0; jc < jumpCatBtns.length; jc++) {
+        jumpCatBtns[jc].addEventListener('click', function (ev) {
+          ev.preventDefault();
+          selectCategoryAndJump(this.getAttribute('data-category'));
+        });
+      }
+
+      var jumpMkBtns = document.querySelectorAll('.js-jump-mk-object');
+      for (var jm = 0; jm < jumpMkBtns.length; jm++) {
+        jumpMkBtns[jm].addEventListener('click', function (ev) {
+          ev.preventDefault();
+          state.mkObject = this.getAttribute('data-object');
+          el.mkObject.value = state.mkObject;
+          jumpToDispatch('masterkey');
+        });
+      }
+
+      // Wire 12 catalog cards
+      var catCards = document.querySelectorAll('.js-catalog-pick');
+      for (var cc = 0; cc < catCards.length; cc++) {
+        catCards[cc].addEventListener('click', function () {
+          selectCategoryAndJump(this.getAttribute('data-category'));
+        });
+      }
+
+      // Wire inputs
+      el.sosLocation.addEventListener('input', updateSummary);
+      el.sosContact.addEventListener('input', updateSummary);
+      el.sosNote.addEventListener('input', updateSummary);
+
+      el.hwCategory.addEventListener('change', function () {
+        state.hwCategory = this.value;
+        updateSummary();
+      });
+      el.hwDoor.addEventListener('change', function () {
+        state.hwDoor = this.value;
+        updateSummary();
+      });
+      el.hwBrand.addEventListener('change', function () {
+        state.hwBrand = this.value;
+        updateSummary();
+      });
+      el.hwReason.addEventListener('change', function () {
+        state.hwReason = this.value;
+        updateSummary();
+      });
+      el.hwQty.addEventListener('input', function () {
+        state.hwQty = Math.max(1, Math.min(500, parseInt(this.value, 10) || 1));
+        updateSummary();
+      });
+      el.qtyMinus.addEventListener('click', function () {
+        var next = Math.max(1, (parseInt(el.hwQty.value, 10) || 1) - 1);
+        el.hwQty.value = String(next);
+        state.hwQty = next;
+        updateSummary();
+      });
+      el.qtyPlus.addEventListener('click', function () {
+        var next = Math.min(500, (parseInt(el.hwQty.value, 10) || 1) + 1);
+        el.hwQty.value = String(next);
+        state.hwQty = next;
+        updateSummary();
+      });
+      el.hwNote.addEventListener('input', updateSummary);
+
+      el.mkObject.addEventListener('change', function () {
+        state.mkObject = this.value;
+        updateSummary();
+      });
+      el.mkDoors.addEventListener('change', function () {
+        state.mkDoors = this.value;
+        updateSummary();
+      });
+      el.mkCompany.addEventListener('input', updateSummary);
+      el.mkLocation.addEventListener('input', updateSummary);
+      el.mkNote.addEventListener('input', updateSummary);
+
+      el.actionCopy.addEventListener('click', copyBrief);
+
+      // Initial render
+      applyLanguage('lv');
+    })();
+  </script>
+</body>
+</html>

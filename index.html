@@ -23,7 +23,7 @@
     .lang-btn.active { background:var(--ink); color:var(--paper); }
     h1 { font-family:'Instrument Serif',serif; font-weight:400; font-size:clamp(42px,6vw,68px); line-height:1.02; margin:28px 0 12px; letter-spacing:-0.015em; }
     h1 em { font-style:italic; }
-    .lead { color:var(--muted); max-width:620px; font-size:15px; line-height:1.58; margin:0 0 38px; }
+    .lead { color:var(--muted); max-width:640px; font-size:15px; line-height:1.58; margin:0 0 38px; }
     .batch-label { font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin:34px 0 10px; }
     .list { border-top:1px solid var(--ink); }
     a.row { display:grid; grid-template-columns:56px 1.15fr 1.65fr 130px; gap:18px; align-items:baseline; padding:22px 0; border-bottom:1px solid var(--rule); text-decoration:none; color:inherit; transition:background .15s, padding-left .15s; }
@@ -43,17 +43,39 @@
     <div class="meta">
       <span data-i18n="meta_left">Rīgas demo arhīvs</span>
       <div class="meta-right">
-        <span data-i18n="meta_right">6 pielāgoti koncepti · LV / EN</span>
+        <span data-i18n="meta_right">9 pielāgoti koncepti · LV / EN</span>
         <div class="lang-toggle" role="group" aria-label="Language">
           <button type="button" class="lang-btn active" data-lang="lv">LV</button>
           <button type="button" class="lang-btn" data-lang="en">EN</button>
         </div>
       </div>
     </div>
-    <h1 data-i18n-html="h1">Seši vietējie uzņēmumi, <em>seši atšķirīgi risinājumi.</em></h1>
+    <h1 data-i18n-html="h1">Deviņi vietējie uzņēmumi, <em>deviņi atšķirīgi risinājumi.</em></h1>
     <p class="lead" data-i18n="lead">Ātri, droši un mobilajām ierīcēm pielāgoti mājaslapu uzlabojuma paraugi ar uzņēmumu īstajām fotogrāfijām, pārbaudītiem pakalpojumu datiem un praktiskiem pieprasījumu kalkulatoriem.</p>
 
-    <div class="batch-label" data-i18n="b2">2. sērija — jauni koncepti</div>
+    <div class="batch-label" data-i18n="b3">3. sērija — jaunākie koncepti</div>
+    <div class="list">
+      <a class="row" href="./kvests/">
+        <span class="num">07</span>
+        <span class="name">KVESTS</span>
+        <span class="desc" data-i18n="d7">Grāmatvedības un juridiskais birojs Rīgas centrā (20 gadi) — oficiālo tarifu kalkulators (1–1000+ grāmatojumi) un konsultācijas pieteikums.</span>
+        <span class="go" data-i18n="open">Atvērt demo &rarr;</span>
+      </a>
+      <a class="row" href="./sledzenes/">
+        <span class="num">08</span>
+        <span class="name">SOLO-F</span>
+        <span class="desc" data-i18n="d8">Slēdzenes, durvis, seifi un SOS 24/7 serviss (sledzenes.lv) — drošības furnitūras katalogs un ātrais SOS / Master Key pieprasījums.</span>
+        <span class="go" data-i18n="open">Atvērt demo &rarr;</span>
+      </a>
+      <a class="row" href="./draivs/">
+        <span class="num">09</span>
+        <span class="name">DRAIVS</span>
+        <span class="desc" data-i18n="d9">Autoserviss un 24/7 evakuators Ķengaragā — evakuatora tarifu kalkulators (Rīga / Pierīga / km) un servisa pieraksta forma ar komandas foto.</span>
+        <span class="go" data-i18n="open">Atvērt demo &rarr;</span>
+      </a>
+    </div>
+
+    <div class="batch-label" data-i18n="b2">2. sērija — ražošana un pakalpojumi</div>
     <div class="list">
       <a class="row" href="./printmix/">
         <span class="num">04</span>
@@ -102,10 +124,11 @@
       lv: {
         title: 'Mājaslapu uzlabojumu paraugi — Rīga',
         meta_left: 'Rīgas demo arhīvs',
-        meta_right: '6 pielāgoti koncepti · LV / EN',
-        h1: 'Seši vietējie uzņēmumi, <em>seši atšķirīgi risinājumi.</em>',
+        meta_right: '9 pielāgoti koncepti · LV / EN',
+        h1: 'Deviņi vietējie uzņēmumi, <em>deviņi atšķirīgi risinājumi.</em>',
         lead: 'Ātri, droši un mobilajām ierīcēm pielāgoti mājaslapu uzlabojuma paraugi ar uzņēmumu īstajām fotogrāfijām, pārbaudītiem pakalpojumu datiem un praktiskiem pieprasījumu kalkulatoriem.',
-        b2: '2. sērija — jauni koncepti',
+        b3: '3. sērija — jaunākie koncepti',
+        b2: '2. sērija — ražošana un pakalpojumi',
         b1: '1. sērija — pamata koncepti',
         open: 'Atvērt demo \u2192',
         d1: 'Izplūdes sistēmu serviss — industriāls dizains, darba cenas tāmes kalkulators un detaļu noliktavas arhīvs.',
@@ -113,15 +136,19 @@
         d3: 'Veterinārā ambulance Imantā (kopš 1995. g.) — mierīgs dizains, ārstu komanda un vizītes izmaksu plānotājs.',
         d4: 'Digitālā, ofseta un tekstila druka (SIA PH Print) — Šveices CMYK tipogrāfijas paraugs, maketa vadlīnijas un drukas pasūtījuma specifikācija.',
         d5: 'Dūmvadu, ventilācijas un skārda ražotājs kopš 1993. g. — tehniskais katalogs, CE/DoP standarti un objekta pieprasījuma veidlapa.',
-        d6: 'SCHÜCO PVC un alumīnija logu ražotājs (25 gadi tirgū) — mierīgs arhitektūras salons un interaktīvs loga izmēru pieprasījums ar rasējumu.'
+        d6: 'SCHÜCO PVC un alumīnija logu ražotājs (25 gadi tirgū) — mierīgs arhitektūras salons un interaktīvs loga izmēru pieprasījums ar rasējumu.',
+        d7: 'Grāmatvedības un juridiskais birojs Rīgas centrā (20 gadi) — oficiālo tarifu kalkulators (1–1000+ grāmatojumi) un konsultācijas pieteikums.',
+        d8: 'Slēdzenes, durvis, seifi un SOS 24/7 serviss (sledzenes.lv) — drošības furnitūras katalogs un ātrais SOS / Master Key pieprasījums.',
+        d9: 'Autoserviss un 24/7 evakuators Ķengaragā — evakuatora tarifu kalkulators (Rīga / Pierīga / km) un servisa pieraksta forma ar komandas foto.'
       },
       en: {
         title: 'Website Upgrade Previews — Riga',
         meta_left: 'Riga demo archive',
-        meta_right: '6 bespoke concepts · LV / EN',
-        h1: 'Six local businesses, <em>six distinct directions.</em>',
+        meta_right: '9 bespoke concepts · LV / EN',
+        h1: 'Nine local businesses, <em>nine distinct directions.</em>',
         lead: 'Fast, secure, mobile-ready website redesign previews built with real company photos, verified service details, and practical inquiry builders.',
-        b2: 'Batch 2 — new concepts',
+        b3: 'Batch 3 — latest concepts',
+        b2: 'Batch 2 — manufacturing & services',
         b1: 'Batch 1 — core concepts',
         open: 'Open demo \u2192',
         d1: 'Exhaust service workshop — industrial design, labor estimate ledger, and stocked parts archive.',
@@ -129,7 +156,10 @@
         d3: 'Veterinary clinic in Imanta (since 1995) — calm editorial layout, doctors team, and visit fee planner.',
         d4: 'Digital, offset, and textile print house (SIA PH Print) — Swiss CMYK specimen layout, artwork prep guide, and quote brief builder.',
         d5: 'Chimney, ventilation, and sheet-metal manufacturer since 1993 — engineering catalog, CE/DoP standards, and project brief builder.',
-        d6: 'SCHÜCO PVC and aluminum window manufacturer (25 years in Latvia) — quiet architectural showroom and live SVG window spec builder.'
+        d6: 'SCHÜCO PVC and aluminum window manufacturer (25 years in Latvia) — quiet architectural showroom and live SVG window spec builder.',
+        d7: 'Accounting and legal office in central Riga (20 years) — official monthly fee tier calculator (1–1000+ entries) and consultation brief.',
+        d8: 'Locks, doors, safes, and 24/7 SOS service (sledzenes.lv) — security hardware catalog and fast SOS / Master Key dispatch builder.',
+        d9: 'Auto service and 24/7 tow truck in Kengarags — official tow-rate calculator (Riga / suburbs / km) and service booking brief with team photo.'
       }
     };
     function setLang(lang) {

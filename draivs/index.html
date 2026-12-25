@@ -1,0 +1,3481 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; script-src 'self' 'unsafe-inline'; base-uri 'self'; form-action 'self';">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Autoserviss DRAIVS Ķengaragā, Rīgā — vieglo auto, 4x4 un komerctransporta remonts, Beissbarth riepu serviss, 3D savirze, bremžu pārbaudes un 24/7 evakuators visā Latvijā.">
+  <title>Autoserviss DRAIVS — Ķengarags, Rīga | Remonts un 24/7 Evakuators</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2315181B'/%3E%3Crect x='4' y='4' width='6' height='24' fill='%23D99B00'/%3E%3Cpath d='M14 6h5.5c5 0 8.5 4 8.5 10s-3.5 10-8.5 10H14V6zm5 4.2v11.6h.8c2.6 0 4-2.1 4-5.8s-1.4-5.8-4-5.8H19z' fill='%23FFFFFF'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F3F4F2;
+      --surface: #FFFFFF;
+      --surface-alt: #ECEEEB;
+      --ink: #15181B;
+      --ink-secondary: #545B61;
+      --ink-muted: #60676E;
+      --line: #D2D6D2;
+      --line-strong: #9DA4A9;
+      --dark-bg: #15181B;
+      --dark-panel: #1C2024;
+      --dark-line: #2F353B;
+      --dark-ink: #F2F4F3;
+      --dark-muted: #AEB5BB;
+      --amber: #D99B00;
+      --amber-hover: #C28A00;
+      --amber-soft: #F7F0DC;
+      --amber-dark: #E8AC1A;
+      --font-display: 'Barlow', 'Arial Narrow', Arial, sans-serif;
+      --font-body: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+      --font-mono: 'IBM Plex Mono', Consolas, 'Courier New', monospace;
+      --max-w: 1240px;
+      --pad-x: 24px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--amber);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding-left: var(--pad-x);
+      padding-right: var(--pad-x);
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Demo Preview Top Strip */
+    .demo-strip {
+      background: var(--ink);
+      color: #D8DDDF;
+      border-bottom: 1px solid #2A2F35;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.04em;
+    }
+
+    .demo-strip-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px 12px;
+      min-height: 30px;
+      padding-top: 5px;
+      padding-bottom: 5px;
+    }
+
+    .demo-strip-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .demo-mark {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      background: var(--amber);
+      flex-shrink: 0;
+    }
+
+    .demo-strip-link {
+      color: var(--amber-dark);
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .demo-strip-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Sticky Main Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: 62px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .brand-icon {
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 23px;
+      letter-spacing: 0.04em;
+      line-height: 1;
+      color: var(--ink);
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      border-left: 1px solid var(--line);
+      padding-left: 8px;
+      line-height: 1;
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .nav-link {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      text-decoration: none;
+      white-space: nowrap;
+      padding: 6px 0;
+      border-bottom: 2px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--ink);
+      border-bottom-color: var(--amber);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .header-phone {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink);
+      padding: 7px 10px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      white-space: nowrap;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .header-phone:hover {
+      border-color: var(--ink);
+      background: var(--bg);
+    }
+
+    .header-phone--tow {
+      border-color: var(--ink);
+      background: var(--ink);
+      color: #FFFFFF;
+    }
+
+    .header-phone--tow:hover {
+      background: #23282D;
+      border-color: #23282D;
+    }
+
+    .tow-tag {
+      color: var(--amber-dark);
+      font-weight: 600;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      flex-shrink: 0;
+    }
+
+    .lang-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      padding: 6px 9px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .lang-btn[aria-pressed="true"] {
+      background: var(--ink);
+      color: #FFFFFF;
+    }
+
+    .lang-btn:not([aria-pressed="true"]):hover {
+      color: var(--ink);
+      background: var(--surface-alt);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 6px 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .mobile-drawer {
+      display: none;
+      border-top: 1px solid var(--line);
+      background: var(--surface);
+      padding: 14px var(--pad-x) 18px;
+    }
+
+    .mobile-drawer.open {
+      display: block;
+    }
+
+    .mobile-drawer-links {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      border-top: 1px solid var(--line);
+      border-left: 1px solid var(--line);
+      margin-bottom: 12px;
+    }
+
+    .mobile-drawer-links a {
+      display: block;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: none;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .mobile-drawer-phones {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid transparent;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-amber {
+      background: var(--amber);
+      border-color: var(--amber);
+      color: var(--ink);
+    }
+
+    .btn-amber:hover {
+      background: var(--amber-hover);
+      border-color: var(--amber-hover);
+    }
+
+    .btn-dark {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
+    }
+
+    .btn-dark:hover {
+      background: #252A2F;
+      border-color: #252A2F;
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    .btn-outline:hover {
+      background: var(--ink);
+      color: #FFFFFF;
+    }
+
+    .btn-ghost-dark {
+      background: transparent;
+      border-color: #464E56;
+      color: #F2F4F3;
+    }
+
+    .btn-ghost-dark:hover {
+      background: #23282E;
+      border-color: #6B7580;
+    }
+
+    /* Eyebrow Rule (Flat, architectural, no pill/dot) */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+    }
+
+    .eyebrow::before {
+      content: "";
+      display: inline-block;
+      width: 22px;
+      height: 2px;
+      background: var(--amber);
+      flex-shrink: 0;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.92fr);
+      gap: 44px;
+      align-items: center;
+      padding-top: 38px;
+      padding-bottom: 40px;
+    }
+
+    .hero-copy {
+      min-width: 0;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(2.4rem, 4.35vw, 3.75rem);
+      line-height: 0.98;
+      letter-spacing: -0.02em;
+      margin: 14px 0 18px;
+      color: var(--ink);
+      max-width: 14ch;
+    }
+
+    .hero-lead {
+      font-size: 16px;
+      line-height: 1.56;
+      color: var(--ink-secondary);
+      margin: 0 0 24px;
+      max-width: 52ch;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 30px;
+    }
+
+    .hero-specs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: var(--bg);
+    }
+
+    .hero-spec {
+      padding: 13px 14px;
+      border-right: 1px solid var(--line);
+      min-width: 0;
+    }
+
+    .hero-spec:last-child {
+      border-right: 0;
+    }
+
+    .hero-spec-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 5px;
+    }
+
+    .hero-spec-val {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    a.hero-spec-val:hover {
+      color: var(--amber-hover);
+    }
+
+    .hero-spec-sub {
+      display: block;
+      font-size: 11px;
+      color: var(--ink-secondary);
+      margin-top: 2px;
+    }
+
+    .hero-media {
+      min-width: 0;
+    }
+
+    .photo-frame {
+      border: 1px solid var(--line);
+      background: var(--dark-bg);
+    }
+
+    .photo-viewport {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 842 / 768;
+      overflow: hidden;
+      background: var(--dark-bg);
+    }
+
+    .photo-viewport img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+    }
+
+    .photo-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      background: var(--bg);
+      border-top: 1px solid var(--line);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-secondary);
+    }
+
+    .photo-caption strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* Section Header Pattern */
+    .section {
+      padding: 58px 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 26px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(1.75rem, 2.7vw, 2.35rem);
+      line-height: 1.05;
+      letter-spacing: -0.015em;
+      margin: 10px 0 0;
+      color: var(--ink);
+    }
+
+    .section-note {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-secondary);
+      max-width: 44ch;
+    }
+
+    /* Interactive Booking & Tow Calculator Board */
+    .booking-section {
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .board {
+      background: var(--surface);
+      border: 1px solid var(--line);
+    }
+
+    .board-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-alt);
+    }
+
+    .board-tab {
+      appearance: none;
+      border: 0;
+      border-right: 1px solid var(--line);
+      border-bottom: 3px solid transparent;
+      background: transparent;
+      padding: 16px 20px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .board-tab:last-child {
+      border-right: 0;
+    }
+
+    .board-tab:hover {
+      background: #E4E7E3;
+    }
+
+    .board-tab[aria-selected="true"] {
+      background: var(--surface);
+      border-bottom-color: var(--amber);
+    }
+
+    .board-tab-code {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .board-tab[aria-selected="true"] .board-tab-code {
+      color: var(--ink);
+    }
+
+    .board-tab-title {
+      font-family: var(--font-display);
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+
+    .board-tab-meta {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-secondary);
+    }
+
+    .board-panel {
+      display: none;
+    }
+
+    .board-panel.active {
+      display: block;
+    }
+
+    .board-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.88fr);
+    }
+
+    .board-form {
+      padding: 26px 28px;
+      border-right: 1px solid var(--line);
+      min-width: 0;
+    }
+
+    .board-output {
+      background: var(--dark-bg);
+      color: var(--dark-ink);
+      padding: 26px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      min-width: 0;
+    }
+
+    .field-block + .field-block {
+      margin-top: 22px;
+    }
+
+    .field-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+    }
+
+    .field-hint {
+      font-weight: 400;
+      text-transform: none;
+      letter-spacing: 0;
+      color: var(--ink-secondary);
+    }
+
+    /* Tow Zone Selector */
+    .zone-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0;
+      border-top: 1px solid var(--line);
+      border-left: 1px solid var(--line);
+    }
+
+    .zone-option {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 14px 14px 13px;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+      cursor: pointer;
+      min-width: 0;
+      transition: background 0.15s ease;
+    }
+
+    .zone-option:hover {
+      background: var(--bg);
+    }
+
+    .zone-option input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .zone-option.selected {
+      background: var(--amber-soft);
+      box-shadow: inset 0 3px 0 0 var(--amber);
+    }
+
+    .zone-option:has(input:focus-visible) {
+      outline: 2px solid var(--amber);
+      outline-offset: -2px;
+    }
+
+    .zone-name {
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .zone-desc {
+      font-size: 12px;
+      color: var(--ink-secondary);
+      margin-bottom: 10px;
+    }
+
+    .zone-rate {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .zone-vat-tag {
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--ink-secondary);
+    }
+
+    /* Distance Controls */
+    .distance-box {
+      padding: 16px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+    }
+
+    .distance-box.disabled {
+      opacity: 0.52;
+    }
+
+    .distance-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .distance-input-wrap {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+    }
+
+    .distance-input {
+      width: 78px;
+      border: 0;
+      padding: 7px 10px;
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 600;
+      text-align: right;
+      background: transparent;
+      color: var(--ink);
+    }
+
+    .distance-unit {
+      padding: 7px 10px 7px 4px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-secondary);
+      border-left: 1px solid var(--line);
+      background: var(--surface-alt);
+    }
+
+    .range-slider {
+      width: 100%;
+      margin: 4px 0 12px;
+      accent-color: var(--amber);
+      cursor: pointer;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .preset-btn {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      padding: 4px 9px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+    }
+
+    .preset-btn:hover:not(:disabled) {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    .preset-btn.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
+    }
+
+    .preset-btn:disabled {
+      cursor: not-allowed;
+    }
+
+    /* VAT Toggle Row */
+    .vat-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 13px 16px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      cursor: pointer;
+    }
+
+    .vat-row-text strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .vat-row-text span {
+      display: block;
+      font-size: 12px;
+      color: var(--ink-secondary);
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 44px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      position: absolute;
+      opacity: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      cursor: pointer;
+    }
+
+    .switch-track {
+      position: absolute;
+      inset: 0;
+      background: #CBD0CC;
+      border: 1px solid #9FA6A0;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .switch-thumb {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 16px;
+      height: 16px;
+      background: var(--surface);
+      border: 1px solid var(--ink);
+      transition: transform 0.15s ease;
+    }
+
+    .switch input:checked + .switch-track {
+      background: var(--amber);
+      border-color: var(--amber-hover);
+    }
+
+    .switch input:checked + .switch-track .switch-thumb {
+      transform: translateX(20px);
+    }
+
+    .switch input:focus-visible + .switch-track {
+      outline: 2px solid var(--ink);
+      outline-offset: 2px;
+    }
+
+    /* Inputs */
+    .text-input,
+    .textarea-input {
+      width: 100%;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 10px 12px;
+      font-size: 14px;
+      border-radius: 1px;
+    }
+
+    .text-input::placeholder,
+    .textarea-input::placeholder {
+      color: #727980;
+    }
+
+    .textarea-input {
+      resize: vertical;
+      min-height: 76px;
+    }
+
+    .text-input:focus,
+    .textarea-input:focus {
+      outline: none;
+      border-color: var(--ink);
+      box-shadow: inset 0 -2px 0 0 var(--amber);
+    }
+
+    .plate-input {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .form-two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    /* Vehicle Class Toggle Chips in Booking Form */
+    .vehicle-seg {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-top: 1px solid var(--line);
+      border-left: 1px solid var(--line);
+    }
+
+    .vehicle-seg-btn {
+      appearance: none;
+      border: 0;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+      padding: 10px 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      text-align: center;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .vehicle-seg-btn:hover {
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    .vehicle-seg-btn[aria-pressed="true"] {
+      background: var(--ink);
+      color: #FFFFFF;
+      box-shadow: inset 0 -3px 0 0 var(--amber);
+    }
+
+    /* Service Checkboxes inside Repair Panel */
+    .check-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-top: 1px solid var(--line);
+      border-left: 1px solid var(--line);
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 9px 11px;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      cursor: pointer;
+      font-size: 13px;
+      line-height: 1.3;
+      background: var(--surface);
+      transition: background 0.12s ease;
+      min-width: 0;
+    }
+
+    .check-item:hover {
+      background: var(--bg);
+    }
+
+    .check-item.checked {
+      background: var(--amber-soft);
+    }
+
+    .check-item input {
+      margin: 2px 0 0;
+      accent-color: var(--ink);
+      flex-shrink: 0;
+      width: 14px;
+      height: 14px;
+    }
+
+    .check-item-code {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--ink-muted);
+      display: block;
+      margin-top: 1px;
+    }
+
+    /* Dark Output Readout Panel */
+    .output-kicker {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--amber-dark);
+      margin-bottom: 8px;
+    }
+
+    .output-total-box {
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--dark-line);
+    }
+
+    .output-price {
+      font-family: var(--font-mono);
+      font-size: clamp(2rem, 3.2vw, 2.75rem);
+      font-weight: 600;
+      line-height: 1;
+      color: #FFFFFF;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+
+    .output-price-sub {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--dark-muted);
+      margin-top: 8px;
+    }
+
+    .output-breakdown {
+      margin: 16px 0 0;
+      border-top: 1px solid var(--dark-line);
+    }
+
+    .breakdown-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--dark-line);
+      font-size: 13px;
+    }
+
+    .breakdown-row dt {
+      color: var(--dark-muted);
+    }
+
+    .breakdown-row dd {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-weight: 500;
+      color: #FFFFFF;
+      text-align: right;
+    }
+
+    .brief-preview {
+      margin-top: 16px;
+      padding: 12px 13px;
+      background: var(--dark-panel);
+      border: 1px solid var(--dark-line);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      line-height: 1.55;
+      color: #E0E5E8;
+      white-space: pre-wrap;
+      word-break: break-word;
+      min-height: 108px;
+      margin-bottom: 0;
+    }
+
+    .output-disclaimer {
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: var(--dark-muted);
+      margin: 12px 0 0;
+    }
+
+    .output-actions {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .output-actions-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .copy-status {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--amber-dark);
+      min-height: 16px;
+      margin: 2px 0 0;
+    }
+
+    .published-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 20px;
+      background: var(--surface-alt);
+      border-top: 1px solid var(--line);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+    }
+
+    .published-strip strong {
+      color: var(--ink);
+    }
+
+    .published-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .clear-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      padding: 0;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-secondary);
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .clear-btn:hover {
+      color: var(--ink);
+    }
+
+    /* Vehicle Classes Hairline Row */
+    .classes-section {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .classes-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-top: 1px solid var(--line);
+      border-left: 1px solid var(--line);
+    }
+
+    .class-cell {
+      appearance: none;
+      background: var(--surface);
+      border: 0;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 24px 20px 22px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      transition: background 0.15s ease;
+    }
+
+    .class-cell:hover {
+      background: var(--bg);
+    }
+
+    .class-idx {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .class-idx::after {
+      content: "";
+      width: 14px;
+      height: 2px;
+      background: var(--amber);
+    }
+
+    .class-title {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0 0 8px;
+      line-height: 1.1;
+    }
+
+    .class-desc {
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      margin: 0;
+      line-height: 1.48;
+    }
+
+    .class-cta {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .class-cell:hover .class-cta {
+      color: var(--amber-hover);
+    }
+
+    /* Full Service Ledger (01 - 12) */
+    .services-section {
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .ledger-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0;
+      border-top: 1px solid var(--line);
+      border-left: 1px solid var(--line);
+    }
+
+    .filter-btn {
+      appearance: none;
+      border: 0;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+      padding: 8px 13px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      background: var(--surface-alt);
+      color: var(--ink);
+    }
+
+    .filter-btn[aria-pressed="true"] {
+      background: var(--ink);
+      color: #FFFFFF;
+    }
+
+    .selection-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-secondary);
+    }
+
+    .selection-bar strong {
+      color: var(--ink);
+    }
+
+    .selection-jump {
+      color: var(--ink);
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 2px solid var(--amber);
+      padding-bottom: 1px;
+    }
+
+    .ledger {
+      background: var(--surface);
+      border-top: 2px solid var(--ink);
+      border-left: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+    }
+
+    .ledger-row {
+      display: grid;
+      grid-template-columns: 58px minmax(0, 1.05fr) minmax(0, 1.45fr) 142px;
+      gap: 18px;
+      align-items: center;
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--line);
+      cursor: pointer;
+      transition: background 0.12s ease;
+    }
+
+    .ledger-row:hover {
+      background: var(--bg);
+    }
+
+    .ledger-row.selected {
+      background: var(--amber-soft);
+    }
+
+    .ledger-row[hidden] {
+      display: none;
+    }
+
+    .ledger-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .ledger-row.selected .ledger-num {
+      color: var(--ink);
+    }
+
+    .ledger-title {
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+
+    .ledger-desc {
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      line-height: 1.45;
+    }
+
+    .ledger-action {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .ledger-toggle {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-width: 124px;
+      padding: 7px 11px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: var(--ink);
+      cursor: pointer;
+      transition: background 0.12s ease, border-color 0.12s ease;
+    }
+
+    .ledger-row:hover .ledger-toggle {
+      border-color: var(--ink);
+    }
+
+    .ledger-row.selected .ledger-toggle {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--amber-dark);
+    }
+
+    /* Team Roster Strip */
+    .team-section {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      border-top: 1px solid var(--line);
+      border-left: 1px solid var(--line);
+    }
+
+    .team-card {
+      padding: 18px 16px;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .team-idx {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--ink-muted);
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+    }
+
+    .team-name {
+      font-family: var(--font-display);
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0 0 4px;
+    }
+
+    .team-role {
+      font-size: 13px;
+      color: var(--ink-secondary);
+      margin: 0;
+    }
+
+    .team-photo-link {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 1px solid var(--ink);
+      padding-bottom: 2px;
+      white-space: nowrap;
+    }
+
+    .team-photo-link:hover {
+      color: var(--amber-hover);
+      border-color: var(--amber-hover);
+    }
+
+    /* Responsibility Band */
+    .trust-band {
+      background: var(--dark-bg);
+      color: var(--dark-ink);
+      border-top: 3px solid var(--amber);
+      border-bottom: 1px solid var(--dark-line);
+      padding: 58px 0;
+    }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+      gap: 44px;
+      align-items: center;
+    }
+
+    .trust-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--amber-dark);
+      margin-bottom: 14px;
+    }
+
+    .trust-quote {
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 3.1vw, 2.75rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.015em;
+      margin: 0 0 18px;
+      color: #FFFFFF;
+      max-width: 24ch;
+    }
+
+    .trust-sub {
+      margin: 0;
+      font-size: 15px;
+      color: var(--dark-muted);
+      max-width: 56ch;
+    }
+
+    .trust-specs {
+      border-top: 1px solid var(--dark-line);
+      border-left: 1px solid var(--dark-line);
+      border-right: 1px solid var(--dark-line);
+    }
+
+    .trust-spec-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--dark-line);
+    }
+
+    .trust-spec-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--dark-muted);
+    }
+
+    .trust-spec-val {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      color: #FFFFFF;
+      text-decoration: none;
+      text-align: right;
+    }
+
+    a.trust-spec-val:hover {
+      color: var(--amber-dark);
+    }
+
+    /* Footer & Contact */
+    .site-footer {
+      background: var(--surface);
+      padding-top: 52px;
+      padding-bottom: 28px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 1px solid var(--line);
+      border-left: 1px solid var(--line);
+    }
+
+    .footer-col {
+      padding: 26px 24px;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      min-width: 0;
+    }
+
+    .footer-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin: 0 0 14px;
+    }
+
+    .footer-address {
+      font-family: var(--font-display);
+      font-size: 23px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0 0 6px;
+      line-height: 1.15;
+    }
+
+    .entry-callout {
+      display: inline-block;
+      margin: 6px 0 16px;
+      padding: 6px 10px;
+      background: var(--amber-soft);
+      border-left: 3px solid var(--amber);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .footer-links-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .footer-line-item {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .footer-line-item:first-of-type {
+      padding-top: 0;
+    }
+
+    .footer-line-item:last-of-type {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .footer-line-label {
+      display: block;
+      font-size: 12px;
+      color: var(--ink-secondary);
+      margin-bottom: 2px;
+    }
+
+    .footer-phone-big {
+      font-family: var(--font-mono);
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .footer-phone-big:hover {
+      color: var(--amber-hover);
+    }
+
+    .rate-mini-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 12.5px;
+    }
+
+    .rate-mini-table td {
+      padding: 6px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .rate-mini-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .rate-mini-table td:last-child {
+      text-align: right;
+      font-family: var(--font-mono);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 20px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1160px) {
+      .main-nav {
+        display: none;
+      }
+
+      .hero-grid {
+        gap: 28px;
+      }
+
+      .ledger-row {
+        grid-template-columns: 44px minmax(0, 1fr) minmax(0, 1.2fr) 128px;
+        gap: 14px;
+      }
+    }
+
+    @media (max-width: 940px) {
+      .header-phone--repair,
+      .header-phone--tow {
+        display: none;
+      }
+
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+        padding-top: 28px;
+        padding-bottom: 30px;
+      }
+
+      .hero-title {
+        max-width: 18ch;
+      }
+
+      .board-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .board-form {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .classes-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .team-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .trust-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      :root {
+        --pad-x: 16px;
+      }
+
+      .section {
+        padding: 40px 0;
+      }
+
+      .section-head {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+
+      .demo-strip-text-extra {
+        display: none;
+      }
+
+      .brand-sub {
+        display: none;
+      }
+
+      .hero-specs {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-spec {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .hero-spec:last-child {
+        border-bottom: 0;
+      }
+
+      .hero-cta-row {
+        flex-direction: column;
+      }
+
+      .hero-cta-row .btn {
+        width: 100%;
+      }
+
+      .photo-caption {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2px;
+      }
+
+      .board-tabs {
+        grid-template-columns: 1fr;
+      }
+
+      .board-tab {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+        padding: 13px 16px;
+      }
+
+      .board-tab[aria-selected="true"] {
+        border-bottom: 3px solid var(--amber);
+      }
+
+      .board-form,
+      .board-output {
+        padding: 18px 16px;
+      }
+
+      .zone-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .vehicle-seg {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .check-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .form-two-col {
+        grid-template-columns: 1fr;
+      }
+
+      .output-actions-pair {
+        grid-template-columns: 1fr;
+      }
+
+      .classes-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .ledger-row {
+        grid-template-columns: 36px minmax(0, 1fr);
+        gap: 8px 12px;
+        padding: 14px 14px;
+      }
+
+      .ledger-desc {
+        grid-column: 2;
+      }
+
+      .ledger-action {
+        grid-column: 2;
+        justify-content: flex-start;
+        margin-top: 4px;
+      }
+
+      .team-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .team-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .mobile-drawer-links {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Subtle Demo Preview Strip -->
+  <div class="demo-strip" role="region" aria-label="Preview notice">
+    <div class="container demo-strip-inner">
+      <div class="demo-strip-left">
+        <span class="demo-mark" aria-hidden="true"></span>
+        <span>
+          <span data-i18n="demo.label">KONCEPTA PRIEKŠSKATS · draivs.lv</span><span class="demo-strip-text-extra" data-i18n="demo.extra"> · Ķengarags, Rīga</span>
+        </span>
+      </div>
+      <a class="demo-strip-link" href="#booking" data-i18n="demo.cta">Kalkulators un pieteikums →</a>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Autoserviss DRAIVS">
+        <svg class="brand-icon" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" fill="#15181B"/>
+          <rect x="4" y="4" width="5" height="24" fill="#D99B00"/>
+          <path d="M13 6h6c5.1 0 8.5 4 8.5 10s-3.4 10-8.5 10h-6V6zm5 4.2v11.6h.8c2.7 0 4.2-2.1 4.2-5.8s-1.5-5.8-4.2-5.8H18z" fill="#FFFFFF"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">DRAIVS</span>
+          <span class="brand-sub" data-i18n="brand.sub">ĶENGARAGS · RĪGA</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a class="nav-link" href="#booking" data-i18n="nav.booking">Kalkulators</a>
+        <a class="nav-link" href="#classes" data-i18n="nav.classes">Auto klases</a>
+        <a class="nav-link" href="#services" data-i18n="nav.services">Pakalpojumi</a>
+        <a class="nav-link" href="#team" data-i18n="nav.team">Komanda</a>
+        <a class="nav-link" href="#contacts" data-i18n="nav.contacts">Kontakti</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="header-phone header-phone--repair" href="tel:+37127001177">
+          <span>+371 27 00 11 77</span>
+        </a>
+        <a class="header-phone header-phone--tow" href="tel:+37127001199">
+          <span class="tow-tag">24/7</span>
+          <span>27 00 11 99</span>
+        </a>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="lv" aria-pressed="true">LV</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-controls="mobileDrawer" data-i18n="nav.menu">Izvēlne</button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <div class="mobile-drawer-links">
+        <a href="#booking" data-i18n="nav.booking">Kalkulators</a>
+        <a href="#classes" data-i18n="nav.classes">Auto klases</a>
+        <a href="#services" data-i18n="nav.services">Pakalpojumi</a>
+        <a href="#team" data-i18n="nav.team">Komanda</a>
+        <a href="#contacts" data-i18n="nav.contacts">Kontakti</a>
+      </div>
+      <div class="mobile-drawer-phones">
+        <a class="btn btn-outline" href="tel:+37127001177" data-i18n="nav.callRepair">Remonts: +371 27 00 11 77</a>
+        <a class="btn btn-amber" href="tel:+37127001199" data-i18n="nav.callTow">Evakuators 24/7: +371 27 00 11 99</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Asymmetric Hero with Real Workshop Team Photo -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow" data-i18n="hero.eyebrow">PĀRMIJU IELA 23 · ĶENGARAGS, RĪGA</span>
+          <h1 class="hero-title" data-i18n="hero.title">Autoserviss, kur par darbu nes atbildību.</h1>
+          <p class="hero-lead" data-i18n="hero.lead">
+            Pilna servisa darbnīca vieglajiem auto, 4×4 un komerctransportam. Vācu Beissbarth riepu stendi, 3D riteņu savirze, bremžu diagnostika un 24/7 evakuācija visā Latvijā.
+          </p>
+
+          <div class="hero-cta-row">
+            <a class="btn btn-amber" href="#booking" id="heroBookBtn" data-i18n="hero.ctaRepair">Pieteikt remontu</a>
+            <a class="btn btn-outline" href="tel:+37127001199" data-i18n="hero.ctaTow">Izsaukt evakuatoru · 27 00 11 99</a>
+          </div>
+
+          <div class="hero-specs">
+            <div class="hero-spec">
+              <span class="hero-spec-label" data-i18n="hero.spec1Label">Pieraksts un remonts</span>
+              <a class="hero-spec-val" href="tel:+37127001177">+371 27 00 11 77</a>
+              <span class="hero-spec-sub">info@draivs.lv</span>
+            </div>
+            <div class="hero-spec">
+              <span class="hero-spec-label" data-i18n="hero.spec2Label">Darba laiks</span>
+              <span class="hero-spec-val" data-i18n="hero.spec2Val">P.–Pk. 08:00–18:00</span>
+              <span class="hero-spec-sub" data-i18n="hero.spec2Sub">S.–Sv. pēc pieraksta</span>
+            </div>
+            <div class="hero-spec">
+              <span class="hero-spec-label" data-i18n="hero.spec3Label">Evakuators Rīgā</span>
+              <span class="hero-spec-val" data-i18n="hero.spec3Val">€50 (+PVN)</span>
+              <span class="hero-spec-sub" data-i18n="hero.spec3Sub">24/7 visā Latvijā</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-media" id="teamPhoto">
+          <figure class="photo-frame" style="margin:0;">
+            <div class="photo-viewport">
+              <img src="./img/kolektivs.jpg" width="842" height="768" fetchpriority="high" decoding="async" alt="Autoservisa DRAIVS kolektīvs darbnīcā Ķengaragā: Alens, Sandis, Ruslans, Andrejs, Boriss" data-i18n-alt="hero.imgAlt">
+            </div>
+            <figcaption class="photo-caption">
+              <strong data-i18n="hero.captionLeft">DRAIVS darbnīca · Ķengarags</strong>
+              <span>Alens · Sandis · Ruslans · Andrejs · Boriss</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Tow-Truck Rate Calculator & Service Booking Brief -->
+    <section class="section booking-section" id="booking">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow" data-i18n="booking.eyebrow">SERVISA DISPEČERS</span>
+            <h2 class="section-title" data-i18n="booking.title">Evakuatora aprēķins un remonta pieteikums</h2>
+          </div>
+          <p class="section-note" data-i18n="booking.note">
+            Evakuatora izmaksas balstītas uz draivs.lv publicētajiem tarifiem. Remonta izmaksas tiek saskaņotas individuāli pēc diagnostikas.
+          </p>
+        </div>
+
+        <div class="board">
+          <div class="board-tabs" role="tablist" aria-label="Calculator and booking modes">
+            <button type="button" class="board-tab" role="tab" id="tabTow" aria-selected="true" aria-controls="panelTow">
+              <span class="board-tab-code" data-i18n="tab.towCode">01 / AUTO EVAKUĀCIJA 24/7</span>
+              <span class="board-tab-title" data-i18n="tab.towTitle">Auto evakuatora izmaksu kalkulators</span>
+              <span class="board-tab-meta" data-i18n="tab.towMeta">Rīga €50 · Pierīga €65 · Ārpus Rīgas €0.85/km (+PVN)</span>
+            </button>
+            <button type="button" class="board-tab" role="tab" id="tabRepair" aria-selected="false" aria-controls="panelRepair">
+              <span class="board-tab-code" data-i18n="tab.repairCode">02 / SERVISA PIERAKSTS</span>
+              <span class="board-tab-title" data-i18n="tab.repairTitle">Auto remonta pieteikums</span>
+              <span class="board-tab-meta" data-i18n="tab.repairMeta">P.–Pk. 08:00–18:00 · +371 27 00 11 77</span>
+            </button>
+          </div>
+
+          <!-- PANEL 1: TOW CALCULATOR -->
+          <div class="board-panel active" role="tabpanel" id="panelTow" aria-labelledby="tabTow">
+            <div class="board-grid">
+              <div class="board-form">
+                <div class="field-block">
+                  <div class="field-label">
+                    <span data-i18n="tow.zoneLabel">Maršruta zona</span>
+                    <span class="field-hint" data-i18n="tow.zoneHint">Publicētie draivs.lv tarifi</span>
+                  </div>
+                  <div class="zone-grid" id="zoneGrid">
+                    <label class="zone-option selected" data-zone="riga">
+                      <input type="radio" name="towZone" value="riga" checked>
+                      <span class="zone-name" data-i18n="tow.rigaName">Rīgas robežās</span>
+                      <span class="zone-desc" data-i18n="tow.rigaDesc">Fiksēts tarifs pilsētas robežās</span>
+                      <span class="zone-rate">€50 <span class="zone-vat-tag" data-i18n="tow.plusVat">(+PVN)</span></span>
+                    </label>
+                    <label class="zone-option" data-zone="pieriga">
+                      <input type="radio" name="towZone" value="pieriga">
+                      <span class="zone-name" data-i18n="tow.pierigaName">Pierīga</span>
+                      <span class="zone-desc" data-i18n="tow.pierigaDesc">Līdz 20 km ap Rīgu</span>
+                      <span class="zone-rate">€65 <span class="zone-vat-tag" data-i18n="tow.plusVat">(+PVN)</span></span>
+                    </label>
+                    <label class="zone-option" data-zone="outside">
+                      <input type="radio" name="towZone" value="outside">
+                      <span class="zone-name" data-i18n="tow.outsideName">Ārpus Rīgas</span>
+                      <span class="zone-desc" data-i18n="tow.outsideDesc">Aprēķins pēc kilometrāžas</span>
+                      <span class="zone-rate">€0.85/km <span class="zone-vat-tag" data-i18n="tow.plusVat">(+PVN)</span></span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="field-block">
+                  <div class="field-label">
+                    <label for="towDistance" data-i18n="tow.distLabel">Attālums (ārpus Rīgas)</label>
+                    <span class="field-hint" id="towDistHint" data-i18n="tow.distHintInactive">Aktīvs zonai “Ārpus Rīgas”</span>
+                  </div>
+                  <div class="distance-box disabled" id="distanceBox">
+                    <div class="distance-top">
+                      <span style="font-size:13px;color:var(--ink-secondary);" data-i18n="tow.distRateLabel">Tarifs: €0.85 par km (+PVN)</span>
+                      <div class="distance-input-wrap">
+                        <input type="number" class="distance-input" id="towDistance" min="21" max="500" step="1" value="100" disabled inputmode="numeric">
+                        <span class="distance-unit">km</span>
+                      </div>
+                    </div>
+                    <input type="range" class="range-slider" id="towRange" min="21" max="350" step="1" value="100" disabled aria-label="Distance in kilometers">
+                    <div class="preset-row" id="distPresets">
+                      <button type="button" class="preset-btn" data-km="50" disabled>50 km</button>
+                      <button type="button" class="preset-btn" data-km="80" disabled>80 km</button>
+                      <button type="button" class="preset-btn active" data-km="100" disabled>100 km</button>
+                      <button type="button" class="preset-btn" data-km="150" disabled>150 km</button>
+                      <button type="button" class="preset-btn" data-km="220" disabled>220 km</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="field-block">
+                  <label class="vat-row" for="vatToggle">
+                    <span class="vat-row-text">
+                      <strong data-i18n="tow.vatTitle">Parādīt summu ar PVN 21%</strong>
+                      <span data-i18n="tow.vatSub">Pārslēgt starp cenu bez PVN un orientējošu gala summu ar nodokli</span>
+                    </span>
+                    <span class="switch">
+                      <input type="checkbox" id="vatToggle">
+                      <span class="switch-track"><span class="switch-thumb"></span></span>
+                    </span>
+                  </label>
+                </div>
+
+                <div class="field-block">
+                  <div class="field-label">
+                    <label for="towNote" data-i18n="tow.noteLabel">Atrašanās vieta / piezīme (pēc izvēles)</label>
+                  </div>
+                  <input type="text" class="text-input" id="towNote" maxlength="160" placeholder="Piem., Ķengarags pie Maskavas ielas, nevar iedarbināt" data-i18n-placeholder="tow.notePlaceholder">
+                </div>
+              </div>
+
+              <div class="board-output">
+                <div>
+                  <div class="output-kicker" data-i18n="tow.outKicker">ORIENTĒJOŠĀ SUMMA</div>
+                  <div class="output-total-box">
+                    <div class="output-price" id="towTotalPrice">€50.00</div>
+                    <span class="output-price-sub" id="towPriceSub">Bez PVN (ar PVN 21%: €60.50)</span>
+                  </div>
+
+                  <dl class="output-breakdown">
+                    <div class="breakdown-row">
+                      <dt data-i18n="tow.bdZone">Zona</dt>
+                      <dd id="bdZoneVal">Rīgas robežās</dd>
+                    </div>
+                    <div class="breakdown-row">
+                      <dt data-i18n="tow.bdBase">Summa bez PVN</dt>
+                      <dd id="bdNetVal">€50.00</dd>
+                    </div>
+                    <div class="breakdown-row">
+                      <dt data-i18n="tow.bdVat">PVN 21%</dt>
+                      <dd id="bdVatVal">€10.50</dd>
+                    </div>
+                    <div class="breakdown-row">
+                      <dt data-i18n="tow.bdGross">Kopā ar PVN 21%</dt>
+                      <dd id="bdGrossVal">€60.50</dd>
+                    </div>
+                  </dl>
+
+                  <pre class="brief-preview" id="towBrief"></pre>
+                  <p class="output-disclaimer" data-i18n="tow.disclaimer">
+                    Orientējošs aprēķins pēc draivs.lv publicētajiem tarifiem. Gala summa tiek apstiprināta pa tālruni pirms evakuatora izbraukšanas.
+                  </p>
+                </div>
+
+                <div class="output-actions">
+                  <a class="btn btn-amber" href="tel:+37127001199" data-i18n="tow.callBtn">Izsaukt evakuatoru · 27 00 11 99</a>
+                  <div class="output-actions-pair">
+                    <a class="btn btn-ghost-dark" id="towMailBtn" href="mailto:info@draivs.lv" data-i18n="tow.mailBtn">Nosūtīt e-pastu</a>
+                    <button type="button" class="btn btn-ghost-dark" id="towCopyBtn" data-i18n="tow.copyBtn">Kopēt aprēķinu</button>
+                  </div>
+                  <p class="copy-status" id="towCopyStatus" aria-live="polite"></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="published-strip">
+              <strong data-i18n="tow.stripTitle">PUBLICĒTIE EVAKUĀCIJAS TARIFI:</strong>
+              <div class="published-items">
+                <span data-i18n="tow.strip1">Rīga: €50 (+PVN)</span>
+                <span data-i18n="tow.strip2">Pierīga (līdz 20 km): €65 (+PVN)</span>
+                <span data-i18n="tow.strip3">Ārpus Rīgas: €0.85/km (+PVN)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANEL 2: REPAIR BOOKING BRIEF -->
+          <div class="board-panel" role="tabpanel" id="panelRepair" aria-labelledby="tabRepair">
+            <div class="board-grid">
+              <div class="board-form">
+                <div class="field-block">
+                  <div class="field-label">
+                    <span data-i18n="repair.vehLabel">1. Transportlīdzekļa klase</span>
+                  </div>
+                  <div class="vehicle-seg" id="vehicleSeg" role="group" aria-label="Vehicle class">
+                    <button type="button" class="vehicle-seg-btn" data-veh="car" aria-pressed="true" data-i18n="veh.car">Vieglais auto</button>
+                    <button type="button" class="vehicle-seg-btn" data-veh="suv" aria-pressed="false" data-i18n="veh.suv">4×4 / Apvidus</button>
+                    <button type="button" class="vehicle-seg-btn" data-veh="van" aria-pressed="false" data-i18n="veh.van">Komerctransports</button>
+                    <button type="button" class="vehicle-seg-btn" data-veh="fleet" aria-pressed="false" data-i18n="veh.fleet">Autoparks</button>
+                  </div>
+                </div>
+
+                <div class="field-block">
+                  <div class="field-label">
+                    <span data-i18n="repair.srvLabel">2. Nepieciešamie pakalpojumi</span>
+                    <button type="button" class="clear-btn" id="clearServicesBtn" data-i18n="repair.clearBtn">Notīrīt izvēli</button>
+                  </div>
+                  <div class="check-grid" id="bookingCheckGrid"></div>
+                </div>
+
+                <div class="field-block">
+                  <div class="field-label">
+                    <span data-i18n="repair.detailsLabel">3. Auto dati un piezīmes (pēc izvēles)</span>
+                  </div>
+                  <div class="form-two-col" style="margin-bottom:12px;">
+                    <div>
+                      <label class="sr-only" for="repairPlate" data-i18n="repair.plateLabel">Valsts reģistrācijas numurs</label>
+                      <input type="text" class="text-input plate-input" id="repairPlate" maxlength="12" placeholder="Nr. zīme (piem. AB-1234)" data-i18n-placeholder="repair.platePlaceholder">
+                    </div>
+                    <div>
+                      <label class="sr-only" for="repairCar" data-i18n="repair.carLabel">Marka, modelis, gads</label>
+                      <input type="text" class="text-input" id="repairCar" maxlength="60" placeholder="Marka / modelis / gads" data-i18n-placeholder="repair.carPlaceholder">
+                    </div>
+                  </div>
+                  <label class="sr-only" for="repairNote" data-i18n="repair.noteLabel">Piezīme vai vēlamais laiks</label>
+                  <textarea class="textarea-input" id="repairNote" maxlength="320" placeholder="Aprakstiet simptomus vai vēlamo pieraksta laiku (P.–Pk. 08:00–18:00)" data-i18n-placeholder="repair.notePlaceholder"></textarea>
+                </div>
+              </div>
+
+              <div class="board-output">
+                <div>
+                  <div class="output-kicker" data-i18n="repair.outKicker">PIETEIKUMA KOPSAVILKUMS</div>
+                  <div class="output-total-box">
+                    <div class="output-price" id="repairCountOut">0</div>
+                    <span class="output-price-sub" id="repairCountSub">Izvēlēti pakalpojumi · cena pēc diagnostikas</span>
+                  </div>
+                  <pre class="brief-preview" id="repairBrief"></pre>
+                  <p class="output-disclaimer" data-i18n="repair.disclaimer">
+                    Darbu izmaksas un izpildes laiku apstiprinām individuāli pēc diagnostikas vai tālruņa sarunas. Bez slēptiem papilddarbiem.
+                  </p>
+                </div>
+
+                <div class="output-actions">
+                  <a class="btn btn-amber" id="repairMailBtn" href="mailto:info@draivs.lv" data-i18n="repair.mailBtn">Nosūtīt uz info@draivs.lv</a>
+                  <div class="output-actions-pair">
+                    <a class="btn btn-ghost-dark" href="tel:+37127001177" data-i18n="repair.callBtn">Zvanīt · 27 00 11 77</a>
+                    <button type="button" class="btn btn-ghost-dark" id="repairCopyBtn" data-i18n="repair.copyBtn">Kopēt pieteikumu</button>
+                  </div>
+                  <p class="copy-status" id="repairCopyStatus" aria-live="polite"></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Vehicle Classes 4-Column Hairline Row -->
+    <section class="section classes-section" id="classes">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow" data-i18n="classes.eyebrow">APKALPOJAMIE TRANSPORTLĪDZEKĻI</span>
+            <h2 class="section-title" data-i18n="classes.title">Četras transporta klases vienā darbnīcā</h2>
+          </div>
+          <p class="section-note" data-i18n="classes.note">
+            Izvēlieties savu auto klasi, lai atvērtu remonta pieteikumu ar atzīmētu kategoriju.
+          </p>
+        </div>
+
+        <div class="classes-grid">
+          <button type="button" class="class-cell" data-select-veh="car">
+            <div>
+              <div class="class-idx"><span>01</span></div>
+              <h3 class="class-title" data-i18n="class1.title">Vieglie auto</h3>
+              <p class="class-desc" data-i18n="class1.desc">Ikdienas apkopes, eļļas un siksnu maiņa, riepu serviss, ritošās daļas remonts un sagatavošana TA.</p>
+            </div>
+            <span class="class-cta" data-i18n="classes.selectCta">Izvēlēties pieteikumā →</span>
+          </button>
+
+          <button type="button" class="class-cell" data-select-veh="suv">
+            <div>
+              <div class="class-idx"><span>02</span></div>
+              <h3 class="class-title" data-i18n="class2.title">Apvidus auto (4×4)</h3>
+              <p class="class-desc" data-i18n="class2.desc">Pilnpiedziņas bremžu stenda pārbaudes, liela diametra riepu montāža uz Beissbarth stendiem un 3D savirze.</p>
+            </div>
+            <span class="class-cta" data-i18n="classes.selectCta">Izvēlēties pieteikumā →</span>
+          </button>
+
+          <button type="button" class="class-cell" data-select-veh="fleet">
+            <div>
+              <div class="class-idx"><span>03</span></div>
+              <h3 class="class-title" data-i18n="class3.title">Uzņēmumu autoparki</h3>
+              <p class="class-desc" data-i18n="class3.desc">Plānota apkope un pārskatāma darbu saskaņošana uzņēmumu dienesta automašīnām.</p>
+            </div>
+            <span class="class-cta" data-i18n="classes.selectCta">Izvēlēties pieteikumā →</span>
+          </button>
+
+          <button type="button" class="class-cell" data-select-veh="van">
+            <div>
+              <div class="class-idx"><span>04</span></div>
+              <h3 class="class-title" data-i18n="class4.title">Komerctransports</h3>
+              <p class="class-desc" data-i18n="class4.desc">Ritošās daļas, bremžu, metināšanas, virsbūves un tehniskās apkopes darbi darba transportam.</p>
+            </div>
+            <span class="class-cta" data-i18n="classes.selectCta">Izvēlēties pieteikumā →</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full Service Ledger (01 - 12) -->
+    <section class="section services-section" id="services">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow" data-i18n="services.eyebrow">PAKALPOJUMU SARAKSTS · 01–12</span>
+            <h2 class="section-title" data-i18n="services.title">Pilns darbnīcas pakalpojumu klāsts</h2>
+          </div>
+          <p class="section-note" data-i18n="services.note">
+            Noklikšķiniet uz jebkuras rindas, lai pievienotu pakalpojumu remonta pieteikumam augstāk.
+          </p>
+        </div>
+
+        <div class="ledger-toolbar">
+          <div class="filter-row" id="ledgerFilters" role="group" aria-label="Filter services">
+            <button type="button" class="filter-btn" data-filter="all" aria-pressed="true" data-i18n="filter.all">Visi (12)</button>
+            <button type="button" class="filter-btn" data-filter="chassis" aria-pressed="false" data-i18n="filter.chassis">Riepas un ritošā</button>
+            <button type="button" class="filter-btn" data-filter="maint" aria-pressed="false" data-i18n="filter.maint">Apkope un TA</button>
+            <button type="button" class="filter-btn" data-filter="body" aria-pressed="false" data-i18n="filter.body">Virsbūve un metināšana</button>
+          </div>
+          <div class="selection-bar">
+            <span><span data-i18n="services.selectedLabel">Izvēlēti:</span> <strong id="ledgerSelCount">0</strong></span>
+            <a class="selection-jump" href="#booking" id="ledgerJumpBtn" data-i18n="services.jumpBtn">Atvērt pieteikumu →</a>
+          </div>
+        </div>
+
+        <div class="ledger" id="serviceLedger"></div>
+      </div>
+    </section>
+
+    <!-- Team Roster Strip -->
+    <section class="section team-section" id="team">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow" data-i18n="team.eyebrow">MŪSU KOMANDA</span>
+            <h2 class="section-title" data-i18n="team.title">Pieci speciālisti, kas strādā ar jūsu auto</h2>
+          </div>
+          <a class="team-photo-link" href="#teamPhoto" data-i18n="team.photoLink">Skatīt darbnīcas foto ↑</a>
+        </div>
+
+        <div class="team-grid">
+          <div class="team-card">
+            <div class="team-idx">01 / LEAD</div>
+            <h3 class="team-name">Alens</h3>
+            <p class="team-role" data-i18n="team.alens">Servisa vadītājs</p>
+          </div>
+          <div class="team-card">
+            <div class="team-idx">02 / DESK</div>
+            <h3 class="team-name">Sandis</h3>
+            <p class="team-role" data-i18n="team.sandis">Klientu menedžeris</p>
+          </div>
+          <div class="team-card">
+            <div class="team-idx">03 / SHOP</div>
+            <h3 class="team-name">Ruslans</h3>
+            <p class="team-role" data-i18n="team.ruslans">Vecākais mehāniķis</p>
+          </div>
+          <div class="team-card">
+            <div class="team-idx">04 / BAY</div>
+            <h3 class="team-name">Andrejs</h3>
+            <p class="team-role" data-i18n="team.andrejs">Mehāniķis</p>
+          </div>
+          <div class="team-card">
+            <div class="team-idx">05 / 3D</div>
+            <h3 class="team-name">Boriss</h3>
+            <p class="team-role" data-i18n="team.boriss">Mehāniķis / savirze</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Authentic Responsibility Statement Band -->
+    <section class="trust-band">
+      <div class="container trust-grid">
+        <div>
+          <div class="trust-kicker" data-i18n="trust.kicker">SAVSTARPĒJA UZTICĪBA</div>
+          <blockquote class="trust-quote" data-i18n="trust.quote">
+            “Par savu darbu mēs nesam atbildību — savas kļūdas izlabojam bez papildu samaksas.”
+          </blockquote>
+          <p class="trust-sub" data-i18n="trust.sub">
+            Atklāta komunikācija no pirmā zvana līdz atslēgu atdošanai: darbus un izmaksas saskaņojam pirms izpildes, bet padarītais darbs paliek mūsu atbildībā.
+          </p>
+        </div>
+
+        <div class="trust-specs">
+          <div class="trust-spec-row">
+            <span class="trust-spec-label" data-i18n="trust.row1Label">Darba laiks</span>
+            <span class="trust-spec-val" data-i18n="trust.row1Val">P.–Pk. 08:00–18:00</span>
+          </div>
+          <div class="trust-spec-row">
+            <span class="trust-spec-label" data-i18n="trust.row2Label">Brīvdienās</span>
+            <span class="trust-spec-val" data-i18n="trust.row2Val">S.–Sv. pēc pieraksta</span>
+          </div>
+          <div class="trust-spec-row">
+            <span class="trust-spec-label" data-i18n="trust.row3Label">Remonts</span>
+            <a class="trust-spec-val" href="tel:+37127001177">+371 27 00 11 77</a>
+          </div>
+          <div class="trust-spec-row">
+            <span class="trust-spec-label" data-i18n="trust.row4Label">Evakuators 24/7</span>
+            <a class="trust-spec-val" href="tel:+37127001199">+371 27 00 11 99</a>
+          </div>
+          <div class="trust-spec-row">
+            <span class="trust-spec-label" data-i18n="trust.row5Label">E-pasts</span>
+            <a class="trust-spec-val" href="mailto:info@draivs.lv">info@draivs.lv</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Contact & Footer -->
+  <footer class="site-footer" id="contacts">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h3 class="footer-label" data-i18n="footer.addrLabel">Atrašanās vieta</h3>
+          <p class="footer-address">Pārmiju iela 23, Rīga</p>
+          <span class="entry-callout" data-i18n="footer.entry">Iebraukšana no Pelnu ielas</span>
+          <p style="margin:0 0 16px;font-size:13.5px;color:var(--ink-secondary);" data-i18n="footer.area">
+            Ķengarags, Rīga — ērta piebraukšana vieglajiem auto, 4×4 un komerctransportam.
+          </p>
+          <div class="footer-links-row">
+            <a class="btn btn-dark" href="https://www.google.com/maps/search/?api=1&query=P%C4%81rmiju+iela+23,+R%C4%ABga" target="_blank" rel="noopener noreferrer" data-i18n="footer.mapBtn">Atvērt kartē</a>
+            <button type="button" class="btn btn-outline" id="copyAddrBtn" data-i18n="footer.copyAddr">Kopēt adresi</button>
+          </div>
+          <p class="copy-status" style="color:var(--ink-secondary);" id="addrCopyStatus" aria-live="polite"></p>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-label" data-i18n="footer.contactLabel">Tiešie tālruņi un e-pasts</h3>
+          <div class="footer-line-item">
+            <span class="footer-line-label" data-i18n="footer.repairDesc">Auto remonts un pieraksts</span>
+            <a class="footer-phone-big" href="tel:+37127001177">+371 27 00 11 77</a>
+          </div>
+          <div class="footer-line-item">
+            <span class="footer-line-label" data-i18n="footer.towDesc">Auto evakuācija visā Latvijā (24/7)</span>
+            <a class="footer-phone-big" href="tel:+37127001199">+371 27 00 11 99</a>
+          </div>
+          <div class="footer-line-item">
+            <span class="footer-line-label" data-i18n="footer.mailDesc">E-pasts pieteikumiem un jautājumiem</span>
+            <a class="footer-phone-big" href="mailto:info@draivs.lv">info@draivs.lv</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-label" data-i18n="footer.hoursLabel">Darba laiks un evakuatora tarifi</h3>
+          <div class="footer-line-item">
+            <span class="footer-line-label" data-i18n="footer.weekdays">Pirmdiena – Piektdiena</span>
+            <span class="mono" style="font-size:15px;font-weight:600;">08:00–18:00</span>
+          </div>
+          <div class="footer-line-item">
+            <span class="footer-line-label" data-i18n="footer.weekends">Sestdiena – Svētdiena</span>
+            <span style="font-size:13.5px;font-weight:600;" data-i18n="footer.byAppt">Pēc iepriekšēja pieraksta</span>
+          </div>
+          <table class="rate-mini-table" aria-label="Published tow rates">
+            <tbody>
+              <tr>
+                <td data-i18n="tow.rigaName">Rīgas robežās</td>
+                <td>€50 (+PVN)</td>
+              </tr>
+              <tr>
+                <td data-i18n="footer.pierigaShort">Pierīga (līdz 20 km)</td>
+                <td>€65 (+PVN)</td>
+              </tr>
+              <tr>
+                <td data-i18n="tow.outsideName">Ārpus Rīgas</td>
+                <td>€0.85/km (+PVN)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>Autoserviss DRAIVS · draivs.lv · Pārmiju iela 23, Rīga</span>
+        <span data-i18n="footer.previewNote">Koncepta priekšskats · Visi tarifi norādīti EUR + PVN</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var VAT_RATE = 0.21;
+      var TOW_RATES = {
+        riga: 50,
+        pieriga: 65,
+        perKm: 0.85
+      };
+
+      var SERVICES = [
+        {
+          id: 'tires',
+          num: '01',
+          cat: 'chassis',
+          lv: 'Riepu serviss (Beissbarth)',
+          en: 'Tire service (Beissbarth)',
+          lvDesc: 'Vācu Beissbarth stendi — darbs ar run-flat, sporta un liela diametra diskiem.',
+          enDesc: 'German Beissbarth benches — built for run-flat, sport, and large-diameter wheels.'
+        },
+        {
+          id: 'alignment',
+          num: '02',
+          cat: 'chassis',
+          lv: '3D riteņu savirze un sagāzums',
+          en: '3D wheel alignment and camber',
+          lvDesc: 'Precīza ģeometrijas regulēšana uz 3D stenda vienmērīgam riepu nodilumam un stabilai vadāmībai.',
+          enDesc: 'Precision 3D bench geometry alignment for even tire wear and stable handling.'
+        },
+        {
+          id: 'brakes',
+          num: '03',
+          cat: 'chassis',
+          lv: 'Bremžu pārbaudes (arī 4×4)',
+          en: 'Brake testing (including 4×4)',
+          lvDesc: 'Bremžu sistēmas stenda pārbaude vieglajiem auto un pilnpiedziņas (4×4) transportlīdzekļiem.',
+          enDesc: 'Brake bench testing for passenger cars and all-wheel-drive (4×4) vehicles.'
+        },
+        {
+          id: 'suspension',
+          num: '04',
+          cat: 'chassis',
+          lv: 'Auto ritošās daļas remonts',
+          en: 'Suspension and chassis repair',
+          lvDesc: 'Diagnostika un mezglu maiņa vieglajiem auto, 4×4 un komerctransportam.',
+          enDesc: 'Inspection and component replacement for passenger cars, 4×4 SUVs, and vans.'
+        },
+        {
+          id: 'oil',
+          num: '05',
+          cat: 'maint',
+          lv: 'Eļļas un filtru maiņa',
+          en: 'Oil and filter service',
+          lvDesc: 'Regulāra dzinēja eļļas un filtru maiņa pēc ražotāja prasībām.',
+          enDesc: 'Scheduled engine oil and filter replacement according to vehicle specifications.'
+        },
+        {
+          id: 'timing',
+          num: '06',
+          cat: 'maint',
+          lv: 'Zobsiksnas un siksnu maiņa',
+          en: 'Timing belt and drive belt replacement',
+          lvDesc: 'Zobsiksnas komplekta, pievadsiksnas un saistīto rullīšu nomaiņa.',
+          enDesc: 'Timing belt kit, accessory drive belt, and related tensioner replacement.'
+        },
+        {
+          id: 'welding',
+          num: '07',
+          cat: 'body',
+          lv: 'Metināšanas darbi',
+          en: 'Welding works',
+          lvDesc: 'Izplūdes sistēmas, virsbūves sliekšņu un citu metāla elementu metināšana.',
+          enDesc: 'Welding repairs for exhaust lines, sills, and structural body elements.'
+        },
+        {
+          id: 'inspection',
+          num: '08',
+          cat: 'maint',
+          lv: 'Sagatavošana tehniskajai apskatei',
+          en: 'Technical inspection preparation',
+          lvDesc: 'Visaptveroša auto pārbaude un trūkumu novēršana pirms CSDD tehniskās apskates.',
+          enDesc: 'Pre-inspection check and fault remediation prior to Latvia CSDD inspection.'
+        },
+        {
+          id: 'ac',
+          num: '09',
+          cat: 'maint',
+          lv: 'Kondicionieru uzpilde un serviss',
+          en: 'A/C refill and service',
+          lvDesc: 'Gaisa kondicionēšanas sistēmas pārbaude, hermētiskums un uzpilde.',
+          enDesc: 'Air conditioning system diagnostics, leak check, and refrigerant refill.'
+        },
+        {
+          id: 'polish',
+          num: '10',
+          cat: 'body',
+          lv: 'Auto un lukturu pulēšana',
+          en: 'Car body and headlight polishing',
+          lvDesc: 'Virsbūves spīduma atjaunošana un blāvu lukturu dzidrināšana.',
+          enDesc: 'Paintwork gloss restoration and cloudy headlight lens polishing.'
+        },
+        {
+          id: 'bodywork',
+          num: '11',
+          cat: 'body',
+          lv: 'Virsbūves remonts un auto krāsošana',
+          en: 'Bodywork and automotive painting',
+          lvDesc: 'Virsbūves defektu labošana, detaļu sagatavošana un krāsošana.',
+          enDesc: 'Dent and corrosion repairs, surface preparation, and refinishing.'
+        },
+        {
+          id: 'accident',
+          num: '12',
+          cat: 'body',
+          lv: 'Remonts pēc avārijas',
+          en: 'Post-accident repair',
+          lvDesc: 'Pilns atjaunošanas cikls pēc ceļu satiksmes negadījuma — no evakuatora līdz krāsošanai.',
+          enDesc: 'Complete recovery cycle after a collision — from towing to mechanical and body repair.'
+        }
+      ];
+
+      var I18N = {
+        lv: {
+          pageTitle: 'Autoserviss DRAIVS — Ķengarags, Rīga | Remonts un 24/7 Evakuators',
+          'demo.label': 'KONCEPTA PRIEKŠSKATS · draivs.lv',
+          'demo.extra': ' · Ķengarags, Rīga',
+          'demo.cta': 'Kalkulators un pieteikums →',
+          'brand.sub': 'ĶENGARAGS · RĪGA',
+          'nav.booking': 'Kalkulators',
+          'nav.classes': 'Auto klases',
+          'nav.services': 'Pakalpojumi',
+          'nav.team': 'Komanda',
+          'nav.contacts': 'Kontakti',
+          'nav.menu': 'Izvēlne',
+          'nav.close': 'Aizvērt',
+          'nav.callRepair': 'Remonts: +371 27 00 11 77',
+          'nav.callTow': 'Evakuators 24/7: +371 27 00 11 99',
+          'hero.eyebrow': 'PĀRMIJU IELA 23 · ĶENGARAGS, RĪGA',
+          'hero.title': 'Autoserviss, kur par darbu nes atbildību.',
+          'hero.lead': 'Pilna servisa darbnīca vieglajiem auto, 4×4 un komerctransportam. Vācu Beissbarth riepu stendi, 3D riteņu savirze, bremžu diagnostika un 24/7 evakuācija visā Latvijā.',
+          'hero.ctaRepair': 'Pieteikt remontu',
+          'hero.ctaTow': 'Izsaukt evakuatoru · 27 00 11 99',
+          'hero.spec1Label': 'Pieraksts un remonts',
+          'hero.spec2Label': 'Darba laiks',
+          'hero.spec2Val': 'P.–Pk. 08:00–18:00',
+          'hero.spec2Sub': 'S.–Sv. pēc pieraksta',
+          'hero.spec3Label': 'Evakuators Rīgā',
+          'hero.spec3Val': '€50 (+PVN)',
+          'hero.spec3Sub': '24/7 visā Latvijā',
+          'hero.imgAlt': 'Autoservisa DRAIVS kolektīvs darbnīcā Ķengaragā: Alens, Sandis, Ruslans, Andrejs, Boriss',
+          'hero.captionLeft': 'DRAIVS darbnīca · Ķengarags',
+          'booking.eyebrow': 'SERVISA DISPEČERS',
+          'booking.title': 'Evakuatora aprēķins un remonta pieteikums',
+          'booking.note': 'Evakuatora izmaksas balstītas uz draivs.lv publicētajiem tarifiem. Remonta izmaksas tiek saskaņotas individuāli pēc diagnostikas.',
+          'tab.towCode': '01 / AUTO EVAKUĀCIJA 24/7',
+          'tab.towTitle': 'Auto evakuatora izmaksu kalkulators',
+          'tab.towMeta': 'Rīga €50 · Pierīga €65 · Ārpus Rīgas €0.85/km (+PVN)',
+          'tab.repairCode': '02 / SERVISA PIERAKSTS',
+          'tab.repairTitle': 'Auto remonta pieteikums',
+          'tab.repairMeta': 'P.–Pk. 08:00–18:00 · +371 27 00 11 77',
+          'tow.zoneLabel': 'Maršruta zona',
+          'tow.zoneHint': 'Publicētie draivs.lv tarifi',
+          'tow.rigaName': 'Rīgas robežās',
+          'tow.rigaDesc': 'Fiksēts tarifs pilsētas robežās',
+          'tow.pierigaName': 'Pierīga',
+          'tow.pierigaDesc': 'Līdz 20 km ap Rīgu',
+          'tow.outsideName': 'Ārpus Rīgas',
+          'tow.outsideDesc': 'Aprēķins pēc kilometrāžas',
+          'tow.plusVat': '(+PVN)',
+          'tow.distLabel': 'Attālums (ārpus Rīgas)',
+          'tow.distHintInactive': 'Aktīvs zonai “Ārpus Rīgas”',
+          'tow.distHintActive': 'Ievadiet aptuveno attālumu (km)',
+          'tow.distRateLabel': 'Tarifs: €0.85 par km (+PVN)',
+          'tow.vatTitle': 'Parādīt summu ar PVN 21%',
+          'tow.vatSub': 'Pārslēgt starp cenu bez PVN un orientējošu gala summu ar nodokli',
+          'tow.noteLabel': 'Atrašanās vieta / piezīme (pēc izvēles)',
+          'tow.notePlaceholder': 'Piem., Ķengarags pie Maskavas ielas, nevar iedarbināt',
+          'tow.outKicker': 'ORIENTĒJOŠĀ SUMMA',
+          'tow.bdZone': 'Zona',
+          'tow.bdBase': 'Summa bez PVN',
+          'tow.bdVat': 'PVN 21%',
+          'tow.bdGross': 'Kopā ar PVN 21%',
+          'tow.disclaimer': 'Orientējošs aprēķins pēc draivs.lv publicētajiem tarifiem. Gala summa tiek apstiprināta pa tālruni pirms evakuatora izbraukšanas.',
+          'tow.callBtn': 'Izsaukt evakuatoru · 27 00 11 99',
+          'tow.mailBtn': 'Nosūtīt e-pastu',
+          'tow.copyBtn': 'Kopēt aprēķinu',
+          'tow.stripTitle': 'PUBLICĒTIE EVAKUĀCIJAS TARIFI:',
+          'tow.strip1': 'Rīga: €50 (+PVN)',
+          'tow.strip2': 'Pierīga (līdz 20 km): €65 (+PVN)',
+          'tow.strip3': 'Ārpus Rīgas: €0.85/km (+PVN)',
+          'tow.subNoVat': 'Bez PVN (ar PVN 21%: ',
+          'tow.subWithVat': 'Ar PVN 21% (bez PVN: ',
+          'tow.mailSubject': 'Auto evakuatora izsaukums — DRAIVS',
+          'tow.briefHead': 'EVAKUĀCIJAS APRĒĶINS — DRAIVS',
+          'tow.briefZone': 'Zona',
+          'tow.briefDist': 'Attālums',
+          'tow.briefRate': 'Tarifs',
+          'tow.briefNet': 'Bez PVN',
+          'tow.briefGross': 'Ar PVN 21%',
+          'tow.briefNote': 'Piezīme',
+          'tow.briefPhone': 'Dispečers 24/7: +371 27 00 11 99',
+          'repair.vehLabel': '1. Transportlīdzekļa klase',
+          'veh.car': 'Vieglais auto',
+          'veh.suv': '4×4 / Apvidus',
+          'veh.van': 'Komerctransports',
+          'veh.fleet': 'Autoparks',
+          'repair.srvLabel': '2. Nepieciešamie pakalpojumi',
+          'repair.clearBtn': 'Notīrīt izvēli',
+          'repair.detailsLabel': '3. Auto dati un piezīmes (pēc izvēles)',
+          'repair.plateLabel': 'Valsts reģistrācijas numurs',
+          'repair.platePlaceholder': 'Nr. zīme (piem. AB-1234)',
+          'repair.carLabel': 'Marka, modelis, gads',
+          'repair.carPlaceholder': 'Marka / modelis / gads',
+          'repair.noteLabel': 'Piezīme vai vēlamais laiks',
+          'repair.notePlaceholder': 'Aprakstiet simptomus vai vēlamo pieraksta laiku (P.–Pk. 08:00–18:00)',
+          'repair.outKicker': 'PIETEIKUMA KOPSAVILKUMS',
+          'repair.disclaimer': 'Darbu izmaksas un izpildes laiku apstiprinām individuāli pēc diagnostikas vai tālruņa sarunas. Bez slēptiem papilddarbiem.',
+          'repair.mailBtn': 'Nosūtīt uz info@draivs.lv',
+          'repair.callBtn': 'Zvanīt · 27 00 11 77',
+          'repair.copyBtn': 'Kopēt pieteikumu',
+          'repair.countSub': 'Izvēlēti pakalpojumi · cena pēc diagnostikas',
+          'repair.mailSubject': 'Auto remonta pieteikums — DRAIVS',
+          'repair.briefHead': 'REMONTA PIETEIKUMS — DRAIVS',
+          'repair.briefVeh': 'Klase',
+          'repair.briefSrv': 'Pakalpojumi',
+          'repair.briefNone': 'nav izvēlēti (vispārēja diagnostika / konsultācija)',
+          'repair.briefPlate': 'Nr. zīme',
+          'repair.briefCar': 'Auto',
+          'repair.briefNote': 'Piezīme',
+          'repair.briefContact': 'Pieraksts: +371 27 00 11 77 | info@draivs.lv',
+          'classes.eyebrow': 'APKALPOJAMIE TRANSPORTLĪDZEKĻI',
+          'classes.title': 'Četras transporta klases vienā darbnīcā',
+          'classes.note': 'Izvēlieties savu auto klasi, lai atvērtu remonta pieteikumu ar atzīmētu kategoriju.',
+          'classes.selectCta': 'Izvēlēties pieteikumā →',
+          'class1.title': 'Vieglie auto',
+          'class1.desc': 'Ikdienas apkopes, eļļas un siksnu maiņa, riepu serviss, ritošās daļas remonts un sagatavošana TA.',
+          'class2.title': 'Apvidus auto (4×4)',
+          'class2.desc': 'Pilnpiedziņas bremžu stenda pārbaudes, liela diametra riepu montāža uz Beissbarth stendiem un 3D savirze.',
+          'class3.title': 'Uzņēmumu autoparki',
+          'class3.desc': 'Plānota apkope un pārskatāma darbu saskaņošana uzņēmumu dienesta automašīnām.',
+          'class4.title': 'Komerctransports',
+          'class4.desc': 'Ritošās daļas, bremžu, metināšanas, virsbūves un tehniskās apkopes darbi darba transportam.',
+          'services.eyebrow': 'PAKALPOJUMU SARAKSTS · 01–12',
+          'services.title': 'Pilns darbnīcas pakalpojumu klāsts',
+          'services.note': 'Noklikšķiniet uz jebkuras rindas, lai pievienotu pakalpojumu remonta pieteikumam augstāk.',
+          'filter.all': 'Visi (12)',
+          'filter.chassis': 'Riepas un ritošā',
+          'filter.maint': 'Apkope un TA',
+          'filter.body': 'Virsbūve un metināšana',
+          'services.selectedLabel': 'Izvēlēti:',
+          'services.jumpBtn': 'Atvērt pieteikumu →',
+          'services.addBtn': '+ Pievienot',
+          'services.addedBtn': 'Izvēlēts',
+          'team.eyebrow': 'MŪSU KOMANDA',
+          'team.title': 'Pieci speciālisti, kas strādā ar jūsu auto',
+          'team.photoLink': 'Skatīt darbnīcas foto ↑',
+          'team.alens': 'Servisa vadītājs',
+          'team.sandis': 'Klientu menedžeris',
+          'team.ruslans': 'Vecākais mehāniķis',
+          'team.andrejs': 'Mehāniķis',
+          'team.boriss': 'Mehāniķis / savirze',
+          'trust.kicker': 'SAVSTARPĒJA UZTICĪBA',
+          'trust.quote': '“Par savu darbu mēs nesam atbildību — savas kļūdas izlabojam bez papildu samaksas.”',
+          'trust.sub': 'Atklāta komunikācija no pirmā zvana līdz atslēgu atdošanai: darbus un izmaksas saskaņojam pirms izpildes, bet padarītais darbs paliek mūsu atbildībā.',
+          'trust.row1Label': 'Darba laiks',
+          'trust.row1Val': 'P.–Pk. 08:00–18:00',
+          'trust.row2Label': 'Brīvdienās',
+          'trust.row2Val': 'S.–Sv. pēc pieraksta',
+          'trust.row3Label': 'Remonts',
+          'trust.row4Label': 'Evakuators 24/7',
+          'trust.row5Label': 'E-pasts',
+          'footer.addrLabel': 'Atrašanās vieta',
+          'footer.entry': 'Iebraukšana no Pelnu ielas',
+          'footer.area': 'Ķengarags, Rīga — ērta piebraukšana vieglajiem auto, 4×4 un komerctransportam.',
+          'footer.mapBtn': 'Atvērt kartē',
+          'footer.copyAddr': 'Kopēt adresi',
+          'footer.contactLabel': 'Tiešie tālruņi un e-pasts',
+          'footer.repairDesc': 'Auto remonts un pieraksts',
+          'footer.towDesc': 'Auto evakuācija visā Latvijā (24/7)',
+          'footer.mailDesc': 'E-pasts pieteikumiem un jautājumiem',
+          'footer.hoursLabel': 'Darba laiks un evakuatora tarifi',
+          'footer.weekdays': 'Pirmdiena – Piektdiena',
+          'footer.weekends': 'Sestdiena – Svētdiena',
+          'footer.byAppt': 'Pēc iepriekšēja pieraksta',
+          'footer.pierigaShort': 'Pierīga (līdz 20 km)',
+          'footer.previewNote': 'Koncepta priekšskats · Visi tarifi norādīti EUR + PVN',
+          'copied.ok': 'Nokopēts starpliktuvē.',
+          'copied.fail': 'Neizdevās nokopēt automātiski — iezīmējiet tekstu manuāli.'
+        },
+        en: {
+          pageTitle: 'DRAIVS Auto Service — Ķengarags, Riga | Repair & 24/7 Towing',
+          'demo.label': 'CONCEPT PREVIEW · draivs.lv',
+          'demo.extra': ' · Ķengarags, Riga',
+          'demo.cta': 'Calculator & booking →',
+          'brand.sub': 'ĶENGARAGS · RIGA',
+          'nav.booking': 'Calculator',
+          'nav.classes': 'Vehicles',
+          'nav.services': 'Services',
+          'nav.team': 'Team',
+          'nav.contacts': 'Contacts',
+          'nav.menu': 'Menu',
+          'nav.close': 'Close',
+          'nav.callRepair': 'Repair: +371 27 00 11 77',
+          'nav.callTow': 'Towing 24/7: +371 27 00 11 99',
+          'hero.eyebrow': 'PĀRMIJU IELA 23 · ĶENGARAGS, RIGA',
+          'hero.title': 'Auto service that stands behind every job.',
+          'hero.lead': 'Full-service garage for passenger cars, 4×4 SUVs, and commercial vans. German Beissbarth tire benches, 3D wheel alignment, brake testing, and 24/7 towing across Latvia.',
+          'hero.ctaRepair': 'Book a repair',
+          'hero.ctaTow': 'Call tow truck · 27 00 11 99',
+          'hero.spec1Label': 'Repairs & booking',
+          'hero.spec2Label': 'Working hours',
+          'hero.spec2Val': 'Mon–Fri 08:00–18:00',
+          'hero.spec2Sub': 'Sat–Sun by appointment',
+          'hero.spec3Label': 'Towing in Riga',
+          'hero.spec3Val': '€50 (+VAT)',
+          'hero.spec3Sub': '24/7 across Latvia',
+          'hero.imgAlt': 'DRAIVS Auto Service team inside their Ķengarags garage: Alens, Sandis, Ruslans, Andrejs, Boriss',
+          'hero.captionLeft': 'DRAIVS Workshop · Ķengarags',
+          'booking.eyebrow': 'WORKSHOP DISPATCH',
+          'booking.title': 'Tow-truck calculator & repair brief',
+          'booking.note': 'Tow-truck estimates use the exact rates published on draivs.lv. Repair pricing is quoted individually after inspection.',
+          'tab.towCode': '01 / 24/7 TOW TRUCK',
+          'tab.towTitle': 'Tow-truck rate calculator',
+          'tab.towMeta': 'Riga €50 · Greater Riga €65 · Outside Riga €0.85/km (+VAT)',
+          'tab.repairCode': '02 / SERVICE BOOKING',
+          'tab.repairTitle': 'Auto repair booking brief',
+          'tab.repairMeta': 'Mon–Fri 08:00–18:00 · +371 27 00 11 77',
+          'tow.zoneLabel': 'Dispatch zone',
+          'tow.zoneHint': 'Published draivs.lv rates',
+          'tow.rigaName': 'Within Riga',
+          'tow.rigaDesc': 'Flat rate inside Riga city limits',
+          'tow.pierigaName': 'Greater Riga',
+          'tow.pierigaDesc': 'Up to 20 km around Riga',
+          'tow.outsideName': 'Outside Riga',
+          'tow.outsideDesc': 'Calculated per kilometer',
+          'tow.plusVat': '(+VAT)',
+          'tow.distLabel': 'Distance (outside Riga)',
+          'tow.distHintInactive': 'Active for “Outside Riga” zone',
+          'tow.distHintActive': 'Enter approximate distance (km)',
+          'tow.distRateLabel': 'Rate: €0.85 per km (+VAT)',
+          'tow.vatTitle': 'Show total with 21% VAT',
+          'tow.vatSub': 'Switch between net rate (+VAT) and indicative gross total incl. tax',
+          'tow.noteLabel': 'Pickup location / note (optional)',
+          'tow.notePlaceholder': 'E.g., Ķengarags near Maskavas iela, engine won’t start',
+          'tow.outKicker': 'INDICATIVE TOTAL',
+          'tow.bdZone': 'Zone',
+          'tow.bdBase': 'Subtotal (excl. VAT)',
+          'tow.bdVat': 'VAT 21%',
+          'tow.bdGross': 'Total (incl. 21% VAT)',
+          'tow.disclaimer': 'Indicative estimate based on published draivs.lv rates. Final price is confirmed by phone prior to dispatch.',
+          'tow.callBtn': 'Call tow truck · 27 00 11 99',
+          'tow.mailBtn': 'Send by email',
+          'tow.copyBtn': 'Copy estimate',
+          'tow.stripTitle': 'PUBLISHED TOWING RATES:',
+          'tow.strip1': 'Riga: €50 (+VAT)',
+          'tow.strip2': 'Greater Riga (up to 20 km): €65 (+VAT)',
+          'tow.strip3': 'Outside Riga: €0.85/km (+VAT)',
+          'tow.subNoVat': 'Excl. VAT (incl. 21% VAT: ',
+          'tow.subWithVat': 'Incl. 21% VAT (excl. VAT: ',
+          'tow.mailSubject': 'Tow-truck dispatch request — DRAIVS',
+          'tow.briefHead': 'TOW-TRUCK ESTIMATE — DRAIVS',
+          'tow.briefZone': 'Zone',
+          'tow.briefDist': 'Distance',
+          'tow.briefRate': 'Rate',
+          'tow.briefNet': 'Excl. VAT',
+          'tow.briefGross': 'Incl. 21% VAT',
+          'tow.briefNote': 'Note',
+          'tow.briefPhone': '24/7 Dispatch: +371 27 00 11 99',
+          'repair.vehLabel': '1. Vehicle class',
+          'veh.car': 'Passenger car',
+          'veh.suv': '4×4 / SUV',
+          'veh.van': 'Commercial van',
+          'veh.fleet': 'Business fleet',
+          'repair.srvLabel': '2. Required services',
+          'repair.clearBtn': 'Clear selection',
+          'repair.detailsLabel': '3. Vehicle details & notes (optional)',
+          'repair.plateLabel': 'License plate',
+          'repair.platePlaceholder': 'Plate (e.g. AB-1234)',
+          'repair.carLabel': 'Make, model, year',
+          'repair.carPlaceholder': 'Make / model / year',
+          'repair.noteLabel': 'Notes or preferred time',
+          'repair.notePlaceholder': 'Describe symptoms or preferred drop-off time (Mon–Fri 08:00–18:00)',
+          'repair.outKicker': 'BOOKING BRIEF',
+          'repair.disclaimer': 'Repair pricing and turnaround are confirmed individually after inspection or phone consultation. No unapproved extras.',
+          'repair.mailBtn': 'Send to info@draivs.lv',
+          'repair.callBtn': 'Call · 27 00 11 77',
+          'repair.copyBtn': 'Copy brief',
+          'repair.countSub': 'Selected services · quoted after inspection',
+          'repair.mailSubject': 'Auto repair booking request — DRAIVS',
+          'repair.briefHead': 'REPAIR BRIEF — DRAIVS',
+          'repair.briefVeh': 'Class',
+          'repair.briefSrv': 'Services',
+          'repair.briefNone': 'none selected (general inspection / inquiry)',
+          'repair.briefPlate': 'Plate',
+          'repair.briefCar': 'Vehicle',
+          'repair.briefNote': 'Note',
+          'repair.briefContact': 'Booking: +371 27 00 11 77 | info@draivs.lv',
+          'classes.eyebrow': 'VEHICLES SERVICED',
+          'classes.title': 'Four vehicle classes under one roof',
+          'classes.note': 'Pick your vehicle class to open the repair brief with it pre-selected.',
+          'classes.selectCta': 'Select in brief →',
+          'class1.title': 'Passenger cars',
+          'class1.desc': 'Scheduled maintenance, oil and belt service, tire work, chassis repair, and CSDD inspection prep.',
+          'class2.title': '4×4 / SUVs',
+          'class2.desc': 'All-wheel-drive brake bench testing, large-rim tire work on Beissbarth benches, and 3D alignment.',
+          'class3.title': 'Company fleets',
+          'class3.desc': 'Planned servicing and straightforward coordination for business vehicle fleets.',
+          'class4.title': 'Commercial vans',
+          'class4.desc': 'Chassis, braking, welding, bodywork, and routine service work for light commercial vehicles.',
+          'services.eyebrow': 'SERVICE LEDGER · 01–12',
+          'services.title': 'Complete workshop capabilities',
+          'services.note': 'Click any row to add or remove that service directly in the repair brief above.',
+          'filter.all': 'All (12)',
+          'filter.chassis': 'Tires & chassis',
+          'filter.maint': 'Maintenance & MOT',
+          'filter.body': 'Body & welding',
+          'services.selectedLabel': 'Selected:',
+          'services.jumpBtn': 'Open brief →',
+          'services.addBtn': '+ Add',
+          'services.addedBtn': 'Selected',
+          'team.eyebrow': 'THE TEAM',
+          'team.title': 'Five specialists who handle your car',
+          'team.photoLink': 'View garage photo ↑',
+          'team.alens': 'Workshop Manager',
+          'team.sandis': 'Client Manager',
+          'team.ruslans': 'Senior Mechanic',
+          'team.andrejs': 'Mechanic',
+          'team.boriss': 'Mechanic / Alignment',
+          'trust.kicker': 'MUTUAL TRUST',
+          'trust.quote': '“We stand behind our work — if we make a mistake, we fix it at no extra cost.”',
+          'trust.sub': 'Clear communication from the first call to key handover: scope and cost are agreed upfront, and completed work remains our responsibility.',
+          'trust.row1Label': 'Working hours',
+          'trust.row1Val': 'Mon–Fri 08:00–18:00',
+          'trust.row2Label': 'Weekends',
+          'trust.row2Val': 'Sat–Sun by appointment',
+          'trust.row3Label': 'Repairs',
+          'trust.row4Label': 'Towing 24/7',
+          'trust.row5Label': 'Email',
+          'footer.addrLabel': 'Location',
+          'footer.entry': 'Entrance from Pelnu iela',
+          'footer.area': 'Ķengarags, Riga — direct access for passenger cars, 4×4 SUVs, and commercial vans.',
+          'footer.mapBtn': 'Open in Maps',
+          'footer.copyAddr': 'Copy address',
+          'footer.contactLabel': 'Direct lines & email',
+          'footer.repairDesc': 'Auto repair & booking',
+          'footer.towDesc': '24/7 towing across Latvia',
+          'footer.mailDesc': 'Email for bookings & inquiries',
+          'footer.hoursLabel': 'Opening hours & tow rates',
+          'footer.weekdays': 'Monday – Friday',
+          'footer.weekends': 'Saturday – Sunday',
+          'footer.byAppt': 'By prior appointment',
+          'footer.pierigaShort': 'Greater Riga (up to 20 km)',
+          'footer.previewNote': 'Concept preview · All published rates in EUR + VAT',
+          'copied.ok': 'Copied to clipboard.',
+          'copied.fail': 'Could not copy automatically — please select the text manually.'
+        }
+      };
+
+      var state = {
+        lang: 'lv',
+        activeTab: 'tow',
+        zone: 'riga',
+        distance: 100,
+        showVat: false,
+        towNote: '',
+        vehicle: 'car',
+        selectedServices: {},
+        filter: 'all'
+      };
+
+      function t(key) {
+        var dict = I18N[state.lang] || I18N.lv;
+        return Object.prototype.hasOwnProperty.call(dict, key) ? dict[key] : key;
+      }
+
+      function formatEur(num) {
+        return '€' + Number(num).toFixed(2);
+      }
+
+      function copyText(text, statusEl) {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard.writeText(text).then(function () {
+            showCopyStatus(statusEl, t('copied.ok'));
+          }).catch(function () {
+            fallbackCopy(text, statusEl);
+          });
+        } else {
+          fallbackCopy(text, statusEl);
+        }
+      }
+
+      function fallbackCopy(text, statusEl) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = false;
+        try {
+          ok = document.execCommand('copy');
+        } catch (err) {
+          ok = false;
+        }
+        document.body.removeChild(ta);
+        showCopyStatus(statusEl, ok ? t('copied.ok') : t('copied.fail'));
+      }
+
+      function showCopyStatus(el, msg) {
+        if (!el) return;
+        el.textContent = msg;
+        window.clearTimeout(el._timer);
+        el._timer = window.setTimeout(function () {
+          el.textContent = '';
+        }, 2800);
+      }
+
+      function switchTab(tabName) {
+        state.activeTab = tabName === 'repair' ? 'repair' : 'tow';
+        var tabTow = document.getElementById('tabTow');
+        var tabRepair = document.getElementById('tabRepair');
+        var panelTow = document.getElementById('panelTow');
+        var panelRepair = document.getElementById('panelRepair');
+        var isTow = state.activeTab === 'tow';
+        tabTow.setAttribute('aria-selected', isTow ? 'true' : 'false');
+        tabRepair.setAttribute('aria-selected', isTow ? 'false' : 'true');
+        panelTow.classList.toggle('active', isTow);
+        panelRepair.classList.toggle('active', !isTow);
+      }
+
+      function buildBookingCheckboxes() {
+        var container = document.getElementById('bookingCheckGrid');
+        container.textContent = '';
+        SERVICES.forEach(function (srv) {
+          var label = document.createElement('label');
+          label.className = 'check-item' + (state.selectedServices[srv.id] ? ' checked' : '');
+          label.setAttribute('data-srv-id', srv.id);
+
+          var input = document.createElement('input');
+          input.type = 'checkbox';
+          input.value = srv.id;
+          input.checked = Boolean(state.selectedServices[srv.id]);
+          input.addEventListener('change', function () {
+            toggleService(srv.id, input.checked);
+          });
+
+          var textWrap = document.createElement('span');
+          var titleSpan = document.createElement('span');
+          titleSpan.textContent = state.lang === 'lv' ? srv.lv : srv.en;
+          var codeSpan = document.createElement('span');
+          codeSpan.className = 'check-item-code';
+          codeSpan.textContent = srv.num;
+
+          textWrap.appendChild(titleSpan);
+          textWrap.appendChild(codeSpan);
+          label.appendChild(input);
+          label.appendChild(textWrap);
+          container.appendChild(label);
+        });
+      }
+
+      function buildServiceLedger() {
+        var container = document.getElementById('serviceLedger');
+        container.textContent = '';
+        SERVICES.forEach(function (srv) {
+          var isSelected = Boolean(state.selectedServices[srv.id]);
+          var row = document.createElement('div');
+          row.className = 'ledger-row' + (isSelected ? ' selected' : '');
+          row.setAttribute('data-srv-id', srv.id);
+          row.setAttribute('data-cat', srv.cat);
+          if (state.filter !== 'all' && srv.cat !== state.filter) {
+            row.hidden = true;
+          }
+
+          var num = document.createElement('div');
+          num.className = 'ledger-num';
+          num.textContent = srv.num;
+
+          var title = document.createElement('div');
+          title.className = 'ledger-title';
+          title.textContent = state.lang === 'lv' ? srv.lv : srv.en;
+
+          var desc = document.createElement('div');
+          desc.className = 'ledger-desc';
+          desc.textContent = state.lang === 'lv' ? srv.lvDesc : srv.enDesc;
+
+          var action = document.createElement('div');
+          action.className = 'ledger-action';
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'ledger-toggle';
+          btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+          btn.textContent = isSelected ? t('services.addedBtn') : t('services.addBtn');
+          btn.addEventListener('click', function (ev) {
+            ev.stopPropagation();
+            toggleService(srv.id);
+          });
+          action.appendChild(btn);
+
+          row.addEventListener('click', function () {
+            toggleService(srv.id);
+          });
+
+          row.appendChild(num);
+          row.appendChild(title);
+          row.appendChild(desc);
+          row.appendChild(action);
+          container.appendChild(row);
+        });
+      }
+
+      function toggleService(id, forced) {
+        var next = typeof forced === 'boolean' ? forced : !state.selectedServices[id];
+        if (next) {
+          state.selectedServices[id] = true;
+        } else {
+          delete state.selectedServices[id];
+        }
+        syncServiceSelections();
+        updateRepairBrief();
+      }
+
+      function syncServiceSelections() {
+        var checkItems = document.querySelectorAll('#bookingCheckGrid .check-item');
+        checkItems.forEach(function (el) {
+          var id = el.getAttribute('data-srv-id');
+          var active = Boolean(state.selectedServices[id]);
+          el.classList.toggle('checked', active);
+          var cb = el.querySelector('input[type="checkbox"]');
+          if (cb) cb.checked = active;
+        });
+
+        var rows = document.querySelectorAll('#serviceLedger .ledger-row');
+        rows.forEach(function (row) {
+          var id = row.getAttribute('data-srv-id');
+          var active = Boolean(state.selectedServices[id]);
+          row.classList.toggle('selected', active);
+          var btn = row.querySelector('.ledger-toggle');
+          if (btn) {
+            btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+            btn.textContent = active ? t('services.addedBtn') : t('services.addBtn');
+          }
+        });
+
+        var count = Object.keys(state.selectedServices).length;
+        document.getElementById('ledgerSelCount').textContent = String(count);
+        document.getElementById('repairCountOut').textContent = String(count);
+      }
+
+      function applyLedgerFilter() {
+        var rows = document.querySelectorAll('#serviceLedger .ledger-row');
+        rows.forEach(function (row) {
+          var cat = row.getAttribute('data-cat');
+          row.hidden = !(state.filter === 'all' || cat === state.filter);
+        });
+        var btns = document.querySelectorAll('#ledgerFilters .filter-btn');
+        btns.forEach(function (btn) {
+          btn.setAttribute('aria-pressed', btn.getAttribute('data-filter') === state.filter ? 'true' : 'false');
+        });
+      }
+
+      function updateTowCalc() {
+        var isOutside = state.zone === 'outside';
+        var distInput = document.getElementById('towDistance');
+        var distRange = document.getElementById('towRange');
+        var distBox = document.getElementById('distanceBox');
+        var distHint = document.getElementById('towDistHint');
+        var presetBtns = document.querySelectorAll('#distPresets .preset-btn');
+
+        distBox.classList.toggle('disabled', !isOutside);
+        distInput.disabled = !isOutside;
+        distRange.disabled = !isOutside;
+        distHint.textContent = isOutside ? t('tow.distHintActive') : t('tow.distHintInactive');
+        presetBtns.forEach(function (btn) {
+          btn.disabled = !isOutside;
+          btn.classList.toggle('active', Number(btn.getAttribute('data-km')) === state.distance);
+        });
+
+        var zoneOpts = document.querySelectorAll('#zoneGrid .zone-option');
+        zoneOpts.forEach(function (opt) {
+          var z = opt.getAttribute('data-zone');
+          opt.classList.toggle('selected', z === state.zone);
+          var r = opt.querySelector('input[type="radio"]');
+          if (r) r.checked = (z === state.zone);
+        });
+
+        var net = 0;
+        var zoneText = '';
+        var rateLine = '';
+        if (state.zone === 'riga') {
+          net = TOW_RATES.riga;
+          zoneText = t('tow.rigaName');
+          rateLine = formatEur(TOW_RATES.riga) + ' ' + t('tow.plusVat');
+        } else if (state.zone === 'pieriga') {
+          net = TOW_RATES.pieriga;
+          zoneText = t('tow.pierigaName') + (state.lang === 'lv' ? ' (līdz 20 km)' : ' (up to 20 km)');
+          rateLine = formatEur(TOW_RATES.pieriga) + ' ' + t('tow.plusVat');
+        } else {
+          net = state.distance * TOW_RATES.perKm;
+          zoneText = t('tow.outsideName') + ' (' + state.distance + ' km)';
+          rateLine = state.distance + ' km × €0.85/km';
+        }
+
+        var vat = net * VAT_RATE;
+        var gross = net + vat;
+
+        var totalEl = document.getElementById('towTotalPrice');
+        var subEl = document.getElementById('towPriceSub');
+        if (state.showVat) {
+          totalEl.textContent = formatEur(gross);
+          subEl.textContent = t('tow.subWithVat') + formatEur(net) + ')';
+        } else {
+          totalEl.textContent = formatEur(net);
+          subEl.textContent = t('tow.subNoVat') + formatEur(gross) + ')';
+        }
+
+        document.getElementById('bdZoneVal').textContent = zoneText;
+        document.getElementById('bdNetVal').textContent = formatEur(net);
+        document.getElementById('bdVatVal').textContent = formatEur(vat);
+        document.getElementById('bdGrossVal').textContent = formatEur(gross);
+
+        var lines = [
+          t('tow.briefHead'),
+          t('tow.briefZone') + ': ' + zoneText,
+          t('tow.briefRate') + ': ' + rateLine,
+          t('tow.briefNet') + ': ' + formatEur(net),
+          t('tow.briefGross') + ': ' + formatEur(gross)
+        ];
+        if (state.towNote.trim()) {
+          lines.push(t('tow.briefNote') + ': ' + state.towNote.trim());
+        }
+        lines.push(t('tow.briefPhone'));
+
+        var brief = lines.join('\n');
+        document.getElementById('towBrief').textContent = brief;
+        document.getElementById('towMailBtn').href =
+          'mailto:info@draivs.lv?subject=' + encodeURIComponent(t('tow.mailSubject')) +
+          '&body=' + encodeURIComponent(brief);
+      }
+
+      function updateRepairBrief() {
+        var vehBtns = document.querySelectorAll('#vehicleSeg .vehicle-seg-btn');
+        vehBtns.forEach(function (btn) {
+          btn.setAttribute('aria-pressed', btn.getAttribute('data-veh') === state.vehicle ? 'true' : 'false');
+        });
+
+        var vehLabel = t('veh.' + state.vehicle);
+        var chosen = SERVICES.filter(function (srv) {
+          return Boolean(state.selectedServices[srv.id]);
+        });
+
+        var plate = document.getElementById('repairPlate').value.trim().toUpperCase();
+        var car = document.getElementById('repairCar').value.trim();
+        var note = document.getElementById('repairNote').value.trim();
+
+        var lines = [
+          t('repair.briefHead'),
+          t('repair.briefVeh') + ': ' + vehLabel
+        ];
+        if (chosen.length === 0) {
+          lines.push(t('repair.briefSrv') + ': ' + t('repair.briefNone'));
+        } else {
+          lines.push(t('repair.briefSrv') + ':');
+          chosen.forEach(function (srv) {
+            lines.push('- ' + srv.num + ' ' + (state.lang === 'lv' ? srv.lv : srv.en));
+          });
+        }
+        if (plate) lines.push(t('repair.briefPlate') + ': ' + plate);
+        if (car) lines.push(t('repair.briefCar') + ': ' + car);
+        if (note) lines.push(t('repair.briefNote') + ': ' + note);
+        lines.push(t('repair.briefContact'));
+
+        var brief = lines.join('\n');
+        document.getElementById('repairCountOut').textContent = String(chosen.length);
+        document.getElementById('repairCountSub').textContent = t('repair.countSub');
+        document.getElementById('repairBrief').textContent = brief;
+        document.getElementById('repairMailBtn').href =
+          'mailto:info@draivs.lv?subject=' + encodeURIComponent(t('repair.mailSubject')) +
+          '&body=' + encodeURIComponent(brief);
+      }
+
+      function applyLanguage(lang) {
+        state.lang = lang === 'en' ? 'en' : 'lv';
+        document.documentElement.lang = state.lang;
+        document.title = t('pageTitle');
+
+        document.querySelectorAll('.lang-btn').forEach(function (btn) {
+          btn.setAttribute('aria-pressed', btn.getAttribute('data-lang') === state.lang ? 'true' : 'false');
+        });
+
+        document.querySelectorAll('[data-i18n]').forEach(function (el) {
+          var key = el.getAttribute('data-i18n');
+          el.textContent = t(key);
+        });
+
+        document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) {
+          var key = el.getAttribute('data-i18n-placeholder');
+          el.setAttribute('placeholder', t(key));
+        });
+
+        document.querySelectorAll('[data-i18n-alt]').forEach(function (el) {
+          var key = el.getAttribute('data-i18n-alt');
+          el.setAttribute('alt', t(key));
+        });
+
+        var menuBtn = document.getElementById('mobileMenuBtn');
+        var drawer = document.getElementById('mobileDrawer');
+        menuBtn.textContent = drawer.classList.contains('open') ? t('nav.close') : t('nav.menu');
+
+        buildBookingCheckboxes();
+        buildServiceLedger();
+        syncServiceSelections();
+        updateTowCalc();
+        updateRepairBrief();
+      }
+
+      function setDistance(rawVal) {
+        var n = Math.round(Number(rawVal));
+        if (!Number.isFinite(n) || n < 21) n = 21;
+        if (n > 500) n = 500;
+        state.distance = n;
+        document.getElementById('towDistance').value = String(n);
+        document.getElementById('towRange').value = String(Math.min(n, 350));
+        updateTowCalc();
+      }
+
+      function init() {
+        // Language toggle
+        document.querySelectorAll('.lang-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            applyLanguage(btn.getAttribute('data-lang'));
+          });
+        });
+
+        // Mobile drawer
+        var menuBtn = document.getElementById('mobileMenuBtn');
+        var drawer = document.getElementById('mobileDrawer');
+        menuBtn.addEventListener('click', function () {
+          var open = drawer.classList.toggle('open');
+          menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+          menuBtn.textContent = open ? t('nav.close') : t('nav.menu');
+        });
+        drawer.querySelectorAll('a').forEach(function (a) {
+          a.addEventListener('click', function () {
+            drawer.classList.remove('open');
+            menuBtn.setAttribute('aria-expanded', 'false');
+            menuBtn.textContent = t('nav.menu');
+          });
+        });
+
+        // Hero CTA switches to repair tab
+        document.getElementById('heroBookBtn').addEventListener('click', function () {
+          switchTab('repair');
+        });
+        document.getElementById('ledgerJumpBtn').addEventListener('click', function () {
+          switchTab('repair');
+        });
+
+        // Board tabs
+        document.getElementById('tabTow').addEventListener('click', function () {
+          switchTab('tow');
+        });
+        document.getElementById('tabRepair').addEventListener('click', function () {
+          switchTab('repair');
+        });
+
+        // Tow zone radios
+        document.querySelectorAll('#zoneGrid input[name="towZone"]').forEach(function (radio) {
+          radio.addEventListener('change', function () {
+            state.zone = radio.value;
+            updateTowCalc();
+          });
+        });
+
+        // Distance input / slider / presets
+        document.getElementById('towDistance').addEventListener('input', function (ev) {
+          var val = ev.target.value;
+          if (val === '') return;
+          var n = Math.round(Number(val));
+          if (Number.isFinite(n) && n >= 1) {
+            state.distance = Math.min(n, 500);
+            document.getElementById('towRange').value = String(Math.min(Math.max(state.distance, 21), 350));
+            updateTowCalc();
+          }
+        });
+        document.getElementById('towDistance').addEventListener('blur', function (ev) {
+          setDistance(ev.target.value);
+        });
+        document.getElementById('towRange').addEventListener('input', function (ev) {
+          setDistance(ev.target.value);
+        });
+        document.querySelectorAll('#distPresets .preset-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            setDistance(btn.getAttribute('data-km'));
+          });
+        });
+
+        // VAT toggle
+        document.getElementById('vatToggle').addEventListener('change', function (ev) {
+          state.showVat = ev.target.checked;
+          updateTowCalc();
+        });
+
+        // Tow note
+        document.getElementById('towNote').addEventListener('input', function (ev) {
+          state.towNote = ev.target.value;
+          updateTowCalc();
+        });
+
+        // Tow copy
+        document.getElementById('towCopyBtn').addEventListener('click', function () {
+          copyText(document.getElementById('towBrief').textContent, document.getElementById('towCopyStatus'));
+        });
+
+        // Vehicle selector inside repair brief
+        document.querySelectorAll('#vehicleSeg .vehicle-seg-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.vehicle = btn.getAttribute('data-veh');
+            updateRepairBrief();
+          });
+        });
+
+        // Vehicle class cards jump to repair tab + pre-select
+        document.querySelectorAll('[data-select-veh]').forEach(function (card) {
+          card.addEventListener('click', function () {
+            state.vehicle = card.getAttribute('data-select-veh');
+            switchTab('repair');
+            updateRepairBrief();
+            var target = document.getElementById('booking');
+            if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+        });
+
+        // Clear services
+        document.getElementById('clearServicesBtn').addEventListener('click', function () {
+          state.selectedServices = {};
+          syncServiceSelections();
+          updateRepairBrief();
+        });
+
+        // Repair text inputs
+        ['repairPlate', 'repairCar', 'repairNote'].forEach(function (id) {
+          document.getElementById(id).addEventListener('input', updateRepairBrief);
+        });
+
+        // Repair copy
+        document.getElementById('repairCopyBtn').addEventListener('click', function () {
+          copyText(document.getElementById('repairBrief').textContent, document.getElementById('repairCopyStatus'));
+        });
+
+        // Ledger filters
+        document.querySelectorAll('#ledgerFilters .filter-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.filter = btn.getAttribute('data-filter');
+            applyLedgerFilter();
+          });
+        });
+
+        // Copy address button
+        document.getElementById('copyAddrBtn').addEventListener('click', function () {
+          var addr = state.lang === 'lv'
+            ? 'Pārmiju iela 23, Rīga (iebraukšana no Pelnu ielas)'
+            : 'Pārmiju iela 23, Riga (entrance from Pelnu iela)';
+          copyText(addr, document.getElementById('addrCopyStatus'));
+        });
+
+        // Initial render
+        applyLanguage('lv');
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
