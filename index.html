@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; base-uri 'self'; form-action 'self';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; script-src 'self' 'unsafe-inline'; base-uri 'self'; form-action 'self';">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23141413'/%3E%3Ctext x='16' y='23' font-family='serif' font-size='20' fill='%23F2EFE9' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E">
@@ -14,21 +14,26 @@
   <style>
     :root { --paper:#F2EFE9; --ink:#141413; --muted:#5D5B56; --rule:#CFCAC0; }
     * { box-sizing:border-box; }
-    body { margin:0; background:var(--paper); color:var(--ink); font-family:'Inter',sans-serif; padding:48px 24px 64px; }
-    .wrap { max-width:980px; margin:0 auto; }
-    .meta { font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); padding-bottom:14px; border-bottom:1px solid var(--ink); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }
-    h1 { font-family:'Instrument Serif',serif; font-weight:400; font-size:clamp(42px,6vw,68px); line-height:1.02; margin:28px 0 10px; letter-spacing:-0.015em; }
+    body { margin:0; background:var(--paper); color:var(--ink); font-family:'Inter',sans-serif; padding:48px 24px 72px; }
+    .wrap { max-width:1020px; margin:0 auto; }
+    .meta { font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); padding-bottom:14px; border-bottom:1px solid var(--ink); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+    .meta-right { display:flex; align-items:center; gap:14px; }
+    .lang-toggle { display:inline-flex; border:1px solid var(--ink); }
+    .lang-btn { appearance:none; border:0; background:transparent; color:var(--ink); font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.06em; padding:4px 9px; cursor:pointer; }
+    .lang-btn.active { background:var(--ink); color:var(--paper); }
+    h1 { font-family:'Instrument Serif',serif; font-weight:400; font-size:clamp(42px,6vw,68px); line-height:1.02; margin:28px 0 12px; letter-spacing:-0.015em; }
     h1 em { font-style:italic; }
-    .lead { color:var(--muted); max-width:580px; font-size:15px; line-height:1.55; margin:0 0 40px; }
+    .lead { color:var(--muted); max-width:620px; font-size:15px; line-height:1.58; margin:0 0 38px; }
+    .batch-label { font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin:34px 0 10px; }
     .list { border-top:1px solid var(--ink); }
-    a.row { display:grid; grid-template-columns:64px 1.2fr 1.5fr 140px; gap:18px; align-items:baseline; padding:24px 0; border-bottom:1px solid var(--rule); text-decoration:none; color:inherit; transition:background .15s, padding-left .15s; }
+    a.row { display:grid; grid-template-columns:56px 1.15fr 1.65fr 130px; gap:18px; align-items:baseline; padding:22px 0; border-bottom:1px solid var(--rule); text-decoration:none; color:inherit; transition:background .15s, padding-left .15s; }
     a.row:hover { padding-left:10px; background:rgba(20,20,19,0.03); }
     .num { font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--muted); }
-    .name { font-family:'Instrument Serif',serif; font-size:32px; line-height:1; }
-    .desc { font-size:14px; color:var(--muted); line-height:1.45; }
-    .go { font-family:'JetBrains Mono',monospace; font-size:11px; text-transform:uppercase; letter-spacing:.08em; text-align:right; color:var(--ink); }
-    @media (max-width:720px) {
-      a.row { grid-template-columns:42px 1fr; gap:8px 12px; }
+    .name { font-family:'Instrument Serif',serif; font-size:31px; line-height:1.05; }
+    .desc { font-size:14px; color:var(--muted); line-height:1.48; }
+    .go { font-family:'JetBrains Mono',monospace; font-size:11px; text-transform:uppercase; letter-spacing:.08em; text-align:right; color:var(--ink); white-space:nowrap; }
+    @media (max-width:740px) {
+      a.row { grid-template-columns:40px 1fr; gap:8px 12px; }
       .desc, .go { grid-column:2; text-align:left; }
     }
   </style>
@@ -36,31 +41,112 @@
 <body>
   <div class="wrap">
     <div class="meta">
-      <span>Rīgas demo arhīvs</span>
-      <span>LV / EN · Mobilajām ierīcēm pielāgoti koncepti</span>
+      <span data-i18n="meta_left">Rīgas demo arhīvs</span>
+      <div class="meta-right">
+        <span data-i18n="meta_right">6 pielāgoti koncepti · LV / EN</span>
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" data-lang="lv">LV</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+      </div>
     </div>
-    <h1>Trīs vietējie uzņēmumi, <em>trīs atšķirīgi risinājumi.</em></h1>
-    <p class="lead">Ātri, droši un mobilajām ierīcēm pielāgoti mājaslapu uzlabojuma paraugi ar katra uzņēmuma īstajām fotogrāfijām, pakalpojumu datiem un praktiskiem kalkulatoriem.</p>
+    <h1 data-i18n-html="h1">Seši vietējie uzņēmumi, <em>seši atšķirīgi risinājumi.</em></h1>
+    <p class="lead" data-i18n="lead">Ātri, droši un mobilajām ierīcēm pielāgoti mājaslapu uzlabojuma paraugi ar uzņēmumu īstajām fotogrāfijām, pārbaudītiem pakalpojumu datiem un praktiskiem pieprasījumu kalkulatoriem.</p>
+
+    <div class="batch-label" data-i18n="b2">2. sērija — jauni koncepti</div>
+    <div class="list">
+      <a class="row" href="./printmix/">
+        <span class="num">04</span>
+        <span class="name">Printmix</span>
+        <span class="desc" data-i18n="d4">Digitālā, ofseta un tekstila druka (SIA PH Print) — Šveices CMYK tipogrāfijas paraugs, maketa vadlīnijas un drukas pasūtījuma specifikācija.</span>
+        <span class="go" data-i18n="open">Atvērt demo &rarr;</span>
+      </a>
+      <a class="row" href="./akvilon/">
+        <span class="num">05</span>
+        <span class="name">SIA Akvilon</span>
+        <span class="desc" data-i18n="d5">Dūmvadu, ventilācijas un skārda ražotājs kopš 1993. g. — tehniskais katalogs, CE/DoP standarti un objekta pieprasījuma veidlapa.</span>
+        <span class="go" data-i18n="open">Atvērt demo &rarr;</span>
+      </a>
+      <a class="row" href="./eurologi/">
+        <span class="num">06</span>
+        <span class="name">EUROLOGI SIA</span>
+        <span class="desc" data-i18n="d6">SCHÜCO PVC un alumīnija logu ražotājs (25 gadi tirgū) — mierīgs arhitektūras salons un interaktīvs loga izmēru pieprasījums ar rasējumu.</span>
+        <span class="go" data-i18n="open">Atvērt demo &rarr;</span>
+      </a>
+    </div>
+
+    <div class="batch-label" data-i18n="b1">1. sērija — pamata koncepti</div>
     <div class="list">
       <a class="row" href="./matriks/">
         <span class="num">01</span>
         <span class="name">MATRIKS</span>
-        <span class="desc">Izplūdes sistēmu serviss — industriāls dizains, darba cenas tāmes kalkulators un detaļu noliktavas arhīvs.</span>
-        <span class="go">Atvērt demo &rarr;</span>
+        <span class="desc" data-i18n="d1">Izplūdes sistēmu serviss — industriāls dizains, darba cenas tāmes kalkulators un detaļu noliktavas arhīvs.</span>
+        <span class="go" data-i18n="open">Atvērt demo &rarr;</span>
       </a>
       <a class="row" href="./gelacks/">
         <span class="num">02</span>
         <span class="name">SIA &laquo;Gelacks&raquo;</span>
-        <span class="desc">Pulverkrāsošana un skrošu strūklošana — tehniskais katalogs, 3D kameru gabarītu pārbaudītājs un RAL palete.</span>
-        <span class="go">Atvērt demo &rarr;</span>
+        <span class="desc" data-i18n="d2">Pulverkrāsošana un skrošu strūklošana — tehniskais katalogs, 3D kameru gabarītu pārbaudītājs un RAL palete.</span>
+        <span class="go" data-i18n="open">Atvērt demo &rarr;</span>
       </a>
       <a class="row" href="./totovet/">
         <span class="num">03</span>
         <span class="name">TOTO vet</span>
-        <span class="desc">Veterinārā ambulance Imantā (kopš 1995. g.) — mierīgs dizains, ārstu komanda un vizītes izmaksu plānotājs.</span>
-        <span class="go">Atvērt demo &rarr;</span>
+        <span class="desc" data-i18n="d3">Veterinārā ambulance Imantā (kopš 1995. g.) — mierīgs dizains, ārstu komanda un vizītes izmaksu plānotājs.</span>
+        <span class="go" data-i18n="open">Atvērt demo &rarr;</span>
       </a>
     </div>
   </div>
+  <script>
+    const DICT = {
+      lv: {
+        title: 'Mājaslapu uzlabojumu paraugi — Rīga',
+        meta_left: 'Rīgas demo arhīvs',
+        meta_right: '6 pielāgoti koncepti · LV / EN',
+        h1: 'Seši vietējie uzņēmumi, <em>seši atšķirīgi risinājumi.</em>',
+        lead: 'Ātri, droši un mobilajām ierīcēm pielāgoti mājaslapu uzlabojuma paraugi ar uzņēmumu īstajām fotogrāfijām, pārbaudītiem pakalpojumu datiem un praktiskiem pieprasījumu kalkulatoriem.',
+        b2: '2. sērija — jauni koncepti',
+        b1: '1. sērija — pamata koncepti',
+        open: 'Atvērt demo \u2192',
+        d1: 'Izplūdes sistēmu serviss — industriāls dizains, darba cenas tāmes kalkulators un detaļu noliktavas arhīvs.',
+        d2: 'Pulverkrāsošana un skrošu strūklošana — tehniskais katalogs, 3D kameru gabarītu pārbaudītājs un RAL palete.',
+        d3: 'Veterinārā ambulance Imantā (kopš 1995. g.) — mierīgs dizains, ārstu komanda un vizītes izmaksu plānotājs.',
+        d4: 'Digitālā, ofseta un tekstila druka (SIA PH Print) — Šveices CMYK tipogrāfijas paraugs, maketa vadlīnijas un drukas pasūtījuma specifikācija.',
+        d5: 'Dūmvadu, ventilācijas un skārda ražotājs kopš 1993. g. — tehniskais katalogs, CE/DoP standarti un objekta pieprasījuma veidlapa.',
+        d6: 'SCHÜCO PVC un alumīnija logu ražotājs (25 gadi tirgū) — mierīgs arhitektūras salons un interaktīvs loga izmēru pieprasījums ar rasējumu.'
+      },
+      en: {
+        title: 'Website Upgrade Previews — Riga',
+        meta_left: 'Riga demo archive',
+        meta_right: '6 bespoke concepts · LV / EN',
+        h1: 'Six local businesses, <em>six distinct directions.</em>',
+        lead: 'Fast, secure, mobile-ready website redesign previews built with real company photos, verified service details, and practical inquiry builders.',
+        b2: 'Batch 2 — new concepts',
+        b1: 'Batch 1 — core concepts',
+        open: 'Open demo \u2192',
+        d1: 'Exhaust service workshop — industrial design, labor estimate ledger, and stocked parts archive.',
+        d2: 'Powder coating and shot blasting — technical catalog, 3D chamber fit checker, and RAL palette.',
+        d3: 'Veterinary clinic in Imanta (since 1995) — calm editorial layout, doctors team, and visit fee planner.',
+        d4: 'Digital, offset, and textile print house (SIA PH Print) — Swiss CMYK specimen layout, artwork prep guide, and quote brief builder.',
+        d5: 'Chimney, ventilation, and sheet-metal manufacturer since 1993 — engineering catalog, CE/DoP standards, and project brief builder.',
+        d6: 'SCHÜCO PVC and aluminum window manufacturer (25 years in Latvia) — quiet architectural showroom and live SVG window spec builder.'
+      }
+    };
+    function setLang(lang) {
+      const d = DICT[lang] || DICT.lv;
+      document.documentElement.lang = lang;
+      document.title = d.title;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (d[k]) el.textContent = d[k];
+      });
+      document.querySelectorAll('[data-i18n-html]').forEach(el => {
+        const k = el.getAttribute('data-i18n-html');
+        if (d[k]) el.innerHTML = d[k];
+      });
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+    }
+    document.querySelectorAll('.lang-btn').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+  </script>
 </body>
 </html>

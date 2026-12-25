@@ -1,0 +1,2547 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; script-src 'self' 'unsafe-inline'; base-uri 'self'; form-action 'self';">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Printmix — Digitālā, ofseta un tekstila druka Rīgā | SIA PH Print</title>
+  <meta name="description" content="Printmix (SIA PH Print) — digitālā druka, ofseta druka, lielformāta plakāti, baneri un Kornit Storm Hexa tekstila apdruka Rīgā.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23F8F6F1'/%3E%3Crect x='2' y='2' width='28' height='28' fill='none' stroke='%23111110' stroke-width='1.5'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23111110' stroke-width='1.5'/%3E%3Cline x1='16' y1='4' x2='16' y2='28' stroke='%23D6006E' stroke-width='1.5'/%3E%3Cline x1='4' y1='16' x2='28' y2='16' stroke='%230095D9' stroke-width='1.5'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #F8F6F1;
+      --paper-tint: #EFECE4;
+      --stock: #FFFFFF;
+      --ink: #111110;
+      --muted: #5A5852;
+      --rule: #CFCBC2;
+      --rule-strong: #111110;
+      --cyan: #0095D9;
+      --magenta: #D6006E;
+      --yellow: #E5B800;
+      --font-display: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif;
+      --font-body: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --max-w: 1320px;
+      --pad-x: clamp(20px, 4vw, 48px);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 72px;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--magenta);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding-left: var(--pad-x);
+      padding-right: var(--pad-x);
+    }
+
+    /* Subtle Preview Strip */
+    .preview-strip {
+      background: var(--paper-tint);
+      border-bottom: 1px solid var(--rule);
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .preview-strip .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 6px;
+      padding-bottom: 6px;
+      flex-wrap: wrap;
+    }
+
+    .preview-strip strong {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .preview-strip-meta {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.01em;
+    }
+
+    /* Sticky Top Navigation */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(248, 246, 241, 0.96);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      height: 58px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .brand-word {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 20px;
+      letter-spacing: -0.04em;
+      line-height: 1;
+    }
+
+    .brand-legal {
+      font-size: 12px;
+      color: var(--muted);
+      border-left: 1px solid var(--rule);
+      padding-left: 10px;
+      line-height: 1;
+    }
+
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .site-nav a {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      transition: color 140ms ease;
+      white-space: nowrap;
+    }
+
+    .site-nav a:hover {
+      color: var(--ink);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--rule-strong);
+      background: transparent;
+      flex-shrink: 0;
+    }
+
+    .lang-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      padding: 5px 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      color: var(--muted);
+      transition: background-color 120ms ease, color 120ms ease;
+    }
+
+    .lang-btn.is-active {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .lang-btn:not(.is-active):hover {
+      color: var(--ink);
+    }
+
+    /* Hero Poster */
+    .hero {
+      position: relative;
+      padding-top: clamp(28px, 4.2vw, 52px);
+      padding-bottom: clamp(28px, 3.6vw, 44px);
+      border-bottom: 1px solid var(--rule-strong);
+    }
+
+    .hero-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.95fr);
+      gap: clamp(24px, 4vw, 56px);
+      align-items: end;
+    }
+
+    .reg-mark {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .hero-kicker {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.01em;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(2.6rem, 5.7vw, 5.1rem);
+      line-height: 0.94;
+      letter-spacing: -0.042em;
+      color: var(--ink);
+    }
+
+    .hero-title .dot-m {
+      color: var(--magenta);
+    }
+
+    .hero-lead {
+      margin: 22px 0 0;
+      max-width: 54ch;
+      font-size: clamp(15px, 1.15vw, 17px);
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-top: 26px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: var(--ink);
+      color: var(--paper);
+      border: 1px solid var(--ink);
+      padding: 13px 22px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 140ms ease, border-color 140ms ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--magenta);
+      border-color: var(--magenta);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--rule-strong);
+      padding: 13px 20px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 140ms ease, color 140ms ease;
+    }
+
+    .btn-ghost:hover {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .link-underline {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--ink);
+      border-bottom: 1px solid var(--ink);
+      padding-bottom: 2px;
+      transition: color 140ms ease, border-color 140ms ease;
+    }
+
+    .link-underline:hover {
+      color: var(--magenta);
+      border-color: var(--magenta);
+    }
+
+    /* Specimen Sheet Column in Hero */
+    .specimen-card {
+      background: var(--stock);
+      border: 1px solid var(--rule);
+      border-top: 3px solid var(--ink);
+      padding: 20px 22px 18px;
+    }
+
+    .specimen-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--rule);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .specimen-glyphs {
+      margin: 18px 0 16px;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: clamp(22px, 2.1vw, 30px);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .specimen-glyphs span {
+      display: block;
+      font-size: 15px;
+      font-weight: 400;
+      font-family: var(--font-body);
+      letter-spacing: 0.02em;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .specimen-facts {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      border-top: 1px solid var(--rule);
+    }
+
+    .specimen-facts li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--rule);
+      font-size: 13px;
+    }
+
+    .specimen-facts li:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .specimen-facts .k {
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .specimen-facts .v {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink);
+      text-align: right;
+    }
+
+    /* CMYK Ink-Control Registration Bar */
+    .cmyk-bar-wrap {
+      margin-top: clamp(26px, 3vw, 38px);
+      padding-top: 14px;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .ink-strip {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .ink-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 0;
+      border: 1px solid var(--rule);
+      background: var(--stock);
+    }
+
+    .ink-swatch {
+      width: 28px;
+      height: 18px;
+      display: inline-block;
+    }
+
+    .ink-c { background: var(--cyan); }
+    .ink-m { background: var(--magenta); }
+    .ink-y { background: var(--yellow); }
+    .ink-k { background: var(--ink); }
+
+    .ink-step-1 { background: #2D2D2B; }
+    .ink-step-2 { background: #5A5852; }
+    .ink-step-3 { background: #8E8B84; }
+    .ink-step-4 { background: #C2BEB4; }
+    .ink-step-5 { background: #E7E3D9; }
+
+    .ink-labels {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.03em;
+    }
+
+    .cmyk-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* Section Headings */
+    .section {
+      padding-top: clamp(48px, 6.2vw, 84px);
+      padding-bottom: clamp(48px, 6.2vw, 84px);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: clamp(26px, 3vw, 40px);
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(1.9rem, 3.2vw, 2.75rem);
+      line-height: 1.02;
+      letter-spacing: -0.035em;
+    }
+
+    .section-sub {
+      margin: 0;
+      max-width: 48ch;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    /* Interactive Print Spec & Quote Brief Builder */
+    .builder-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 1.38fr) minmax(0, 0.92fr);
+      border: 1px solid var(--rule-strong);
+      background: var(--stock);
+    }
+
+    .builder-controls {
+      padding: clamp(20px, 3vw, 32px);
+      border-right: 1px solid var(--rule);
+    }
+
+    .field-block {
+      padding-bottom: 22px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .field-block:last-child {
+      padding-bottom: 0;
+      margin-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .field-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0;
+      border-top: 1px solid var(--rule);
+      border-left: 1px solid var(--rule);
+    }
+
+    .prod-btn {
+      appearance: none;
+      text-align: left;
+      background: var(--stock);
+      border: 0;
+      border-right: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      padding: 12px 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      transition: background-color 120ms ease, color 120ms ease;
+    }
+
+    .prod-btn:hover {
+      background: var(--paper);
+    }
+
+    .prod-btn.is-active {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .prod-btn .prod-name {
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.25;
+    }
+
+    .prod-btn .prod-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .prod-btn.is-active .prod-tag {
+      color: #D7D3C8;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .control-select,
+    .control-input,
+    .control-textarea {
+      width: 100%;
+      background: var(--paper);
+      border: 1px solid var(--rule-strong);
+      border-radius: 0;
+      padding: 10px 12px;
+      font-size: 14px;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .control-select {
+      appearance: none;
+      background-image: linear-gradient(45deg, transparent 50%, var(--ink) 50%), linear-gradient(135deg, var(--ink) 50%, transparent 50%);
+      background-position: calc(100% - 16px) 50%, calc(100% - 11px) 50%;
+      background-size: 5px 5px, 5px 5px;
+      background-repeat: no-repeat;
+      padding-right: 32px;
+      cursor: pointer;
+    }
+
+    .control-textarea {
+      resize: vertical;
+      min-height: 68px;
+      font-family: var(--font-body);
+    }
+
+    .control-select:focus,
+    .control-input:focus,
+    .control-textarea:focus {
+      outline: 2px solid var(--cyan);
+      outline-offset: -1px;
+      background-color: var(--stock);
+    }
+
+    .qty-row {
+      display: flex;
+      align-items: stretch;
+      gap: 0;
+    }
+
+    .qty-step {
+      width: 40px;
+      background: var(--paper);
+      border: 1px solid var(--rule-strong);
+      cursor: pointer;
+      font-family: var(--font-mono);
+      font-size: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .qty-step:hover {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .qty-input {
+      width: 100%;
+      min-width: 0;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 500;
+      border-top: 1px solid var(--rule-strong);
+      border-bottom: 1px solid var(--rule-strong);
+      border-left: 0;
+      border-right: 0;
+      background: var(--stock);
+      padding: 9px 8px;
+      -moz-appearance: textfield;
+    }
+
+    .qty-input::-webkit-outer-spin-button,
+    .qty-input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .preset-btn {
+      background: transparent;
+      border: 1px solid var(--rule);
+      padding: 4px 9px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 120ms ease;
+    }
+
+    .preset-btn:hover,
+    .preset-btn.is-active {
+      border-color: var(--ink);
+      color: var(--ink);
+      background: var(--paper);
+    }
+
+    .seg-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0;
+      border: 1px solid var(--rule-strong);
+    }
+
+    .seg-btn {
+      flex: 1 1 auto;
+      appearance: none;
+      background: var(--stock);
+      border: 0;
+      border-right: 1px solid var(--rule);
+      padding: 10px 10px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 120ms ease, color 120ms ease;
+      white-space: nowrap;
+    }
+
+    .seg-btn:last-child {
+      border-right: 0;
+    }
+
+    .seg-btn.is-active {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .check-row input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      margin: 2px 0 0;
+      accent-color: var(--magenta);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .custom-size-wrap {
+      margin-top: 10px;
+      display: none;
+    }
+
+    .custom-size-wrap.is-open {
+      display: block;
+    }
+
+    /* Live Output Summary Ticket */
+    .builder-output {
+      display: flex;
+      flex-direction: column;
+      background: var(--paper);
+      border-top: 3px solid var(--magenta);
+      padding: clamp(20px, 2.8vw, 28px);
+    }
+
+    .output-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--rule-strong);
+      margin-bottom: 16px;
+    }
+
+    .output-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .output-code {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--magenta);
+    }
+
+    .summary-dl {
+      margin: 0 0 16px;
+      padding: 0;
+    }
+
+    .summary-row {
+      display: grid;
+      grid-template-columns: 118px minmax(0, 1fr);
+      gap: 10px;
+      padding: 7px 0;
+      border-bottom: 1px solid var(--rule);
+      font-size: 13px;
+      align-items: baseline;
+    }
+
+    .summary-row dt {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .summary-row dd {
+      margin: 0;
+      font-weight: 500;
+      color: var(--ink);
+      word-break: break-word;
+    }
+
+    .summary-pre {
+      margin: 0 0 18px;
+      padding: 12px;
+      background: var(--stock);
+      border: 1px solid var(--rule);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--ink);
+      max-height: 210px;
+      overflow-y: auto;
+    }
+
+    .output-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: auto;
+    }
+
+    .output-actions .btn-primary,
+    .output-actions .btn-ghost {
+      width: 100%;
+    }
+
+    .copy-status {
+      min-height: 18px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--cyan);
+      margin-top: 2px;
+    }
+
+    .output-note {
+      margin: 12px 0 0;
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--muted);
+      border-top: 1px solid var(--rule);
+      padding-top: 12px;
+    }
+
+    /* 2-Column Service Ledger */
+    .ledger-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: clamp(28px, 4.5vw, 64px);
+    }
+
+    .ledger-col {
+      border-top: 1px solid var(--rule-strong);
+    }
+
+    .ledger-row {
+      display: grid;
+      grid-template-columns: 34px minmax(0, 1fr) auto;
+      gap: 14px;
+      align-items: baseline;
+      padding: 15px 0;
+      border-bottom: 1px solid var(--rule);
+      transition: background-color 120ms ease;
+    }
+
+    .ledger-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .ledger-body {
+      min-width: 0;
+    }
+
+    .ledger-name {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    .ledger-desc {
+      margin: 3px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .ledger-cta {
+      appearance: none;
+      background: transparent;
+      border: 0;
+      padding: 2px 0;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+      border-bottom: 1px solid transparent;
+      transition: color 120ms ease, border-color 120ms ease;
+    }
+
+    .ledger-cta:hover {
+      color: var(--magenta);
+      border-color: var(--magenta);
+    }
+
+    /* Kornit Storm Hexa Highlight Strip */
+    .textile-band {
+      background: var(--ink);
+      color: var(--paper);
+      padding-top: clamp(44px, 5.5vw, 68px);
+      padding-bottom: clamp(44px, 5.5vw, 68px);
+      border-top: 3px solid var(--cyan);
+    }
+
+    .textile-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
+      gap: clamp(24px, 4vw, 56px);
+      align-items: center;
+    }
+
+    .textile-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--cyan);
+      letter-spacing: 0.03em;
+      margin-bottom: 12px;
+    }
+
+    .textile-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(2rem, 3.8vw, 3.35rem);
+      line-height: 0.98;
+      letter-spacing: -0.038em;
+      color: var(--paper);
+    }
+
+    .textile-lead {
+      margin: 16px 0 0;
+      max-width: 52ch;
+      font-size: 15px;
+      line-height: 1.55;
+      color: #D7D3C8;
+    }
+
+    .textile-spec {
+      border-left: 1px solid #3A3936;
+      padding-left: clamp(20px, 3vw, 36px);
+    }
+
+    .ink-keys {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .ink-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid #3A3936;
+      padding: 4px 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #D7D3C8;
+    }
+
+    .ink-dot-sq {
+      width: 9px;
+      height: 9px;
+      display: inline-block;
+    }
+
+    .textile-points {
+      margin: 0 0 22px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .textile-points li {
+      padding: 8px 0;
+      border-bottom: 1px solid #2B2A28;
+      font-size: 14px;
+      color: var(--paper);
+    }
+
+    .textile-points li:first-child {
+      border-top: 1px solid #2B2A28;
+    }
+
+    .btn-invert {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: var(--paper);
+      color: var(--ink);
+      border: 1px solid var(--paper);
+      padding: 12px 20px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+    }
+
+    .btn-invert:hover {
+      background: var(--cyan);
+      border-color: var(--cyan);
+      color: var(--ink);
+    }
+
+    /* File Prep 3 Columns */
+    .prep-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 1px solid var(--rule-strong);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .prep-col {
+      padding: 26px 28px 26px 0;
+      border-right: 1px solid var(--rule);
+    }
+
+    .prep-col:nth-child(2) {
+      padding-left: 28px;
+    }
+
+    .prep-col:last-child {
+      padding-left: 28px;
+      padding-right: 0;
+      border-right: 0;
+    }
+
+    .prep-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--magenta);
+      margin-bottom: 8px;
+    }
+
+    .prep-title {
+      margin: 0 0 12px;
+      font-family: var(--font-display);
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+
+    .prep-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .prep-list li {
+      padding: 8px 0;
+      border-top: 1px solid var(--rule);
+      font-size: 14px;
+      color: var(--ink);
+      line-height: 1.45;
+    }
+
+    .prep-list code {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      background: var(--paper-tint);
+      padding: 1px 5px;
+    }
+
+    .prep-note {
+      margin-top: 22px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Footer Colophon */
+    .site-footer {
+      padding-top: clamp(40px, 5vw, 64px);
+      padding-bottom: 32px;
+      background: var(--paper);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr 1.15fr 0.7fr;
+      gap: clamp(24px, 3vw, 40px);
+      padding-bottom: 36px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .footer-brand {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 22px;
+      letter-spacing: -0.04em;
+      margin: 0 0 8px;
+    }
+
+    .footer-heading {
+      margin: 0 0 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    .footer-text {
+      margin: 0 0 6px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+
+    .footer-mono {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .footer-links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .footer-links li {
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+
+    .footer-links a:hover {
+      color: var(--magenta);
+    }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-top: 20px;
+      font-size: 12px;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1080px) {
+      .hero-grid,
+      .builder-shell,
+      .textile-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .builder-controls {
+        border-right: 0;
+        border-bottom: 1px solid var(--rule);
+      }
+
+      .textile-spec {
+        border-left: 0;
+        border-top: 1px solid #3A3936;
+        padding-left: 0;
+        padding-top: 24px;
+      }
+
+      .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 860px) {
+      .site-nav {
+        display: none;
+      }
+
+      .ledger-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .ledger-col + .ledger-col {
+        border-top: 0;
+      }
+
+      .prep-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .prep-col,
+      .prep-col:nth-child(2),
+      .prep-col:last-child {
+        padding: 22px 0;
+        border-right: 0;
+        border-bottom: 1px solid var(--rule);
+      }
+
+      .prep-col:last-child {
+        border-bottom: 0;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .brand-legal {
+        display: none;
+      }
+
+      .product-grid,
+      .row-2,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .prod-btn {
+        padding: 11px 12px;
+      }
+
+      .seg-row {
+        flex-direction: column;
+      }
+
+      .seg-btn {
+        border-right: 0;
+        border-bottom: 1px solid var(--rule);
+        text-align: left;
+      }
+
+      .seg-btn:last-child {
+        border-bottom: 0;
+      }
+
+      .summary-row {
+        grid-template-columns: 1fr;
+        gap: 2px;
+      }
+
+      .ledger-row {
+        grid-template-columns: 28px minmax(0, 1fr);
+        gap: 10px;
+      }
+
+      .ledger-cta {
+        grid-column: 2;
+        justify-self: start;
+        margin-top: 4px;
+      }
+
+      .hero-actions .btn-primary,
+      .hero-actions .link-underline {
+        width: auto;
+      }
+
+      .specimen-facts li {
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .specimen-facts .v {
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .header-inner {
+        height: 54px;
+      }
+
+      .brand-word {
+        font-size: 18px;
+      }
+
+      .hero-title {
+        font-size: 2.35rem;
+      }
+
+      .btn-primary,
+      .btn-ghost {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Clean unobtrusive demo strip -->
+  <div class="preview-strip">
+    <div class="container">
+      <span data-i18n="demoNotice">Priekšskatījuma koncepts uzņēmumam Printmix (SIA PH Print) — sagatavots kā mūsdienīgas vietnes paraugs.</span>
+      <span class="preview-strip-meta">Rīga · LV-1073</span>
+    </div>
+  </div>
+
+  <!-- Sticky Single-Line Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Printmix">
+        <svg class="brand-mark" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <circle cx="10" cy="10" r="5.5" stroke="#111110" stroke-width="1.2"/>
+          <line x1="10" y1="1" x2="10" y2="19" stroke="#D6006E" stroke-width="1.2"/>
+          <line x1="1" y1="10" x2="19" y2="10" stroke="#0095D9" stroke-width="1.2"/>
+        </svg>
+        <span class="brand-word">Printmix</span>
+        <span class="brand-legal">SIA PH Print</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Galvenā navigācija" data-i18n-aria="navAria">
+        <a href="#brief" data-i18n="navBrief">Pasūtījums</a>
+        <a href="#services" data-i18n="navServices">Pakalpojumi</a>
+        <a href="#textile" data-i18n="navTextile">Tekstils</a>
+        <a href="#prep" data-i18n="navPrep">Makets</a>
+        <a href="#contact" data-i18n="navContact">Kontakti</a>
+      </nav>
+
+      <div class="header-right">
+        <div class="lang-switch" role="group" aria-label="Valodas izvēle" data-i18n-aria="langAria">
+          <button type="button" class="lang-btn is-active" data-lang="lv" aria-pressed="true">LV</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Asymmetric Swiss CMYK Poster Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="hero-kicker">
+              <svg class="reg-mark" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <circle cx="8" cy="8" r="4.5" stroke="#111110" stroke-width="0.9"/>
+                <line x1="8" y1="0.5" x2="8" y2="15.5" stroke="#111110" stroke-width="0.9"/>
+                <line x1="0.5" y1="8" x2="15.5" y2="8" stroke="#111110" stroke-width="0.9"/>
+              </svg>
+              <span data-i18n="heroKicker">Rēzeknes iela 5b, Rīga · P.–Pk. 08:00–17:00</span>
+            </div>
+
+            <h1 class="hero-title" data-i18n-html="heroTitle">Digitālā, ofseta<br>un tekstila druka<br>Rīgā<span class="dot-m">.</span></h1>
+
+            <p class="hero-lead" data-i18n="heroLead">
+              Vizītkartes, brošūras, uzlīmes, lielformāta plakāti, baneri un tiešā tekstila apdruka ar Kornit Storm Hexa. Ātrās drukas (print on demand) un 24h izpildes iespēju saskaņojam atsevišķiem darbiem.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#brief" class="btn-primary" data-i18n="heroCtaPrimary">Sastādīt drukas pieprasījumu</a>
+              <a href="mailto:evita.z@printmix.lv" class="link-underline">evita.z@printmix.lv</a>
+            </div>
+          </div>
+
+          <aside class="specimen-card" aria-label="Tipogrāfijas paraugs un kontakti" data-i18n-aria="specimenAria">
+            <div class="specimen-head">
+              <span>SIA PH Print</span>
+              <span>LV40003703965</span>
+            </div>
+            <div class="specimen-glyphs">
+              Ā Č Ē Ģ Ī Ķ Ļ Ņ Š Ū Ž
+              <span>a ā b c č d e ē f g ģ h i ī j k ķ l ļ m n ņ</span>
+            </div>
+            <ul class="specimen-facts">
+              <li>
+                <span class="k" data-i18n="factContactLabel">Projektu vadītāja</span>
+                <span class="v">Evita</span>
+              </li>
+              <li>
+                <span class="k" data-i18n="factPhoneLabel">Tālrunis</span>
+                <span class="v"><a href="tel:+37127099918">+371 27099918</a></span>
+              </li>
+              <li>
+                <span class="k" data-i18n="factHoursLabel">Darba laiks</span>
+                <span class="v" data-i18n="factHoursVal">P.–Pk. 08:00–17:00</span>
+              </li>
+              <li>
+                <span class="k" data-i18n="factTextileLabel">Tekstila iekārta</span>
+                <span class="v">Kornit Storm Hexa</span>
+              </li>
+            </ul>
+          </aside>
+        </div>
+
+        <!-- Authentic CMYK Registration & Ink-Control Proof Bar -->
+        <div class="cmyk-bar-wrap" aria-hidden="true">
+          <div class="ink-strip">
+            <div class="ink-group">
+              <span class="ink-swatch ink-c"></span>
+              <span class="ink-swatch ink-m"></span>
+              <span class="ink-swatch ink-y"></span>
+              <span class="ink-swatch ink-k"></span>
+            </div>
+            <span class="ink-labels">C · M · Y · K</span>
+            <div class="ink-group">
+              <span class="ink-swatch ink-k"></span>
+              <span class="ink-swatch ink-step-1"></span>
+              <span class="ink-swatch ink-step-2"></span>
+              <span class="ink-swatch ink-step-3"></span>
+              <span class="ink-swatch ink-step-4"></span>
+              <span class="ink-swatch ink-step-5"></span>
+            </div>
+          </div>
+          <div class="cmyk-meta">
+            <span>CMYK / PDF-X / +3 mm bleed</span>
+            <svg class="reg-mark" viewBox="0 0 16 16" fill="none">
+              <circle cx="8" cy="8" r="4.5" stroke="#5A5852" stroke-width="0.9"/>
+              <line x1="8" y1="0.5" x2="8" y2="15.5" stroke="#D6006E" stroke-width="0.9"/>
+              <line x1="0.5" y1="8" x2="15.5" y2="8" stroke="#0095D9" stroke-width="0.9"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Print Spec & Quote Brief Builder -->
+    <section id="brief" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" data-i18n="briefHeading">Drukas specifikācija un pieprasījums</h2>
+          <p class="section-sub" data-i18n="briefSub">
+            Izvēlieties izstrādājumu un parametrus — lapa sagatavos skaidru tehnisko aprakstu e-pastam projektu vadītājai Evitai. Cenas tiek aprēķinātas individuāli pēc tirāžas un materiāla.
+          </p>
+        </div>
+
+        <div class="builder-shell">
+          <div class="builder-controls">
+            <!-- 1. Product Type -->
+            <div class="field-block">
+              <span class="field-label" data-i18n="labelProduct">1. Izstrādājums</span>
+              <div class="product-grid" id="productGrid" role="group" aria-label="Izstrādājuma izvēle" data-i18n-aria="productGroupAria"></div>
+            </div>
+
+            <!-- 2. Format & Quantity -->
+            <div class="field-block">
+              <div class="row-2">
+                <div>
+                  <label class="field-label" for="formatSelect" data-i18n="labelFormat">2. Formāts / izmērs</label>
+                  <select id="formatSelect" class="control-select"></select>
+                  <div class="custom-size-wrap" id="customSizeWrap">
+                    <input type="text" id="customSizeInput" class="control-input" data-i18n-placeholder="customSizePlaceholder" placeholder="Piem., 240 × 170 mm">
+                  </div>
+                </div>
+                <div>
+                  <label class="field-label" for="qtyInput" data-i18n="labelQty">3. Tirāža (gab.)</label>
+                  <div class="qty-row">
+                    <button type="button" class="qty-step" id="qtyMinus" aria-label="Samazināt tirāžu" data-i18n-aria="qtyMinusAria">−</button>
+                    <input type="number" id="qtyInput" class="qty-input" min="1" max="100000" value="250">
+                    <button type="button" class="qty-step" id="qtyPlus" aria-label="Palielināt tirāžu" data-i18n-aria="qtyPlusAria">+</button>
+                  </div>
+                  <div class="preset-row" id="qtyPresets"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3. Sides / Print Mode -->
+            <div class="field-block">
+              <span class="field-label" data-i18n="labelSides">4. Apdruka / puses</span>
+              <div class="seg-row" id="sidesGroup" role="group"></div>
+            </div>
+
+            <!-- 4. Paper / Material & Finishing -->
+            <div class="field-block">
+              <div class="row-2">
+                <div>
+                  <label class="field-label" for="paperSelect" data-i18n="labelPaper">5. Papīrs / materiāls</label>
+                  <select id="paperSelect" class="control-select"></select>
+                </div>
+                <div>
+                  <label class="field-label" for="finishSelect" data-i18n="labelFinish">6. Pēcapstrāde</label>
+                  <select id="finishSelect" class="control-select"></select>
+                </div>
+              </div>
+              <label class="check-row">
+                <input type="checkbox" id="urgentCheck">
+                <span data-i18n="urgentLabel">Nepieciešama ātrā druka (print on demand / saskaņot 24h izpildes iespēju)</span>
+              </label>
+            </div>
+
+            <!-- 5. Optional Contact & Note -->
+            <div class="field-block">
+              <div class="row-2">
+                <div>
+                  <label class="field-label" for="clientName" data-i18n="labelClientName">Vārds / uzņēmums (pēc izvēles)</label>
+                  <input type="text" id="clientName" class="control-input" data-i18n-placeholder="clientNamePlaceholder" placeholder="Vārds, SIA">
+                </div>
+                <div>
+                  <label class="field-label" for="clientContact" data-i18n="labelClientContact">E-pasts vai tālrunis (pēc izvēles)</label>
+                  <input type="text" id="clientContact" class="control-input" data-i18n-placeholder="clientContactPlaceholder" placeholder="vards@uznemums.lv">
+                </div>
+              </div>
+              <div style="margin-top: 14px;">
+                <label class="field-label" for="extraNote" data-i18n="labelNote">Piezīmes vai fails (pēc izvēles)</label>
+                <textarea id="extraNote" class="control-textarea" data-i18n-placeholder="notePlaceholder" placeholder="Piem., makets PDF/X gatavs, vai nepieciešama maketa sagatavošana / paraugs."></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Spec Ticket -->
+          <aside class="builder-output" aria-live="polite">
+            <div class="output-top">
+              <h3 class="output-title" data-i18n="outputTitle">Pasūtījuma kopsavilkums</h3>
+              <span class="output-code">evita.z@printmix.lv</span>
+            </div>
+
+            <dl class="summary-dl" id="summaryList"></dl>
+
+            <pre class="summary-pre" id="summaryText"></pre>
+
+            <div class="output-actions">
+              <a id="mailtoLink" class="btn-primary" href="mailto:evita.z@printmix.lv" data-i18n="btnSendEmail">Nosūtīt Evitai (e-pasts)</a>
+              <button type="button" id="copyBriefBtn" class="btn-ghost" data-i18n="btnCopy">Kopēt aprakstu</button>
+              <div class="copy-status" id="copyStatus" role="status" aria-live="polite"></div>
+            </div>
+
+            <p class="output-note" data-i18n="outputNote">
+              Failus varat pievienot tieši e-pastā. Ja tirāža vai materiāls vēl jāprecizē, norādiet aptuveno apjomu — ieteiksim optimālo drukas metodi.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2-Column Service Ledger (All 17 verified real services) -->
+    <section id="services" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" data-i18n="servicesHeading">Pakalpojumu saraksts</h2>
+          <p class="section-sub" data-i18n="servicesSub">
+            Pilns poligrāfijas, lielformāta un tekstila drukas klāsts no mazām tirāžām līdz ofseta apjomiem.
+          </p>
+        </div>
+
+        <div class="ledger-grid" id="servicesLedger"></div>
+      </div>
+    </section>
+
+    <!-- Kornit Storm Hexa Textile Highlight Strip -->
+    <section id="textile" class="textile-band">
+      <div class="container textile-grid">
+        <div>
+          <div class="textile-eyebrow" data-i18n="textileEyebrow">Tiešā tekstila apdruka</div>
+          <h2 class="textile-title">Kornit Storm Hexa</h2>
+          <p class="textile-lead" data-i18n="textileLead">
+            Digitālā tekstila apdruka tieši uz apģērba bez sietu sagatavošanas — piemērota gan atsevišķiem eksemplāriem (print on demand), gan komandu un pasākumu tirāžām.
+          </p>
+        </div>
+        <div class="textile-spec">
+          <div class="ink-keys" aria-hidden="true">
+            <span class="ink-chip"><span class="ink-dot-sq" style="background:#0095D9"></span>C</span>
+            <span class="ink-chip"><span class="ink-dot-sq" style="background:#D6006E"></span>M</span>
+            <span class="ink-chip"><span class="ink-dot-sq" style="background:#E5B800"></span>Y</span>
+            <span class="ink-chip"><span class="ink-dot-sq" style="background:#FFFFFF"></span>W</span>
+            <span class="ink-chip"><span class="ink-dot-sq" style="background:#3A3936"></span>K</span>
+          </div>
+          <ul class="textile-points">
+            <li data-i18n="textileP1">T-krekli, džemperi, auduma maisiņi un korporatīvais apģērbs</li>
+            <li data-i18n="textileP2">Daudzkrāsu druka ar detaļu precizitāti uz gaiša un tumša auduma</li>
+            <li data-i18n="textileP3">Failu sagatave: caurspīdīgs PNG vai vektorfails augstā izšķirtspējā</li>
+          </ul>
+          <button type="button" class="btn-invert" id="jumpTextileBtn" data-i18n="textileCta">Izvēlēties tekstila apdruku</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- File Prep Basics (3 Crisp Columns) -->
+    <section id="prep" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" data-i18n="prepHeading">Maketa sagatavošana</h2>
+          <p class="section-sub" data-i18n="prepSub">
+            Trīs pamatnoteikumi, lai fails uzreiz atbilstu drukas prasībām bez liekas saskaņošanas.
+          </p>
+        </div>
+
+        <div class="prep-grid">
+          <div class="prep-col">
+            <div class="prep-num">01</div>
+            <h3 class="prep-title" data-i18n="prep1Title">Formāti</h3>
+            <ul class="prep-list">
+              <li data-i18n-html="prep1L1">Poligrāfijai: drukājams <code>PDF/X-1a</code> vai <code>PDF/X-4</code>.</li>
+              <li data-i18n-html="prep1L2">Vektorfaili: <code>AI</code> vai <code>EPS</code> ar līknēs pārveidotiem fontiem.</li>
+              <li data-i18n-html="prep1L3">Tekstila apdrukai: <code>PNG</code> bez fona vai vektors.</li>
+            </ul>
+          </div>
+
+          <div class="prep-col">
+            <div class="prep-num">02</div>
+            <h3 class="prep-title" data-i18n="prep2Title">Krāsas un izšķirtspēja</h3>
+            <ul class="prep-list">
+              <li data-i18n-html="prep2L1">Krāsu modelis: <code>CMYK</code> (nevis RGB ekrāna profils).</li>
+              <li data-i18n-html="prep2L2">Mazajiem formātiem: attēli <code>300 dpi</code> mērogā 1:1.</li>
+              <li data-i18n-html="prep2L3">Lielformātam: <code>100–150 dpi</code> reālajā izmērā.</li>
+            </ul>
+          </div>
+
+          <div class="prep-col">
+            <div class="prep-num">03</div>
+            <h3 class="prep-title" data-i18n="prep3Title">Griešanas malas</h3>
+            <ul class="prep-list">
+              <li data-i18n-html="prep3L1">Pārlaide (bleed): <code>+3 mm</code> katrā malā fonam un attēliem.</li>
+              <li data-i18n-html="prep3L2">Drošā zona: svarīgu tekstu novietot <code>3–5 mm</code> no griešanas līnijas.</li>
+              <li data-i18n-html="prep3L3">Griešanas atzīmes (crop marks) iznest ārpus pārlaides.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="prep-note">
+          <span data-i18n="prepFooter">Nav gatava drukas faila? Piedāvājam dizaina un maketu izstrādi, kā arī papīru un drukas paraugus.</span>
+          <a href="#brief" class="link-underline" id="jumpPrepDesign" data-i18n="prepFooterLink">Pievienot piezīmi pieprasījumam</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Clean Print-House Colophon Footer -->
+  <footer id="contact" class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand">Printmix</p>
+          <p class="footer-text">SIA PH Print</p>
+          <p class="footer-text footer-mono">LV40003703965</p>
+          <p class="footer-text footer-mono">Swedbank · LV57HABA0551042967760</p>
+        </div>
+
+        <div>
+          <h3 class="footer-heading" data-i18n="footAddrHeading">Adrese un darba laiks</h3>
+          <p class="footer-text">Rēzeknes iela 5b</p>
+          <p class="footer-text" data-i18n="footCity">Rīga, LV-1073, Latvija</p>
+          <p class="footer-text footer-mono" data-i18n="factHoursVal">P.–Pk. 08:00–17:00</p>
+        </div>
+
+        <div>
+          <h3 class="footer-heading" data-i18n="footContactHeading">Tiešais kontakts</h3>
+          <p class="footer-text" data-i18n="footPerson">Evita · Projektu vadītāja</p>
+          <p class="footer-text footer-mono"><a href="mailto:evita.z@printmix.lv" class="link-underline">evita.z@printmix.lv</a></p>
+          <p class="footer-text footer-mono"><a href="tel:+37127099918">+371 27099918</a></p>
+        </div>
+
+        <div>
+          <h3 class="footer-heading" data-i18n="footNavHeading">Sadaļas</h3>
+          <ul class="footer-links">
+            <li><a href="#brief" data-i18n="navBrief">Pasūtījums</a></li>
+            <li><a href="#services" data-i18n="navServices">Pakalpojumi</a></li>
+            <li><a href="#textile" data-i18n="navTextile">Tekstils</a></li>
+            <li><a href="#prep" data-i18n="navPrep">Makets</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>Printmix · SIA PH Print · Rēzeknes iela 5b, Rīga</span>
+        <span data-i18n="footDemo">Koncepta demonstrācija — bez sīkdatnēm un analītikas izsekošanas.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var I18N = {
+        lv: {
+          pageTitle: 'Printmix — Digitālā, ofseta un tekstila druka Rīgā | SIA PH Print',
+          demoNotice: 'Priekšskatījuma koncepts uzņēmumam Printmix (SIA PH Print) — sagatavots kā mūsdienīgas vietnes paraugs.',
+          navAria: 'Galvenā navigācija',
+          langAria: 'Valodas izvēle',
+          specimenAria: 'Tipogrāfijas paraugs un kontakti',
+          productGroupAria: 'Izstrādājuma izvēle',
+          qtyMinusAria: 'Samazināt tirāžu',
+          qtyPlusAria: 'Palielināt tirāžu',
+          navBrief: 'Pasūtījums',
+          navServices: 'Pakalpojumi',
+          navTextile: 'Tekstils',
+          navPrep: 'Makets',
+          navContact: 'Kontakti',
+          heroKicker: 'Rēzeknes iela 5b, Rīga · P.–Pk. 08:00–17:00',
+          heroTitle: 'Digitālā, ofseta<br>un tekstila druka<br>Rīgā<span class="dot-m">.</span>',
+          heroLead: 'Vizītkartes, brošūras, uzlīmes, lielformāta plakāti, baneri un tiešā tekstila apdruka ar Kornit Storm Hexa. Ātrās drukas (print on demand) un 24h izpildes iespēju saskaņojam atsevišķiem darbiem.',
+          heroCtaPrimary: 'Sastādīt drukas pieprasījumu',
+          factContactLabel: 'Projektu vadītāja',
+          factPhoneLabel: 'Tālrunis',
+          factHoursLabel: 'Darba laiks',
+          factHoursVal: 'P.–Pk. 08:00–17:00',
+          factTextileLabel: 'Tekstila iekārta',
+          briefHeading: 'Drukas specifikācija un pieprasījums',
+          briefSub: 'Izvēlieties izstrādājumu un parametrus — lapa sagatavos skaidru tehnisko aprakstu e-pastam projektu vadītājai Evitai. Cenas tiek aprēķinātas individuāli pēc tirāžas un materiāla.',
+          labelProduct: '1. Izstrādājums',
+          labelFormat: '2. Formāts / izmērs',
+          labelQty: '3. Tirāža (gab.)',
+          labelSides: '4. Apdruka / puses',
+          labelPaper: '5. Papīrs / materiāls',
+          labelFinish: '6. Pēcapstrāde',
+          labelClientName: 'Vārds / uzņēmums (pēc izvēles)',
+          labelClientContact: 'E-pasts vai tālrunis (pēc izvēles)',
+          labelNote: 'Piezīmes vai fails (pēc izvēles)',
+          customSizePlaceholder: 'Piem., 240 × 170 mm',
+          clientNamePlaceholder: 'Vārds, SIA',
+          clientContactPlaceholder: 'vards@uznemums.lv',
+          notePlaceholder: 'Piem., makets PDF/X gatavs, vai nepieciešama maketa sagatavošana / paraugs.',
+          urgentLabel: 'Nepieciešama ātrā druka (print on demand / saskaņot 24h izpildes iespēju)',
+          outputTitle: 'Pasūtījuma kopsavilkums',
+          btnSendEmail: 'Nosūtīt Evitai (e-pasts)',
+          btnCopy: 'Kopēt aprakstu',
+          copiedMsg: 'Apraksts nokopēts starpliktuvē.',
+          copyErrMsg: 'Neizdevās nokopēt automātiski — iezīmējiet tekstu augstāk.',
+          outputNote: 'Failus varat pievienot tieši e-pastā. Ja tirāža vai materiāls vēl jāprecizē, norādiet aptuveno apjomu — ieteiksim optimālo drukas metodi.',
+          servicesHeading: 'Pakalpojumu saraksts',
+          servicesSub: 'Pilns poligrāfijas, lielformāta un tekstila drukas klāsts no mazām tirāžām līdz ofseta apjomiem.',
+          serviceAction: 'Pieprasīt',
+          textileEyebrow: 'Tiešā tekstila apdruka',
+          textileLead: 'Digitālā tekstila apdruka tieši uz apģērba bez sietu sagatavošanas — piemērota gan atsevišķiem eksemplāriem (print on demand), gan komandu un pasākumu tirāžām.',
+          textileP1: 'T-krekli, džemperi, auduma maisiņi un korporatīvais apģērbs',
+          textileP2: 'Daudzkrāsu druka ar detaļu precizitāti uz gaiša un tumša auduma',
+          textileP3: 'Failu sagatave: caurspīdīgs PNG vai vektorfails augstā izšķirtspējā',
+          textileCta: 'Izvēlēties tekstila apdruku',
+          prepHeading: 'Maketa sagatavošana',
+          prepSub: 'Trīs pamatnoteikumi, lai fails uzreiz atbilstu drukas prasībām bez liekas saskaņošanas.',
+          prep1Title: 'Formāti',
+          prep1L1: 'Poligrāfijai: drukājams <code>PDF/X-1a</code> vai <code>PDF/X-4</code>.',
+          prep1L2: 'Vektorfaili: <code>AI</code> vai <code>EPS</code> ar līknēs pārveidotiem fontiem.',
+          prep1L3: 'Tekstila apdrukai: <code>PNG</code> bez fona vai vektors.',
+          prep2Title: 'Krāsas un izšķirtspēja',
+          prep2L1: 'Krāsu modelis: <code>CMYK</code> (nevis RGB ekrāna profils).',
+          prep2L2: 'Mazajiem formātiem: attēli <code>300 dpi</code> mērogā 1:1.',
+          prep2L3: 'Lielformātam: <code>100–150 dpi</code> reālajā izmērā.',
+          prep3Title: 'Griešanas malas',
+          prep3L1: 'Pārlaide (bleed): <code>+3 mm</code> katrā malā fonam un attēliem.',
+          prep3L2: 'Drošā zona: svarīgu tekstu novietot <code>3–5 mm</code> no griešanas līnijas.',
+          prep3L3: 'Griešanas atzīmes (crop marks) iznest ārpus pārlaides.',
+          prepFooter: 'Nav gatava drukas faila? Piedāvājam dizaina un maketu izstrādi, kā arī papīru un drukas paraugus.',
+          prepFooterLink: 'Pievienot piezīmi pieprasījumam',
+          footAddrHeading: 'Adrese un darba laiks',
+          footCity: 'Rīga, LV-1073, Latvija',
+          footContactHeading: 'Tiešais kontakts',
+          footPerson: 'Evita · Projektu vadītāja',
+          footNavHeading: 'Sadaļas',
+          footDemo: 'Koncepta demonstrācija — bez sīkdatnēm un analītikas izsekošanas.',
+          sumProduct: 'Izstrādājums',
+          sumFormat: 'Formāts',
+          sumQty: 'Tirāža',
+          sumUnit: 'gab.',
+          sumSides: 'Apdruka',
+          sumPaper: 'Materiāls',
+          sumFinish: 'Pēcapstrāde',
+          sumUrgent: 'Steidzamība',
+          sumUrgentYes: 'Saskaņot ātro druku / 24h iespēju',
+          sumUrgentNo: 'Standarta termiņš',
+          sumClient: 'Pasūtītājs',
+          sumContact: 'Kontakts',
+          sumNote: 'Piezīmes',
+          emailSubjectPrefix: 'Drukas pieprasījums',
+          emailGreeting: 'Labdien, Evita!',
+          emailIntro: 'Lūdzu sagatavot piedāvājumu šādai drukai:',
+          emailClosing: 'Paldies! Gaidīšu cenu un termiņa apstiprinājumu.',
+          designNotePreset: 'Nepieciešama palīdzība ar dizainu vai maketa sagatavošanu.',
+          customFormatLabel: 'Pielāgots izmērs'
+        },
+        en: {
+          pageTitle: 'Printmix — Digital, Offset & Textile Printing in Riga | SIA PH Print',
+          demoNotice: 'Preview concept prepared for Printmix (SIA PH Print) as a modern website specimen.',
+          navAria: 'Main navigation',
+          langAria: 'Language selector',
+          specimenAria: 'Type specimen and contact details',
+          productGroupAria: 'Product selection',
+          qtyMinusAria: 'Decrease quantity',
+          qtyPlusAria: 'Increase quantity',
+          navBrief: 'Brief',
+          navServices: 'Services',
+          navTextile: 'Textile',
+          navPrep: 'File prep',
+          navContact: 'Contact',
+          heroKicker: 'Rēzeknes iela 5b, Riga · Mon–Fri 08:00–17:00',
+          heroTitle: 'Digital, offset<br>and textile print<br>in Riga<span class="dot-m">.</span>',
+          heroLead: 'Business cards, brochures, stickers, large-format posters, banners, and direct-to-garment textile printing on Kornit Storm Hexa. Fast print-on-demand / 24h turnaround can be arranged for select runs.',
+          heroCtaPrimary: 'Build a print brief',
+          factContactLabel: 'Project manager',
+          factPhoneLabel: 'Phone',
+          factHoursLabel: 'Working hours',
+          factHoursVal: 'Mon–Fri 08:00–17:00',
+          factTextileLabel: 'Textile press',
+          briefHeading: 'Print spec & quote brief builder',
+          briefSub: 'Select a product and specs to assemble a clear technical brief for project manager Evita. Pricing is quoted per project based on run size and stock.',
+          labelProduct: '1. Product',
+          labelFormat: '2. Format / size',
+          labelQty: '3. Quantity (pcs)',
+          labelSides: '4. Sides / print mode',
+          labelPaper: '5. Paper / stock',
+          labelFinish: '6. Finishing',
+          labelClientName: 'Name / company (optional)',
+          labelClientContact: 'Email or phone (optional)',
+          labelNote: 'Notes or file status (optional)',
+          customSizePlaceholder: 'e.g., 240 × 170 mm',
+          clientNamePlaceholder: 'Name, Company',
+          clientContactPlaceholder: 'name@company.lv',
+          notePlaceholder: 'e.g., PDF/X artwork ready, or need layout preparation / paper sample.',
+          urgentLabel: 'Fast turnaround requested (print on demand / check 24h availability)',
+          outputTitle: 'Brief summary',
+          btnSendEmail: 'Email brief to Evita',
+          btnCopy: 'Copy brief',
+          copiedMsg: 'Brief copied to clipboard.',
+          copyErrMsg: 'Automatic copy unavailable — please select the text above.',
+          outputNote: 'Attach artwork files directly in your email. If quantity or stock is still flexible, mention an approximate range and we will suggest the best print method.',
+          servicesHeading: 'Service ledger',
+          servicesSub: 'Full commercial digital, offset, large-format, and textile print capabilities for short runs and production batches.',
+          serviceAction: 'Brief',
+          textileEyebrow: 'Direct-to-garment textile print',
+          textileLead: 'Digital apparel printing directly onto garments without screen setup — suited for single-piece print-on-demand as well as team and event runs.',
+          textileP1: 'T-shirts, hoodies, tote bags, and branded workwear',
+          textileP2: 'Full-color detail on both light and dark cotton textiles',
+          textileP3: 'Artwork tip: transparent PNG or high-resolution vector file',
+          textileCta: 'Select textile printing',
+          prepHeading: 'File preparation basics',
+          prepSub: 'Three standard print-house essentials to send ready-to-press artwork without extra back-and-forth.',
+          prep1Title: 'File formats',
+          prep1L1: 'For print: press-ready <code>PDF/X-1a</code> or <code>PDF/X-4</code>.',
+          prep1L2: 'Vectors: <code>AI</code> or <code>EPS</code> with all fonts converted to outlines.',
+          prep1L3: 'For textile: transparent <code>PNG</code> or vector artwork.',
+          prep2Title: 'Color & resolution',
+          prep2L1: 'Color space: <code>CMYK</code> (avoid screen RGB profiles).',
+          prep2L2: 'Small formats: images at <code>300 dpi</code> at 1:1 scale.',
+          prep2L3: 'Large format: <code>100–150 dpi</code> at final print size.',
+          prep3Title: 'Bleed & trim',
+          prep3L1: 'Bleed: extend backgrounds and images <code>+3 mm</code> on all sides.',
+          prep3L2: 'Safe margin: keep text <code>3–5 mm</code> inside the trim line.',
+          prep3L3: 'Offset crop marks outside the bleed area.',
+          prepFooter: 'No print-ready artwork yet? We offer design and layout preparation as well as paper and print samples.',
+          prepFooterLink: 'Add a note to your brief',
+          footAddrHeading: 'Address & hours',
+          footCity: 'Riga, LV-1073, Latvia',
+          footContactHeading: 'Direct contact',
+          footPerson: 'Evita · Project manager',
+          footNavHeading: 'Sections',
+          footDemo: 'Concept preview — zero cookies and zero tracking scripts.',
+          sumProduct: 'Product',
+          sumFormat: 'Format',
+          sumQty: 'Quantity',
+          sumUnit: 'pcs',
+          sumSides: 'Print mode',
+          sumPaper: 'Stock',
+          sumFinish: 'Finishing',
+          sumUrgent: 'Turnaround',
+          sumUrgentYes: 'Check fast print / 24h option',
+          sumUrgentNo: 'Standard schedule',
+          sumClient: 'Client',
+          sumContact: 'Contact',
+          sumNote: 'Notes',
+          emailSubjectPrefix: 'Print brief',
+          emailGreeting: 'Hello Evita,',
+          emailIntro: 'Please prepare a quote for the following print job:',
+          emailClosing: 'Thank you — looking forward to pricing and lead-time confirmation.',
+          designNotePreset: 'Need assistance with design or print-ready layout preparation.',
+          customFormatLabel: 'Custom size'
+        }
+      };
+
+      var PRODUCTS = [
+        {
+          id: 'cards',
+          tag: 'CMYK',
+          name: { lv: 'Vizītkartes', en: 'Business cards' },
+          formats: [
+            { value: '90 × 50 mm', lv: '90 × 50 mm (standarts LV)', en: '90 × 50 mm (LV standard)' },
+            { value: '85 × 55 mm', lv: '85 × 55 mm (EU / kartes)', en: '85 × 55 mm (EU / ISO)' },
+            { value: 'custom', lv: 'Cits izmērs', en: 'Custom size' }
+          ],
+          presets: [100, 250, 500, 1000],
+          defaultQty: 250,
+          sides: [
+            { id: '4+0', lv: '4+0 (vienpusēja)', en: '4+0 (single-sided)' },
+            { id: '4+4', lv: '4+4 (abpusēja)', en: '4+4 (double-sided)' }
+          ],
+          papers: [
+            { lv: 'Krītots matēts papīrs 350 g/m²', en: 'Matte coated stock 350 gsm' },
+            { lv: 'Nekrītots / faktūras papīrs', en: 'Uncoated / textured stock' },
+            { lv: 'Glancēts kartons 300–350 g/m²', en: 'Glossy board 300–350 gsm' },
+            { lv: 'Nepieciešams ieteikums / paraugs', en: 'Need recommendation / sample' }
+          ],
+          finishes: [
+            { lv: 'Bez pēcapstrādes', en: 'No finishing' },
+            { lv: 'Matēta laminācija', en: 'Matte lamination' },
+            { lv: 'Glancēta laminācija', en: 'Gloss lamination' },
+            { lv: 'Noapaļoti stūri', en: 'Rounded corners' }
+          ]
+        },
+        {
+          id: 'brochures',
+          tag: 'A5 / A4',
+          name: { lv: 'Brošūras un bukleti', en: 'Brochures & booklets' },
+          formats: [
+            { value: 'A4 (210 × 297 mm)', lv: 'A4 (210 × 297 mm)', en: 'A4 (210 × 297 mm)' },
+            { value: 'A5 (148 × 210 mm)', lv: 'A5 (148 × 210 mm)', en: 'A5 (148 × 210 mm)' },
+            { value: 'DL (99 × 210 mm)', lv: 'DL / salocīts buklets (99 × 210 mm)', en: 'DL / folded leaflet (99 × 210 mm)' },
+            { value: 'A6 (105 × 148 mm)', lv: 'A6 / flajers (105 × 148 mm)', en: 'A6 / flyer (105 × 148 mm)' },
+            { value: 'custom', lv: 'Cits izmērs / katalogs', en: 'Custom size / catalog' }
+          ],
+          presets: [100, 250, 500, 1000],
+          defaultQty: 250,
+          sides: [
+            { id: '4+4', lv: '4+4 (abpusēja)', en: '4+4 (double-sided)' },
+            { id: '4+0', lv: '4+0 (vienpusēja)', en: '4+0 (single-sided)' }
+          ],
+          papers: [
+            { lv: 'Krītots papīrs 130–170 g/m²', en: 'Coated paper 130–170 gsm' },
+            { lv: 'Biezāks papīrs / vāks 250–300 g/m²', en: 'Heavy cover stock 250–300 gsm' },
+            { lv: 'Nekrītots ofseta papīrs', en: 'Uncoated offset paper' },
+            { lv: 'Nepieciešams ieteikums / paraugs', en: 'Need recommendation / sample' }
+          ],
+          finishes: [
+            { lv: 'Locīšana (1 vai 2 locījumi)', en: 'Folding (bi-fold / tri-fold)' },
+            { lv: 'Iesiešana ar skavām', en: 'Saddle-stitch binding' },
+            { lv: 'Līmēta vai spirāles iesiešana', en: 'Perfect or spiral binding' },
+            { lv: 'Tikai apgriešana', en: 'Trim only' }
+          ]
+        },
+        {
+          id: 'stickers',
+          tag: 'PLOT',
+          name: { lv: 'Uzlīmes un etiķetes', en: 'Stickers & labels' },
+          formats: [
+            { value: '50 × 50 mm', lv: '50 × 50 mm', en: '50 × 50 mm' },
+            { value: '70 × 40 mm', lv: '70 × 40 mm', en: '70 × 40 mm' },
+            { value: 'A4 sheet', lv: 'A4 loksnē (vairākas uzlīmes)', en: 'On A4 sheet (multi-up)' },
+            { value: 'custom', lv: 'Cits izmērs / kontūra', en: 'Custom size / contour' }
+          ],
+          presets: [50, 100, 250, 500],
+          defaultQty: 100,
+          sides: [
+            { id: '4+0', lv: '4+0 (vienpusēja)', en: '4+0 (single-sided)' }
+          ],
+          papers: [
+            { lv: 'Papīra uzlīme (iekštelpām)', en: 'Paper sticker (indoor)' },
+            { lv: 'Līmplēve / vinils (ūdensizturīga)', en: 'Adhesive vinyl (water-resistant)' },
+            { lv: 'Caurspīdīga līmplēve', en: 'Clear adhesive film' },
+            { lv: 'Nepieciešams ieteikums', en: 'Need recommendation' }
+          ],
+          finishes: [
+            { lv: 'Kontūrgriešana (kiss-cut)', en: 'Contour kiss-cut' },
+            { lv: 'Izgriešana pa vienai (die-cut)', en: 'Individual die-cut' },
+            { lv: 'Matēta vai glancēta laminācija', en: 'Matte or gloss lamination' },
+            { lv: 'Taisni griezumi', en: 'Straight trim' }
+          ]
+        },
+        {
+          id: 'large',
+          tag: 'WIDE',
+          name: { lv: 'Lielformāts un baneri', en: 'Large format & banners' },
+          formats: [
+            { value: 'A2 (420 × 594 mm)', lv: 'A2 (420 × 594 mm)', en: 'A2 (420 × 594 mm)' },
+            { value: 'A1 (594 × 841 mm)', lv: 'A1 (594 × 841 mm)', en: 'A1 (594 × 841 mm)' },
+            { value: 'A0 (841 × 1189 mm)', lv: 'A0 (841 × 1189 mm)', en: 'A0 (841 × 1189 mm)' },
+            { value: '2000 × 1000 mm', lv: 'Baneris 2000 × 1000 mm', en: 'Banner 2000 × 1000 mm' },
+            { value: 'custom', lv: 'Cits izmērs', en: 'Custom size' }
+          ],
+          presets: [1, 3, 10, 25],
+          defaultQty: 3,
+          sides: [
+            { id: '4+0', lv: '4+0 (vienpusēja)', en: '4+0 (single-sided)' },
+            { id: '4+4', lv: '4+4 (abpusēja)', en: '4+4 (double-sided)' }
+          ],
+          papers: [
+            { lv: 'Plakātu papīrs', en: 'Poster paper' },
+            { lv: 'PVC banera materiāls', en: 'PVC banner material' },
+            { lv: 'Līmplēve logiem vai stendiem', en: 'Adhesive film for glass/boards' },
+            { lv: 'Nepieciešams ieteikums', en: 'Need recommendation' }
+          ],
+          finishes: [
+            { lv: 'Tikai apgriešana', en: 'Trim only' },
+            { lv: 'Malu apstrāde + riņķi (banerim)', en: 'Hemmed edges + eyelets (banner)' },
+            { lv: 'Aizsarglaminācija', en: 'Protective lamination' }
+          ]
+        },
+        {
+          id: 'textile',
+          tag: 'KORNIT',
+          name: { lv: 'Tekstila apdruka (Kornit Storm Hexa)', en: 'Textile print (Kornit Storm Hexa)' },
+          formats: [
+            { value: '35 × 40 cm', lv: 'Standarta apdruka ~35 × 40 cm', en: 'Standard print area ~35 × 40 cm' },
+            { value: '10 × 10 cm', lv: 'Mazs logo uz krūtīm ~10 × 10 cm', en: 'Left-chest logo ~10 × 10 cm' },
+            { value: 'A3', lv: 'A3 laukums', en: 'A3 print area' },
+            { value: 'custom', lv: 'Cits izmērs / piedurkne', en: 'Custom area / sleeve' }
+          ],
+          presets: [1, 10, 25, 50],
+          defaultQty: 10,
+          sides: [
+            { id: 'front', lv: 'Priekšpuse', en: 'Front' },
+            { id: 'back', lv: 'Mugurpuse', en: 'Back' },
+            { id: 'both', lv: 'Priekšpuse + mugura', en: 'Front + back' }
+          ],
+          papers: [
+            { lv: 'Gaišs kokvilnas tekstils', en: 'Light cotton garment' },
+            { lv: 'Tumšs kokvilnas tekstils (ar balto bāzi)', en: 'Dark cotton garment (white base)' },
+            { lv: 'Džemperi / auduma maisiņi', en: 'Hoodies / cotton tote bags' },
+            { lv: 'Klienta apģērbs (jāsaskaņo)', en: 'Customer-supplied blanks (to confirm)' }
+          ],
+          finishes: [
+            { lv: 'Tiešā digitālā apdruka (Kornit Storm Hexa)', en: 'Direct-to-garment (Kornit Storm Hexa)' },
+            { lv: 'Izmēru sadalījums norādīts piezīmēs', en: 'Size breakdown listed in notes' }
+          ]
+        },
+        {
+          id: 'menus',
+          tag: 'STOCK',
+          name: { lv: 'Ēdienkartes un ielūgumi', en: 'Menus & invitations' },
+          formats: [
+            { value: 'A4 (210 × 297 mm)', lv: 'A4 ēdienkarte (210 × 297 mm)', en: 'A4 menu (210 × 297 mm)' },
+            { value: 'A5 (148 × 210 mm)', lv: 'A5 (148 × 210 mm)', en: 'A5 (148 × 210 mm)' },
+            { value: 'A6 (105 × 148 mm)', lv: 'A6 / ielūgums (105 × 148 mm)', en: 'A6 / invitation (105 × 148 mm)' },
+            { value: 'DL (99 × 210 mm)', lv: 'DL (99 × 210 mm)', en: 'DL (99 × 210 mm)' },
+            { value: 'custom', lv: 'Cits izmērs', en: 'Custom size' }
+          ],
+          presets: [20, 50, 100, 200],
+          defaultQty: 50,
+          sides: [
+            { id: '4+0', lv: '4+0 (vienpusēja)', en: '4+0 (single-sided)' },
+            { id: '4+4', lv: '4+4 (abpusēja)', en: '4+4 (double-sided)' }
+          ],
+          papers: [
+            { lv: 'Faktūras / dizaina papīrs', en: 'Textured / specialty stock' },
+            { lv: 'Krītots papīrs 250–350 g/m²', en: 'Coated board 250–350 gsm' },
+            { lv: 'Nepieciešams ieteikums / paraugs', en: 'Need recommendation / sample' }
+          ],
+          finishes: [
+            { lv: 'Matēta laminācija (ēdienkartēm)', en: 'Matte lamination (wipeable)' },
+            { lv: 'Bigēšana / locīšana', en: 'Creasing / folding' },
+            { lv: 'Iesiešana / skrūves / spirāle', en: 'Binding / spiral' },
+            { lv: 'Bez pēcapstrādes', en: 'No finishing' }
+          ]
+        }
+      ];
+
+      var SERVICES = [
+        { num: '01', target: 'brochures', lv: ['Digitālā druka', 'Ātras mazākas un vidējas tirāžas ar precīzu krāsu atveidi.'], en: ['Digital printing', 'Short to medium runs with fast turnaround and accurate color.'] },
+        { num: '02', target: 'brochures', lv: ['Ofseta druka', 'Lielāki apjomi un reprezentatīvi iespieddarbi ar vienmērīgu tirāžas kvalitāti.'], en: ['Offset printing', 'Higher volumes with consistent press quality across the run.'] },
+        { num: '03', target: 'large', lv: ['Lielformāta plakātu druka', 'Plakāti pasākumiem, izstādēm, interjeram un prezentācijām.'], en: ['Large-format posters', 'Posters for events, exhibitions, interiors, and presentations.'] },
+        { num: '04', target: 'large', lv: ['Baneri', 'Iekšdarbu un ārtelpu reklāmas baneri dažādos izmēros.'], en: ['Banners', 'Indoor and outdoor promotional banners in custom sizes.'] },
+        { num: '05', target: 'textile', lv: ['Tekstila apdruka (Kornit Storm Hexa)', 'Tiešā digitālā apdruka uz apģērba un auduma izstrādājumiem.'], en: ['Textile printing (Kornit Storm Hexa)', 'Direct-to-garment digital print for apparel and branded textiles.'] },
+        { num: '06', target: 'cards', lv: ['Vizītkartes', 'Vienpusējas un abpusējas vizītkartes uz dažādiem papīriem.'], en: ['Business cards', 'Single- and double-sided cards across standard and textured stocks.'] },
+        { num: '07', target: 'brochures', lv: ['Brošūras un bukleti', 'Salocīti bukleti un daudzlappušu informatīvie materiāli.'], en: ['Brochures & booklets', 'Folded leaflets and multi-page promotional booklets.'] },
+        { num: '08', target: 'brochures', lv: ['Katalogu druka', 'Produktu un uzņēmumu katalogi ar profesionālu iesiešanu.'], en: ['Catalog printing', 'Product and company catalogs with clean commercial binding.'] },
+        { num: '09', target: 'brochures', lv: ['Flajeri un skrejlapas', 'Reklāmas un pasākumu izdales materiāli A6–A4 formātos.'], en: ['Flyers & leaflets', 'Promotional handouts and event flyers in A6–A4 formats.'] },
+        { num: '10', target: 'stickers', lv: ['Uzlīmes un etiķetes', 'Produkcijas etiķetes un kontūrgrieztas uzlīmes uz papīra vai plēves.'], en: ['Stickers & labels', 'Product labels and contour-cut stickers on paper or vinyl film.'] },
+        { num: '11', target: 'menus', lv: ['Ēdienkartes', 'Kafejnīcu un restorānu ēdienkartes ar lamināciju vai iesiešanu.'], en: ['Menus', 'Restaurant and cafe menus with protective lamination or binding.'] },
+        { num: '12', target: 'menus', lv: ['Ielūgumi', 'Korporatīvie un svinību ielūgumi uz dizaina papīriem.'], en: ['Invitations', 'Event and corporate invitations printed on specialty stocks.'] },
+        { num: '13', target: 'brochures', lv: ['Iesiešana', 'Skavošana, spirāle un citas iesiešanas iespējas dokumentiem un katalogiem.'], en: ['Binding', 'Stitching, spiral, and finishing options for booklets and documents.'] },
+        { num: '14', target: 'cards', lv: ['Zīmogu izgatavošana', 'Uzņēmuma un personīgie zīmogi ikdienas dokumentu apritei.'], en: ['Stamp production', 'Business and office stamps for everyday document workflows.'] },
+        { num: '15', target: 'brochures', lv: ['Dizaina un maketu izstrāde', 'Jaunu maketu veidošana un esošo failu pielāgošana drukai.'], en: ['Design & layout', 'Artwork creation and pre-press file preparation.'] },
+        { num: '16', target: 'cards', lv: ['Papīru un drukas paraugi', 'Papīru klāsta un drukas kvalitātes apskate pirms tirāžas pasūtījuma.'], en: ['Paper & print samples', 'Review stocks and print finishes before committing to a run.'] },
+        { num: '17', target: 'brochures', lv: ['Ātrā druka', 'Print on demand un saskaņojama 24h izpilde atsevišķiem digitālās drukas darbiem.'], en: ['Fast turnaround', 'Print-on-demand and confirmable 24h option on select digital runs.'] }
+      ];
+
+      var state = {
+        lang: 'lv',
+        productId: 'cards',
+        formatIndex: 0,
+        customSize: '',
+        qty: 250,
+        sideIndex: 1,
+        paperIndex: 0,
+        finishIndex: 0,
+        urgent: false,
+        clientName: '',
+        clientContact: '',
+        note: ''
+      };
+
+      var el = {
+        productGrid: document.getElementById('productGrid'),
+        formatSelect: document.getElementById('formatSelect'),
+        customSizeWrap: document.getElementById('customSizeWrap'),
+        customSizeInput: document.getElementById('customSizeInput'),
+        qtyInput: document.getElementById('qtyInput'),
+        qtyMinus: document.getElementById('qtyMinus'),
+        qtyPlus: document.getElementById('qtyPlus'),
+        qtyPresets: document.getElementById('qtyPresets'),
+        sidesGroup: document.getElementById('sidesGroup'),
+        paperSelect: document.getElementById('paperSelect'),
+        finishSelect: document.getElementById('finishSelect'),
+        urgentCheck: document.getElementById('urgentCheck'),
+        clientName: document.getElementById('clientName'),
+        clientContact: document.getElementById('clientContact'),
+        extraNote: document.getElementById('extraNote'),
+        summaryList: document.getElementById('summaryList'),
+        summaryText: document.getElementById('summaryText'),
+        mailtoLink: document.getElementById('mailtoLink'),
+        copyBriefBtn: document.getElementById('copyBriefBtn'),
+        copyStatus: document.getElementById('copyStatus'),
+        servicesLedger: document.getElementById('servicesLedger'),
+        jumpTextileBtn: document.getElementById('jumpTextileBtn'),
+        jumpPrepDesign: document.getElementById('jumpPrepDesign')
+      };
+
+      function getProduct(id) {
+        for (var i = 0; i < PRODUCTS.length; i++) {
+          if (PRODUCTS[i].id === id) return PRODUCTS[i];
+        }
+        return PRODUCTS[0];
+      }
+
+      function t(key) {
+        return I18N[state.lang][key] || key;
+      }
+
+      function applyStaticTranslations() {
+        document.documentElement.lang = state.lang;
+        document.title = t('pageTitle');
+
+        document.querySelectorAll('[data-i18n]').forEach(function (node) {
+          var key = node.getAttribute('data-i18n');
+          if (I18N[state.lang][key] !== undefined) {
+            node.textContent = I18N[state.lang][key];
+          }
+        });
+
+        document.querySelectorAll('[data-i18n-html]').forEach(function (node) {
+          var key = node.getAttribute('data-i18n-html');
+          if (I18N[state.lang][key] !== undefined) {
+            node.innerHTML = I18N[state.lang][key];
+          }
+        });
+
+        document.querySelectorAll('[data-i18n-placeholder]').forEach(function (node) {
+          var key = node.getAttribute('data-i18n-placeholder');
+          if (I18N[state.lang][key] !== undefined) {
+            node.setAttribute('placeholder', I18N[state.lang][key]);
+          }
+        });
+
+        document.querySelectorAll('[data-i18n-aria]').forEach(function (node) {
+          var key = node.getAttribute('data-i18n-aria');
+          if (I18N[state.lang][key] !== undefined) {
+            node.setAttribute('aria-label', I18N[state.lang][key]);
+          }
+        });
+
+        document.querySelectorAll('.lang-btn').forEach(function (btn) {
+          var active = btn.getAttribute('data-lang') === state.lang;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+      }
+
+      function renderProducts() {
+        el.productGrid.innerHTML = '';
+        PRODUCTS.forEach(function (p) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'prod-btn' + (p.id === state.productId ? ' is-active' : '');
+          btn.setAttribute('aria-pressed', p.id === state.productId ? 'true' : 'false');
+
+          var nameSpan = document.createElement('span');
+          nameSpan.className = 'prod-name';
+          nameSpan.textContent = p.name[state.lang];
+
+          var tagSpan = document.createElement('span');
+          tagSpan.className = 'prod-tag';
+          tagSpan.textContent = p.tag;
+
+          btn.appendChild(nameSpan);
+          btn.appendChild(tagSpan);
+
+          btn.addEventListener('click', function () {
+            selectProduct(p.id);
+          });
+          el.productGrid.appendChild(btn);
+        });
+      }
+
+      function selectProduct(id) {
+        var prod = getProduct(id);
+        state.productId = prod.id;
+        state.formatIndex = 0;
+        state.customSize = '';
+        el.customSizeInput.value = '';
+        state.qty = prod.defaultQty;
+        el.qtyInput.value = String(prod.defaultQty);
+        state.sideIndex = 0;
+        state.paperIndex = 0;
+        state.finishIndex = 0;
+        el.copyStatus.textContent = '';
+        renderBuilderFields();
+        renderProducts();
+        renderSummary();
+      }
+
+      function renderBuilderFields() {
+        var prod = getProduct(state.productId);
+
+        // Formats
+        el.formatSelect.innerHTML = '';
+        prod.formats.forEach(function (f, idx) {
+          var opt = document.createElement('option');
+          opt.value = String(idx);
+          opt.textContent = f[state.lang];
+          if (idx === state.formatIndex) opt.selected = true;
+          el.formatSelect.appendChild(opt);
+        });
+        var activeFmt = prod.formats[state.formatIndex] || prod.formats[0];
+        el.customSizeWrap.classList.toggle('is-open', activeFmt.value === 'custom');
+
+        // Quantity presets
+        el.qtyPresets.innerHTML = '';
+        prod.presets.forEach(function (val) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'preset-btn' + (Number(state.qty) === val ? ' is-active' : '');
+          b.textContent = val + ' ' + t('sumUnit');
+          b.addEventListener('click', function () {
+            state.qty = val;
+            el.qtyInput.value = String(val);
+            renderQtyPresetsState();
+            renderSummary();
+          });
+          el.qtyPresets.appendChild(b);
+        });
+
+        // Sides
+        el.sidesGroup.innerHTML = '';
+        prod.sides.forEach(function (s, idx) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'seg-btn' + (idx === state.sideIndex ? ' is-active' : '');
+          b.setAttribute('aria-pressed', idx === state.sideIndex ? 'true' : 'false');
+          b.textContent = s[state.lang];
+          b.addEventListener('click', function () {
+            state.sideIndex = idx;
+            renderBuilderFields();
+            renderSummary();
+          });
+          el.sidesGroup.appendChild(b);
+        });
+
+        // Papers
+        el.paperSelect.innerHTML = '';
+        prod.papers.forEach(function (p, idx) {
+          var opt = document.createElement('option');
+          opt.value = String(idx);
+          opt.textContent = p[state.lang];
+          if (idx === state.paperIndex) opt.selected = true;
+          el.paperSelect.appendChild(opt);
+        });
+
+        // Finishes
+        el.finishSelect.innerHTML = '';
+        prod.finishes.forEach(function (f, idx) {
+          var opt = document.createElement('option');
+          opt.value = String(idx);
+          opt.textContent = f[state.lang];
+          if (idx === state.finishIndex) opt.selected = true;
+          el.finishSelect.appendChild(opt);
+        });
+      }
+
+      function renderQtyPresetsState() {
+        var prod = getProduct(state.productId);
+        var buttons = el.qtyPresets.querySelectorAll('.preset-btn');
+        buttons.forEach(function (btn, idx) {
+          btn.classList.toggle('is-active', prod.presets[idx] === Number(state.qty));
+        });
+      }
+
+      function getCurrentFormatText(prod) {
+        var f = prod.formats[state.formatIndex] || prod.formats[0];
+        if (f.value === 'custom') {
+          var custom = state.customSize.trim();
+          return custom ? custom : t('customFormatLabel');
+        }
+        return f[state.lang];
+      }
+
+      function renderSummary() {
+        var prod = getProduct(state.productId);
+        var fmtText = getCurrentFormatText(prod);
+        var sideObj = prod.sides[state.sideIndex] || prod.sides[0];
+        var paperObj = prod.papers[state.paperIndex] || prod.papers[0];
+        var finishObj = prod.finishes[state.finishIndex] || prod.finishes[0];
+        var qtyNum = Math.max(1, parseInt(state.qty, 10) || 1);
+        var urgentText = state.urgent ? t('sumUrgentYes') : t('sumUrgentNo');
+
+        var rows = [
+          [t('sumProduct'), prod.name[state.lang]],
+          [t('sumFormat'), fmtText],
+          [t('sumQty'), qtyNum + ' ' + t('sumUnit')],
+          [t('sumSides'), sideObj[state.lang]],
+          [t('sumPaper'), paperObj[state.lang]],
+          [t('sumFinish'), finishObj[state.lang]],
+          [t('sumUrgent'), urgentText]
+        ];
+
+        el.summaryList.innerHTML = '';
+        rows.forEach(function (pair) {
+          var div = document.createElement('div');
+          div.className = 'summary-row';
+          var dt = document.createElement('dt');
+          dt.textContent = pair[0];
+          var dd = document.createElement('dd');
+          dd.textContent = pair[1];
+          div.appendChild(dt);
+          div.appendChild(dd);
+          el.summaryList.appendChild(div);
+        });
+
+        var lines = [
+          t('emailGreeting'),
+          '',
+          t('emailIntro'),
+          '- ' + t('sumProduct') + ': ' + prod.name[state.lang],
+          '- ' + t('sumFormat') + ': ' + fmtText,
+          '- ' + t('sumQty') + ': ' + qtyNum + ' ' + t('sumUnit'),
+          '- ' + t('sumSides') + ': ' + sideObj[state.lang],
+          '- ' + t('sumPaper') + ': ' + paperObj[state.lang],
+          '- ' + t('sumFinish') + ': ' + finishObj[state.lang],
+          '- ' + t('sumUrgent') + ': ' + urgentText
+        ];
+
+        if (state.clientName.trim()) {
+          lines.push('- ' + t('sumClient') + ': ' + state.clientName.trim());
+        }
+        if (state.clientContact.trim()) {
+          lines.push('- ' + t('sumContact') + ': ' + state.clientContact.trim());
+        }
+        if (state.note.trim()) {
+          lines.push('- ' + t('sumNote') + ': ' + state.note.trim());
+        }
+
+        lines.push('', t('emailClosing'));
+
+        var bodyText = lines.join('\n');
+        el.summaryText.textContent = bodyText;
+
+        var subject = t('emailSubjectPrefix') + ': ' + prod.name[state.lang] + ' (' + qtyNum + ' ' + t('sumUnit') + ')';
+        el.mailtoLink.href = 'mailto:evita.z@printmix.lv?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(bodyText);
+      }
+
+      function renderServices() {
+        var mid = Math.ceil(SERVICES.length / 2);
+        var cols = [SERVICES.slice(0, mid), SERVICES.slice(mid)];
+        el.servicesLedger.innerHTML = '';
+
+        cols.forEach(function (list) {
+          var col = document.createElement('div');
+          col.className = 'ledger-col';
+          list.forEach(function (svc) {
+            var row = document.createElement('div');
+            row.className = 'ledger-row';
+
+            var num = document.createElement('span');
+            num.className = 'ledger-num';
+            num.textContent = svc.num;
+
+            var body = document.createElement('div');
+            body.className = 'ledger-body';
+
+            var h = document.createElement('h3');
+            h.className = 'ledger-name';
+            h.textContent = svc[state.lang][0];
+
+            var p = document.createElement('p');
+            p.className = 'ledger-desc';
+            p.textContent = svc[state.lang][1];
+
+            body.appendChild(h);
+            body.appendChild(p);
+
+            var cta = document.createElement('button');
+            cta.type = 'button';
+            cta.className = 'ledger-cta';
+            cta.textContent = t('serviceAction') + ' ->';
+            cta.addEventListener('click', function () {
+              selectProduct(svc.target);
+              document.getElementById('brief').scrollIntoView({ behavior: 'smooth' });
+            });
+
+            row.appendChild(num);
+            row.appendChild(body);
+            row.appendChild(cta);
+            col.appendChild(row);
+          });
+          el.servicesLedger.appendChild(col);
+        });
+      }
+
+      function setLanguage(lang) {
+        if (lang !== 'lv' && lang !== 'en') return;
+        state.lang = lang;
+        el.copyStatus.textContent = '';
+        applyStaticTranslations();
+        renderProducts();
+        renderBuilderFields();
+        renderSummary();
+        renderServices();
+      }
+
+      // Wire static listeners
+      document.querySelectorAll('.lang-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setLanguage(btn.getAttribute('data-lang'));
+        });
+      });
+
+      el.formatSelect.addEventListener('change', function () {
+        state.formatIndex = parseInt(el.formatSelect.value, 10) || 0;
+        var prod = getProduct(state.productId);
+        var activeFmt = prod.formats[state.formatIndex] || prod.formats[0];
+        el.customSizeWrap.classList.toggle('is-open', activeFmt.value === 'custom');
+        renderSummary();
+      });
+
+      el.customSizeInput.addEventListener('input', function () {
+        state.customSize = el.customSizeInput.value;
+        renderSummary();
+      });
+
+      el.qtyInput.addEventListener('input', function () {
+        var val = parseInt(el.qtyInput.value, 10);
+        if (!isNaN(val) && val > 0) {
+          state.qty = val;
+          renderQtyPresetsState();
+          renderSummary();
+        }
+      });
+
+      el.qtyInput.addEventListener('blur', function () {
+        var val = Math.max(1, parseInt(el.qtyInput.value, 10) || 1);
+        state.qty = val;
+        el.qtyInput.value = String(val);
+        renderQtyPresetsState();
+        renderSummary();
+      });
+
+      function stepQty(delta) {
+        var current = Math.max(1, parseInt(state.qty, 10) || 1);
+        var step = current >= 1000 ? 100 : (current >= 100 ? 50 : (current >= 20 ? 10 : 1));
+        var next = Math.max(1, current + delta * step);
+        state.qty = next;
+        el.qtyInput.value = String(next);
+        renderQtyPresetsState();
+        renderSummary();
+      }
+
+      el.qtyMinus.addEventListener('click', function () { stepQty(-1); });
+      el.qtyPlus.addEventListener('click', function () { stepQty(1); });
+
+      el.paperSelect.addEventListener('change', function () {
+        state.paperIndex = parseInt(el.paperSelect.value, 10) || 0;
+        renderSummary();
+      });
+
+      el.finishSelect.addEventListener('change', function () {
+        state.finishIndex = parseInt(el.finishSelect.value, 10) || 0;
+        renderSummary();
+      });
+
+      el.urgentCheck.addEventListener('change', function () {
+        state.urgent = el.urgentCheck.checked;
+        renderSummary();
+      });
+
+      el.clientName.addEventListener('input', function () {
+        state.clientName = el.clientName.value;
+        renderSummary();
+      });
+
+      el.clientContact.addEventListener('input', function () {
+        state.clientContact = el.clientContact.value;
+        renderSummary();
+      });
+
+      el.extraNote.addEventListener('input', function () {
+        state.note = el.extraNote.value;
+        renderSummary();
+      });
+
+      el.copyBriefBtn.addEventListener('click', function () {
+        var text = el.summaryText.textContent;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            el.copyStatus.textContent = t('copiedMsg');
+          }).catch(function () {
+            el.copyStatus.textContent = t('copyErrMsg');
+          });
+        } else {
+          var range = document.createRange();
+          range.selectNodeContents(el.summaryText);
+          var sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(range);
+          el.copyStatus.textContent = t('copyErrMsg');
+        }
+      });
+
+      el.jumpTextileBtn.addEventListener('click', function () {
+        selectProduct('textile');
+        document.getElementById('brief').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      el.jumpPrepDesign.addEventListener('click', function () {
+        if (!state.note.trim()) {
+          state.note = t('designNotePreset');
+          el.extraNote.value = state.note;
+          renderSummary();
+        }
+      });
+
+      // Initial render
+      applyStaticTranslations();
+      renderProducts();
+      renderBuilderFields();
+      renderSummary();
+      renderServices();
+    })();
+  </script>
+</body>
+</html>
