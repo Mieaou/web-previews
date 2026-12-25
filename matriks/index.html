@@ -1738,7 +1738,7 @@
   <div class="demo-strip" role="note">
     <div class="wrap demo-strip-inner">
       <span data-i18n="demoLeft">DEMO KONCEPTS // MATRIKS — JŪRMALAS GATVE 16</span>
-      <span class="demo-strip-note" data-i18n="demoRight">ATJAUNINĀTAIS MAKETS · LV / RU</span>
+      <span class="demo-strip-note" data-i18n="demoRight">ATJAUNINĀTAIS MAKETS</span>
     </div>
   </div>
 
@@ -1761,10 +1761,6 @@
       </nav>
 
       <div class="header-actions">
-        <div class="lang-switch" role="group" aria-label="Language switcher">
-          <button type="button" class="lang-btn" id="btn-lv" data-lang="lv" aria-pressed="true">LV</button>
-          <button type="button" class="lang-btn" id="btn-ru" data-lang="ru" aria-pressed="false">RU</button>
-        </div>
         <a href="tel:+37120387828" class="header-phone tabular">+371 20387828</a>
       </div>
     </div>
@@ -2224,76 +2220,26 @@
       var WA_NUMBER = '37126955591';
 
       var SERVICES = [
-        {
-          id: '01',
-          base: 0,
-          fixedFree: true,
-          lv: 'Izplūdes sistēmas diagnostika',
-          lvSub: 'PĀRBAUDE UZ PACĒLĀJA',
-          ru: 'Диагностика выхлопной системы',
-          ruSub: 'ОСМОТР НА ПОДЪЁМНИКЕ'
-        },
-        {
-          id: '02',
-          base: 20,
-          lv: 'Gofru maiņa',
-          lvSub: 'METINĀŠANAS DARBI',
-          ru: 'Замена гофры',
-          ruSub: 'СВАРОЧНЫЕ РАБОТЫ'
-        },
-        {
-          id: '03',
-          base: 20,
-          lv: 'Katalizators zem grīdas',
-          lvSub: 'EURO-3 / EURO-4 UZSTĀDĪŠANA',
-          ru: 'Катализатор под днищем',
-          ruSub: 'УСТАНОВКА EURO-3 / EURO-4'
-        },
-        {
-          id: '04',
-          base: 30,
-          lv: 'Kvēpu filtra (DPF) maiņa',
-          lvSub: 'NOŅEMŠANA / UZSTĀDĪŠANA',
-          ru: 'Снятие/установка DPF',
-          ruSub: 'САЖЕВЫЙ ФИЛЬТР'
-        },
-        {
-          id: '05',
-          base: 35,
-          lv: 'Pieņemšanas caurule',
-          lvSub: 'DOWNPIPE NOŅEMŠANA / MONTĀŽA',
-          ru: 'Приёмная труба',
-          ruSub: 'СНЯТИЕ / УСТАНОВКА DOWNPIPE'
-        },
-        {
-          id: '06',
-          base: 50,
-          lv: 'Katalizators zem kolektora',
-          lvSub: 'SAREŽĢĪTĀ PIEKĻUVE',
-          ru: 'Катализатор под коллектором',
-          ruSub: 'СЛОЖНЫЙ ДОСТУП'
-        },
-        {
-          id: '07',
-          base: 60,
-          lv: 'Izplūdes kolektors',
-          lvSub: 'NOŅEMŠANA / UZSTĀDĪŠANA',
-          ru: 'Выпускной коллектор',
-          ruSub: 'СНЯТИЕ / УСТАНОВКА'
-        }
+        { id: '01', base: 0, fixedFree: true, lv: 'Izplūdes sistēmas diagnostika', lvSub: 'PĀRBAUDE UZ PACĒLĀJA' },
+        { id: '02', base: 20, lv: 'Gofru maiņa', lvSub: 'METINĀŠANAS DARBI' },
+        { id: '03', base: 20, lv: 'Katalizators zem grīdas', lvSub: 'EURO-3 / EURO-4 UZSTĀDĪŠANA' },
+        { id: '04', base: 30, lv: 'Kvēpu filtra (DPF) maiņa', lvSub: 'NOŅEMŠANA / UZSTĀDĪŠANA' },
+        { id: '05', base: 35, lv: 'Pieņemšanas caurule', lvSub: 'DOWNPIPE NOŅEMŠANA / MONTĀŽA' },
+        { id: '06', base: 50, lv: 'Katalizators zem kolektora', lvSub: 'SAREŽĢĪTĀ PIEKĻUVE' },
+        { id: '07', base: 60, lv: 'Izplūdes kolektors', lvSub: 'NOŅEMŠANA / UZSTĀDĪŠANA' }
       ];
 
       var CLASSES = {
-        car: { mult: 1.0, lv: 'VIEGLAIS', ru: 'ЛЕГКОВОЙ' },
-        suv: { mult: 1.2, lv: 'SUV', ru: 'SUV' },
-        bus: { mult: 1.35, lv: 'BUS', ru: 'БУС' }
+        car: { mult: 1.0, lv: 'VIEGLAIS' },
+        suv: { mult: 1.2, lv: 'SUV' },
+        bus: { mult: 1.35, lv: 'BUS' }
       };
 
       var COPY = {
         lv: {
           pageTitle: 'MATRIKS — Izplūdes sistēmu servisa centrs | Jūrmalas gatve 16, Rīga',
           demoLeft: 'DEMO KONCEPTS // MATRIKS — JŪRMALAS GATVE 16',
-          demoRight: 'ATJAUNINĀTAIS MAKETS · LV / RU',
+          demoRight: 'ATJAUNINĀTAIS MAKETS',
           headerTag: 'IZPŪTĒJU SERVISS',
           navCalc: 'KALKULATORS',
           navArchive: 'DETAĻAS',
@@ -2411,128 +2357,6 @@
           waCar: 'Auto',
           waTotal: 'Orientējošā darba summa (bez detaļām)',
           waEmpty: 'Labdien, MATRIKS! Vēlos pieteikties bezmaksas izplūdes sistēmas diagnostikai (Jūrmalas gatve 16).'
-        },
-        ru: {
-          pageTitle: 'MATRIKS — Сервис-центр выхлопных систем | Jūrmalas gatve 16, Рига',
-          demoLeft: 'ДЕМО-КОНЦЕПТ // MATRIKS — JŪRMALAS GATVE 16',
-          demoRight: 'ОБНОВЛЁННЫЙ МАКЕТ · LV / RU',
-          headerTag: 'СЕРВИС ВЫХЛОПА',
-          navCalc: 'КАЛЬКУЛЯТОР',
-          navArchive: 'ДЕТАЛИ',
-          navServices: 'УСЛУГИ',
-          navContact: 'АДРЕС',
-          heroDoc: 'DOC // MTRK-RIGA · JŪRMALAS GATVE 16',
-          heroDocRight: 'ДИАГНОСТИКА: 0 EUR',
-          heroTitleHtml: 'РЕМОНТ И СВАРКА<br /><span class="line-crimson">ВЫХЛОПНЫХ</span><br />СИСТЕМ',
-          heroLead: 'Бесплатная диагностика выхлопной системы в Риге, Jūrmalas gatve 16. Замена гофры от 20 €, катализаторы EURO-3/EURO-4, DPF, нестандартный и ретро-выхлоп на станке BEND PACK, оптовый склад.',
-          heroCtaCalc: 'ОТКРЫТЬ КАЛЬКУЛЯТОР',
-          spec01: 'БЕСПЛАТНАЯ ДИАГНОСТИКА',
-          spec02: 'ГОД ГАРАНТИИ НА РАБОТЫ',
-          spec03: 'ГИБКА ТРУБ BEND PACK',
-          fig01Label: 'ФАСАД СЕРВИСА',
-          fig01Foot: 'СЕРВИС',
-          fig02Label: 'СКЛАД ДЕТАЛЕЙ',
-          fig02Foot: 'СКЛАД',
-          ticker: [
-            'ДИАГНОСТИКА: 0 EUR',
-            'ГАРАНТИЯ: 1+ ГОД',
-            'BEND PACK (USA)',
-            'ОПТОВЫЙ СКЛАД',
-            'POLMOSTROW · JMJ · AWG · KUMSUNG · FISCHER',
-            'JŪRMALAS GATVE 16, RĪGA'
-          ],
-          calcKicker: '01 / ЗАКАЗ-НАРЯД',
-          calcTitle: 'РАСЧЁТ СТОИМОСТИ РАБОТ',
-          calcMeta: 'FORM. MTRK-01<br />БАЗОВЫЕ ЦЕНЫ РАБОТ С САЙТА (ОТ €)',
-          classLabel: 'КЛАСС АВТО / КОЭФФИЦИЕНТ',
-          colOp: 'ОПЕРАЦИЯ',
-          colBase: 'БАЗА',
-          colCalc: 'РАСЧЁТ',
-          colPick: 'ВЫБОР',
-          carNoteLabel: 'МАРКА, ГОД, ДВИГАТЕЛЬ (НЕОБЯЗАТЕЛЬНО)',
-          carNotePh: 'Напр.: VW Golf 2012, 2.0 TDI',
-          btnClear: 'СБРОСИТЬ',
-          calcNote: 'Цены указаны как минимальная ориентировочная стоимость работ (без запчастей) по данным matriks.lv. Итог подтверждается после бесплатной диагностики на Jūrmalas gatve 16.',
-          ticketOrderLabel: 'ЗАКАЗ-НАРЯД',
-          ticketStamp: 'ЗАЯВКА',
-          ticketClassLabel: 'КЛАСС',
-          ticketTotalLabel: 'ОРИЕНТИРОВОЧНАЯ СУММА РАБОТ',
-          ticketPos: 'ПОЗ.',
-          ticketEmpty: 'Отметьте одну или несколько работ в списке, чтобы сформировать заявку для WhatsApp.',
-          ticketWaBtn: 'ОТПРАВИТЬ В WHATSAPP',
-          ticketCallBtn: 'ПОЗВОНИТЬ +371 20387828',
-          ticketFoot: 'ДИАГНОСТИКА: 0 € // ГАРАНТИЯ: 1+ ГОД',
-          freeWord: 'БЕСПЛАТНО',
-          fromPrefix: 'от ',
-          fromPrefixUpper: 'ОТ ',
-          noSelectionTotal: '— €',
-          subBase: 'КОЭФФ.',
-          subParts: 'БЕЗ ЗАПЧАСТЕЙ',
-          archKicker: '02 / АРХИВ ДЕТАЛЕЙ',
-          archTitle: 'СКЛАД КОМПЛЕКТУЮЩИХ',
-          archMeta: 'ФОТОГАЛЕРЕЯ И ОПТ<br />ПРЯМО СО СКЛАДА MATRIKS В РИГЕ',
-          p01Name: 'СВАРНЫЕ ГЛУШИТЕЛИ',
-          p01Note: 'Универсальные и нестандартные стальные корпуса под переделку.',
-          p02Name: 'ПЛАМЕГАСИТЕЛИ',
-          p02Note: 'Разные длины и диаметры с направлением потока.',
-          p03Name: 'КОНСТРУКЦИЯ СЕРДЦЕВИНЫ',
-          p03Note: 'Перфорированная внутренняя часть для ровного потока.',
-          p04Name: 'КАТАЛИЗАТОРЫ',
-          p04Note: 'Универсальные решения EURO-3 и EURO-4 в наличии.',
-          p05Name: 'РЕЗОНАТОРЫ И ГЛУШИТЕЛИ',
-          p05Note: 'Алюминизированные и нержавеющие глушители.',
-          brandsHead: 'ПОСТАВЩИКИ И ОБОРУДОВАНИЕ',
-          brPol: 'ВЫХЛОПНЫЕ СИСТЕМЫ',
-          brJmj: 'КАТАЛИЗАТОРЫ И DPF',
-          brAwg: 'РЕЗОНАТОРЫ И ГОФРЫ',
-          brFis: 'ПРОКЛАДКИ И КРЕПЁЖ',
-          brBp: 'USA · ТРУБОГИБ',
-          srvKicker: '03 / СПЕКТР УСЛУГ',
-          srvTitle: 'ВИДЫ РАБОТ',
-          srvMeta: 'СЕРВИС · СВАРКА · СКЛАД<br />ГАРАНТИЯ НА РАБОТЫ 1+ ГОД',
-          s01Price: '0 €',
-          s01Title: 'БЕСПЛАТНАЯ ДИАГНОСТИКА',
-          s01Desc: 'Полный визуальный осмотр и проверка герметичности выхлопа на подъёмнике перед ремонтом. Понятный объём работ без скрытых доплат.',
-          s01Tag: 'ОСМОТР · КОНСУЛЬТАЦИЯ · СМЕТА',
-          s02Price: 'ОТ 20 €',
-          s02Title: 'ГОФРЫ И СВАРОЧНЫЕ РАБОТЫ',
-          s02Desc: 'Замена гофр, ремонт фланцев и креплений, переварка прогоревших участков труб и замена прокладок с комплектующими FISCHER.',
-          s02Tag: 'ГОФРЫ · ФЛАНЦЫ · ПРОКЛАДКИ',
-          s03Price: 'ОТ 20 € / 30 €',
-          s03Title: 'КАТАЛИЗАТОРЫ И DPF',
-          s03Desc: 'Установка универсальных катализаторов EURO-3 и EURO-4 под днищем или под коллектором, снятие и установка сажевых фильтров (DPF).',
-          s03Tag: 'JMJ · EURO-3 · EURO-4 · DPF',
-          s04Title: 'НЕСТАНДАРТНЫЕ И РЕТРО-СИСТЕМЫ',
-          s04Desc: 'Изготовление индивидуальных выхлопных систем и гибка труб на американском оборудовании BEND PACK для спецпроектов и ретро-автомобилей.',
-          s04Tag: 'ГИБКА ТРУБ · CUSTOM · РЕТРО',
-          s05Price: 'СКЛАД',
-          s05Title: 'ОПТОВАЯ И РОЗНИЧНАЯ ТОРГОВЛЯ',
-          s05Desc: 'Крупный склад в наличии: POLMOSTROW, JMJ, AWG, KUMSUNG (Korea) и FISCHER — глушители, резонаторы, катализаторы и крепёж.',
-          s05Tag: 'СЕРВИСАМ И ЧАСТНЫМ КЛИЕНТАМ',
-          s06Price: '1+ ГОД',
-          s06Title: 'ГАРАНТИЯ И ПОДДЕРЖКА',
-          s06Desc: 'На выполненные работы предоставляется гарантия не менее 1 года. Честное согласование и техническая поддержка после ремонта.',
-          s06Tag: 'ГАРАНТИЯ · КОНТРОЛЬ КАЧЕСТВА',
-          cntKicker: '04 / АДРЕС И СВЯЗЬ',
-          cntTitle: 'ПОЗВОНИТЕ ИЛИ ПРИЕЗЖАЙТЕ',
-          cntMeta: 'СЕРВИС-ЦЕНТР «MATRIKS»<br />JŪRMALAS GATVE 16, РИГА',
-          addrKicker: 'АДРЕС МАСТЕРСКОЙ И СКЛАДА',
-          addrNote: 'Мы находимся в Риге по адресу Jūrmalas gatve 16. Въезд у вывески «IZPŪTĒJU SERVISA CENTRS». Перед визитом удобно отправить расчёт в WhatsApp.',
-          mapsBtn: 'ОТКРЫТЬ GOOGLE MAPS ->',
-          fact01Label: 'КОМПАНИЯ',
-          fact02Label: 'ГАРАНТИЯ',
-          fact02Val: '1+ ГОД НА РАБОТЫ',
-          phoneLabel: 'ТЕЛЕФОН (ЗАПИСЬ И КОНСУЛЬТАЦИЯ)',
-          waLabel: 'WHATSAPP (РАСЧЁТ И ФОТО)',
-          contactWaBtn: 'НАПИСАТЬ В WHATSAPP',
-          contactCallBtn: 'ПОЗВОНИТЬ СЕЙЧАС',
-          footerDemo: 'ДЕМО-МАКЕТ',
-          mbCall: 'ПОЗВОНИТЬ',
-          waHeader: 'Здравствуйте, MATRIKS! Хочу уточнить стоимость работ (Jūrmalas gatve 16):',
-          waClass: 'Класс авто',
-          waCar: 'Авто',
-          waTotal: 'Ориентировочная сумма работ (без запчастей)',
-          waEmpty: 'Здравствуйте, MATRIKS! Хочу записаться на бесплатную диагностику выхлопной системы (Jūrmalas gatve 16).'
         }
       };
 
@@ -2734,12 +2558,6 @@
         renderLedger();
         renderTicket();
       }
-
-      document.querySelectorAll('.lang-btn').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          applyLanguage(btn.getAttribute('data-lang'));
-        });
-      });
 
       document.querySelectorAll('.class-btn').forEach(function (btn) {
         btn.addEventListener('click', function () {

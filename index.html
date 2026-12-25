@@ -3,8 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; base-uri 'self'; form-action 'self';">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="robots" content="noindex, nofollow">
-  <title>Concept Previews — Riga SMB Web Redesigns</title>
+  <title>Mājaslapu uzlabojumu paraugi — Rīga</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -16,7 +18,7 @@
     .meta { font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); padding-bottom:14px; border-bottom:1px solid var(--ink); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }
     h1 { font-family:'Instrument Serif',serif; font-weight:400; font-size:clamp(42px,6vw,68px); line-height:1.02; margin:28px 0 10px; letter-spacing:-0.015em; }
     h1 em { font-style:italic; }
-    .lead { color:var(--muted); max-width:560px; font-size:15px; line-height:1.55; margin:0 0 40px; }
+    .lead { color:var(--muted); max-width:580px; font-size:15px; line-height:1.55; margin:0 0 40px; }
     .list { border-top:1px solid var(--ink); }
     a.row { display:grid; grid-template-columns:64px 1.2fr 1.5fr 140px; gap:18px; align-items:baseline; padding:24px 0; border-bottom:1px solid var(--rule); text-decoration:none; color:inherit; transition:background .15s, padding-left .15s; }
     a.row:hover { padding-left:10px; background:rgba(20,20,19,0.03); }
@@ -33,29 +35,29 @@
 <body>
   <div class="wrap">
     <div class="meta">
-      <span>Riga Concept Archive</span>
-      <span>LV / RU Interactive Previews</span>
+      <span>Rīgas demo arhīvs</span>
+      <span>Mobilajām ierīcēm pielāgoti koncepti</span>
     </div>
-    <h1>Three local businesses, <em>three distinct directions.</em></h1>
-    <p class="lead">Mobile-first redesign concepts built with each company's real photography, verified service data, bilingual LV/RU switching, and working calculators.</p>
+    <h1>Trīs vietējie uzņēmumi, <em>trīs atšķirīgi risinājumi.</em></h1>
+    <p class="lead">Ātri, droši un mobilajām ierīcēm pielāgoti mājaslapu uzlabojuma paraugi ar katra uzņēmuma īstajām fotogrāfijām, pakalpojumu datiem un praktiskiem kalkulatoriem.</p>
     <div class="list">
       <a class="row" href="./matriks/">
         <span class="num">01</span>
         <span class="name">MATRIKS</span>
-        <span class="desc">Exhaust &amp; muffler workshop — Raw Motorsport Brutalism, work-order price ledger, real warehouse &amp; parts archive.</span>
-        <span class="go">Open demo &rarr;</span>
+        <span class="desc">Izplūdes sistēmu serviss — industriāls dizains, darba cenas tāmes kalkulators un detaļu noliktavas arhīvs.</span>
+        <span class="go">Atvērt demo &rarr;</span>
       </a>
       <a class="row" href="./gelacks/">
         <span class="num">02</span>
         <span class="name">SIA &laquo;Gelacks&raquo;</span>
-        <span class="desc">Powder coating &amp; shot blasting — Swiss Industrial Monograph, live proportional 2D CAD chamber fit checker, RAL chips.</span>
-        <span class="go">Open demo &rarr;</span>
+        <span class="desc">Pulverkrāsošana un skrošu strūklošana — tehniskais katalogs, 2D kameru gabarītu pārbaudītājs un RAL palete.</span>
+        <span class="go">Atvērt demo &rarr;</span>
       </a>
       <a class="row" href="./totovet/">
         <span class="num">03</span>
         <span class="name">TOTO vet</span>
-        <span class="desc">Imanta veterinary clinic (est. 1995) — Warm Scandinavian Editorial, real team portraits, printed-menu fee planner.</span>
-        <span class="go">Open demo &rarr;</span>
+        <span class="desc">Veterinārā ambulance Imantā (kopš 1995. g.) — mierīgs dizains, ārstu komanda un vizītes izmaksu plānotājs.</span>
+        <span class="go">Atvērt demo &rarr;</span>
       </a>
     </div>
   </div>
