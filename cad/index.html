@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; script-src 'self' 'unsafe-inline'; base-uri 'self'; form-action 'self';">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2311161C'/%3E%3Cpath d='M16 6l9 5v10l-9 5-9-5V11z' fill='none' stroke='%23E5E9EE' stroke-width='2'/%3E%3Cpath d='M16 16l9-5M16 16v10M16 16L7 11' stroke='%23C86A3A' stroke-width='1.5'/%3E%3C/svg%3E">
+  <title>3D CAD View-Only Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #EEF1F3;
+      --surface: #FFFFFF;
+      --ink: #131B23;
+      --muted: #52606C;
+      --rule: #CFD6DC;
+      --accent: #B4532A;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: 'Inter', sans-serif; min-height: 100vh; overflow-x: hidden; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 24px; background: var(--ink); color: #F2F4F6; border-bottom: 1px solid #26313C; }
+    .brand { display: flex; align-items: center; gap: 10px; font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none; color: inherit; }
+    .brand-mark { width: 10px; height: 10px; background: var(--accent); display: inline-block; }
+    .top-right { display: flex; align-items: center; gap: 12px; }
+    .lock-note { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.04em; color: #BAC4CE; }
+    .lang-toggle { display: inline-flex; border: 1px solid #445260; }
+    .lang-btn { appearance: none; border: 0; background: transparent; color: #CBD4DC; font-family: 'IBM Plex Mono', monospace; font-size: 11px; padding: 4px 9px; cursor: pointer; }
+    .lang-btn.active { background: #F2F4F6; color: var(--ink); }
+    .wrap { max-width: 1280px; margin: 0 auto; padding: 24px; }
+    .head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+    .kicker { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+    h1 { font-family: 'Archivo', sans-serif; font-weight: 700; font-size: clamp(24px, 3vw, 34px); line-height: 1.08; margin: 0; letter-spacing: -0.02em; }
+    .subtitle { color: var(--muted); font-size: 14px; line-height: 1.45; margin: 6px 0 0; max-width: 680px; }
+    .back-link { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--ink); padding-bottom: 2px; white-space: nowrap; }
+    .stage { background: var(--surface); border: 1px solid var(--rule); display: grid; grid-template-columns: 1fr 290px; }
+    .canvas-wrap { position: relative; height: min(64vh, 580px); min-height: 340px; background: #F4F6F8; border-right: 1px solid var(--rule); overflow: hidden; }
+    canvas { width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
+    canvas:active { cursor: grabbing; }
+    .watermark { position: absolute; top: 12px; left: 14px; max-width: calc(100% - 28px); font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.07em; text-transform: uppercase; color: rgba(19,27,35,0.68); background: rgba(255,255,255,0.86); padding: 4px 8px; border: 1px solid var(--rule); pointer-events: none; }
+    .hint { position: absolute; bottom: 12px; left: 14px; max-width: calc(100% - 28px); font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--muted); background: rgba(255,255,255,0.86); padding: 4px 8px; border: 1px solid var(--rule); pointer-events: none; }
+    .loading-msg { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--muted); background: rgba(244,246,248,0.9); }
+    .loading-msg.hidden { display: none; }
+    .side { padding: 20px; display: flex; flex-direction: column; gap: 18px; }
+    .grp-label { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .ctrl-btn { appearance: none; border: 1px solid var(--rule); background: var(--surface); color: var(--ink); font-family: 'IBM Plex Mono', monospace; font-size: 11px; padding: 6px 10px; cursor: pointer; }
+    .ctrl-btn:hover { border-color: var(--ink); }
+    .ctrl-btn.active { background: var(--ink); color: #FFFFFF; border-color: var(--ink); }
+    .variant-btn { width: 100%; text-align: left; display: flex; justify-content: space-between; align-items: center; padding: 8px 10px; }
+    .specs { border-top: 1px solid var(--rule); padding-top: 14px; display: grid; gap: 8px; font-size: 12px; }
+    .spec-row { display: flex; justify-content: space-between; gap: 10px; }
+    .spec-k { color: var(--muted); }
+    .spec-v { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--ink); text-align: right; }
+    .delivery { margin-top: auto; border-top: 1px solid var(--rule); padding-top: 14px; font-size: 12px; line-height: 1.48; color: var(--muted); }
+    .delivery strong { color: var(--ink); display: block; margin-bottom: 4px; font-size: 11px; font-family: 'IBM Plex Mono', monospace; text-transform: uppercase; letter-spacing: 0.05em; }
+    .models-list { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--muted); }
+    .model-link { color: var(--ink); text-decoration: none; border: 1px solid var(--rule); background: var(--surface); padding: 6px 10px; }
+    .model-link.active { border-color: var(--ink); background: var(--ink); color: #FFFFFF; }
+    @media (max-width: 900px) {
+      .stage { grid-template-columns: 1fr; }
+      .canvas-wrap { border-right: 0; border-bottom: 1px solid var(--rule); height: 52vh; min-height: 300px; }
+      .lock-note { display: none; }
+      .wrap { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./"><span class="brand-mark"></span><span data-i18n="brand">3D CAD Preview Portal</span></a>
+    <div class="top-right">
+      <span class="lock-note" data-i18n="lockNote">VIEW-ONLY · NO DOWNLOAD</span>
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button type="button" class="lang-btn active" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="lv">LV</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="head">
+      <div>
+        <div class="kicker" id="modelKicker">SOLIDWORKS CAD · VIEW-ONLY PREVIEW</div>
+        <h1 id="modelTitle">Akvilon NordicPipe DN150 / OD250 — 90° Tee</h1>
+        <p class="subtitle" id="modelDesc"></p>
+      </div>
+      <a class="back-link" href="../" data-i18n="backHub">All previews &rarr;</a>
+    </div>
+
+    <section class="stage">
+      <div class="canvas-wrap">
+        <canvas id="glCanvas" aria-label="Interactive 3D CAD viewer"></canvas>
+        <div class="watermark" data-i18n="watermark">VIEW-ONLY 3D PREVIEW · .STEP / .STL DELIVERED UPON APPROVAL</div>
+        <div class="hint" data-i18n="hint">Drag to rotate · Right-drag to pan · Scroll / pinch to zoom</div>
+        <div class="loading-msg" id="loadingMsg" data-i18n="loading">Loading 3D geometry...</div>
+      </div>
+
+      <aside class="side">
+        <div id="variantGroup">
+          <div class="grp-label" data-i18n="modeLabel">Assembly view</div>
+          <div class="btn-row" id="variantButtons"></div>
+        </div>
+
+        <div>
+          <div class="grp-label" data-i18n="finishLabel">Surface finish</div>
+          <div class="btn-row" id="finishButtons">
+            <button type="button" class="ctrl-btn active" data-finish="ral9005">RAL 9005</button>
+            <button type="button" class="ctrl-btn" data-finish="aisi304">AISI 304</button>
+            <button type="button" class="ctrl-btn" data-finish="galv" data-i18n="finGalv">Galv.</button>
+            <button type="button" class="ctrl-btn" data-finish="copper" data-i18n="finCopper">Copper</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="grp-label" data-i18n="cameraLabel">Camera</div>
+          <div class="btn-row" id="camButtons">
+            <button type="button" class="ctrl-btn" data-view="iso">Iso</button>
+            <button type="button" class="ctrl-btn" data-view="front" data-i18n="camFront">Front</button>
+            <button type="button" class="ctrl-btn" data-view="top" data-i18n="camTop">Top</button>
+            <button type="button" class="ctrl-btn" data-view="side" data-i18n="camSide">Side</button>
+            <button type="button" class="ctrl-btn" id="wireBtn" data-i18n="wire">Wire</button>
+            <button type="button" class="ctrl-btn" id="rotBtn" data-i18n="pause">Pause</button>
+            <button type="button" class="ctrl-btn" id="resetBtn" data-i18n="reset">Reset</button>
+          </div>
+        </div>
+
+        <div class="specs">
+          <div class="spec-row"><span class="spec-k" data-i18n="specDims">Bounding box</span><span class="spec-v" id="specDims">—</span></div>
+          <div class="spec-row"><span class="spec-k" data-i18n="specTris">Triangles</span><span class="spec-v" id="specTris">—</span></div>
+          <div class="spec-row"><span class="spec-k" data-i18n="specMat">Material</span><span class="spec-v" id="specMat">—</span></div>
+          <div class="spec-row"><span class="spec-k" data-i18n="specAccess">Access</span><span class="spec-v" data-i18n="viewOnlyVal">View-only</span></div>
+        </div>
+
+        <div class="delivery">
+          <strong data-i18n="delivTitle">Final deliverables</strong>
+          <span data-i18n="delivText">Clean native .SLDPRT / .SLDASM, neutral .STEP AP214, print-ready .STL/.3MF and 2D PDF drawings are delivered after review and payment.</span>
+        </div>
+      </aside>
+    </section>
+
+    <div class="models-list" id="modelIndex"></div>
+  </main>
+
+  <script src="./viewer-3d.js"></script>
+  <script>
+    // Add any new Reddit/B2B view-only CAD preview here — URL: /cad/?m=<slug>
+    const MODELS = {
+      'akvilon-tee90': {
+        kicker: { en: 'SOLIDWORKS · INDUSTRIAL B2B SAMPLE', lv: 'SOLIDWORKS · B2B INDUSTRIĀLAIS PARAUGS' },
+        title: {
+          en: 'Akvilon NordicPipe DN150 / OD250 — 90° Insulated Tee',
+          lv: 'Akvilon NordicPipe DN150 / OD250 — 90° izolētais trejgabals'
+        },
+        desc: {
+          en: 'Double-wall stainless chimney tee modeled from manufacturer specifications: DN150 inner flue, OD250 outer shell, rolled stiffening beads, slip-fit spigot, and true half-section cutaway.',
+          lv: 'Divsienu nerūsējošā tērauda dūmvadu trejgabals: DN150 iekšējā caurule, OD250 ārējā čaula, stingrības rievas, savienojuma uzmava un īsts šķērsgriezums.'
+        },
+        material: { en: 'AISI 304 / Mineral wool', lv: 'AISI 304 / Minerālvate' },
+        defaultFinish: 'ral9005',
+        variants: [
+          { id: 'full', label: { en: 'Full Assembly', lv: 'Pilns modelis' }, file: './models/akvilon-tee90.stl' },
+          { id: 'cut', label: { en: 'Section Cutaway', lv: 'Šķērsgriezums' }, file: './models/akvilon-tee90-cutaway.stl' }
+        ]
+      }
+    };
+
+    const UI = {
+      en: {
+        brand: '3D CAD Preview Portal',
+        lockNote: 'VIEW-ONLY · NO DOWNLOAD',
+        backHub: 'All previews \u2192',
+        watermark: 'VIEW-ONLY 3D PREVIEW · .STEP / .STL DELIVERED UPON APPROVAL',
+        hint: 'Drag to rotate · Right-drag to pan · Scroll / pinch to zoom',
+        loading: 'Loading 3D geometry...',
+        loadErr: 'Failed to load model geometry.',
+        modeLabel: 'Assembly view',
+        finishLabel: 'Surface finish',
+        finGalv: 'Galv.',
+        finCopper: 'Copper',
+        cameraLabel: 'Camera',
+        camFront: 'Front',
+        camTop: 'Top',
+        camSide: 'Side',
+        wire: 'Wire',
+        pause: 'Pause',
+        play: 'Rotate',
+        reset: 'Reset',
+        specDims: 'Bounding box',
+        specTris: 'Triangles',
+        specMat: 'Material',
+        specAccess: 'Access',
+        viewOnlyVal: 'View-only',
+        delivTitle: 'Final deliverables',
+        delivText: 'Clean native .SLDPRT / .SLDASM, neutral .STEP AP214, print-ready .STL/.3MF and 2D PDF drawings are delivered after review and payment.',
+        indexLabel: 'Previews:'
+      },
+      lv: {
+        brand: '3D CAD priekšskatījuma portāls',
+        lockNote: 'TIKAI APSKATEI · BEZ LEJUPIELĀDES',
+        backHub: 'Visi paraugi \u2192',
+        watermark: '3D PRIEKŠSKATĪJUMS · .STEP / .STL TIEK NOSŪTĪTS PĒC APSTIPRINĀŠANAS',
+        hint: 'Velciet, lai pagrieztu · Labā poga — pārbīde · Ritenītis — mērogs',
+        loading: 'Ielādē 3D ģeometriju...',
+        loadErr: 'Neizdevās ielādēt 3D modeli.',
+        modeLabel: 'Modeļa skats',
+        finishLabel: 'Virsmas apdare',
+        finGalv: 'Cinkots',
+        finCopper: 'Varš',
+        cameraLabel: 'Kamera',
+        camFront: 'Priekša',
+        camTop: 'Augša',
+        camSide: 'Sāns',
+        wire: 'Tīkls',
+        pause: 'Pauze',
+        play: 'Rotēt',
+        reset: 'Atiestatīt',
+        specDims: 'Gabarīti',
+        specTris: 'Trijstūri',
+        specMat: 'Materiāls',
+        specAccess: 'Piekļuve',
+        viewOnlyVal: 'Tikai apskatei',
+        delivTitle: 'Gala faili',
+        delivText: 'Oriģinālie .SLDPRT / .SLDASM, neitrālie .STEP AP214, drukai gatavi .STL/.3MF faili un 2D PDF rasējumi tiek nodoti pēc saskaņošanas.',
+        indexLabel: 'Paraugi:'
+      }
+    };
+
+    const params = new URLSearchParams(location.search);
+    const reqSlug = params.get('m') || '';
+    const slug = MODELS[reqSlug] ? reqSlug : 'akvilon-tee90';
+    const model = MODELS[slug];
+    let lang = params.get('lang') === 'lv' ? 'lv' : 'en';
+    let activeVar = model.variants[0];
+
+    const loadingMsg = document.getElementById('loadingMsg');
+    const rotBtn = document.getElementById('rotBtn');
+    const wireBtn = document.getElementById('wireBtn');
+
+    const viewer = new Viewer3D(document.getElementById('glCanvas'), {
+      bg: [0.955, 0.962, 0.968, 1.0],
+      wireColor: [0.08, 0.11, 0.14, 0.36],
+      finish: model.defaultFinish || 'ral9005',
+      autoRotate: true,
+      onStats: function (s) {
+        loadingMsg.classList.add('hidden');
+        document.getElementById('specDims').textContent =
+          s.dx.toFixed(0) + ' \u00d7 ' + s.dy.toFixed(0) + ' \u00d7 ' + s.dz.toFixed(0) + ' mm';
+        document.getElementById('specTris').textContent = s.triCount.toLocaleString('en-US');
+      },
+      onError: function () {
+        loadingMsg.classList.remove('hidden');
+        loadingMsg.textContent = UI[lang].loadErr;
+      },
+      onRotateChange: function (running) {
+        rotBtn.textContent = running ? UI[lang].pause : UI[lang].play;
+        rotBtn.classList.toggle('active', running);
+      }
+    });
+
+    function renderVariantButtons() {
+      const box = document.getElementById('variantButtons');
+      box.textContent = '';
+      model.variants.forEach(function (v) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'ctrl-btn variant-btn' + (v.id === activeVar.id ? ' active' : '');
+        const sp = document.createElement('span');
+        sp.textContent = v.label[lang];
+        const tag = document.createElement('span');
+        tag.textContent = v.id === activeVar.id ? '\u25cf' : '\u25cb';
+        b.appendChild(sp);
+        b.appendChild(tag);
+        b.addEventListener('click', function () {
+          if (v.id === activeVar.id) return;
+          activeVar = v;
+          loadingMsg.classList.remove('hidden');
+          loadingMsg.textContent = UI[lang].loading;
+          renderVariantButtons();
+          viewer.loadURL(v.file, true);
+        });
+        box.appendChild(b);
+      });
+    }
+
+    function renderModelIndex() {
+      const box = document.getElementById('modelIndex');
+      box.textContent = '';
+      const keys = Object.keys(MODELS);
+      if (keys.length < 2) return;
+      const lbl = document.createElement('span');
+      lbl.textContent = UI[lang].indexLabel;
+      box.appendChild(lbl);
+      keys.forEach(function (k) {
+        const a = document.createElement('a');
+        a.className = 'model-link' + (k === slug ? ' active' : '');
+        a.href = './?m=' + encodeURIComponent(k);
+        a.textContent = MODELS[k].title[lang];
+        box.appendChild(a);
+      });
+    }
+
+    function applyLang(next) {
+      lang = UI[next] ? next : 'en';
+      document.documentElement.lang = lang;
+      const d = UI[lang];
+      document.title = model.title[lang] + ' — 3D Preview';
+      document.querySelectorAll('[data-i18n]').forEach(function (el) {
+        const k = el.getAttribute('data-i18n');
+        if (d[k]) el.textContent = d[k];
+      });
+      document.getElementById('modelKicker').textContent = model.kicker[lang];
+      document.getElementById('modelTitle').textContent = model.title[lang];
+      document.getElementById('modelDesc').textContent = model.desc[lang];
+      document.getElementById('specMat').textContent = model.material[lang];
+      document.querySelectorAll('.lang-btn').forEach(function (b) {
+        b.classList.toggle('active', b.dataset.lang === lang);
+      });
+      rotBtn.textContent = viewer.autoRotate ? d.pause : d.play;
+      rotBtn.classList.toggle('active', viewer.autoRotate);
+      renderVariantButtons();
+      renderModelIndex();
+    }
+
+    document.querySelectorAll('.lang-btn').forEach(function (b) {
+      b.addEventListener('click', function () { applyLang(b.dataset.lang); });
+    });
+
+    document.querySelectorAll('#finishButtons .ctrl-btn').forEach(function (b) {
+      b.classList.toggle('active', b.dataset.finish === (model.defaultFinish || 'ral9005'));
+      b.addEventListener('click', function () {
+        document.querySelectorAll('#finishButtons .ctrl-btn').forEach(function (x) { x.classList.remove('active'); });
+        b.classList.add('active');
+        viewer.setFinish(b.dataset.finish);
+      });
+    });
+
+    document.querySelectorAll('#camButtons [data-view]').forEach(function (b) {
+      b.addEventListener('click', function () { viewer.setView(b.dataset.view); });
+    });
+
+    wireBtn.addEventListener('click', function () {
+      wireBtn.classList.toggle('active', viewer.toggleWireframe());
+    });
+    rotBtn.addEventListener('click', function () {
+      viewer.toggleAutoRotate();
+    });
+    document.getElementById('resetBtn').addEventListener('click', function () {
+      viewer.resetView();
+    });
+
+    applyLang(lang);
+    viewer.loadURL(activeVar.file, false);
+  </script>
+</body>
+</html>

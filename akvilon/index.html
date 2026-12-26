@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; script-src 'self' 'unsafe-inline'; base-uri 'self'; form-action 'self';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; script-src 'self' 'unsafe-inline'; base-uri 'self'; form-action 'self';">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="robots" content="noindex, nofollow">
   <meta name="description" content="SIA Akvilon — dūmvadu sistēmu, ventilācijas, rekuperācijas un skārda izstrādājumu ražotājs Rīgā kopš 1993. gada.">
@@ -1654,6 +1654,33 @@
         transition-duration: 0.01ms !important;
       }
     }
+    /* Interactive 3D CAD Showcase */
+    .cad3d-section { background: #FFFFFF; border-top: 1px solid #D4DBE0; border-bottom: 1px solid #D4DBE0; }
+    .cad3d-stage { display: grid; grid-template-columns: 1fr 330px; border: 1px solid #D4DBE0; background: #FFFFFF; }
+    .cad3d-canvas-wrap { position: relative; height: 470px; min-height: 320px; background: #F4F6F8; border-right: 1px solid #D4DBE0; overflow: hidden; }
+    .cad3d-canvas { width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
+    .cad3d-canvas:active { cursor: grabbing; }
+    .cad3d-badge { position: absolute; top: 12px; left: 14px; max-width: calc(100% - 28px); font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; color: #1D2730; background: rgba(255,255,255,0.88); border: 1px solid #D4DBE0; padding: 4px 8px; pointer-events: none; }
+    .cad3d-hint { position: absolute; bottom: 12px; left: 14px; max-width: calc(100% - 28px); font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: #54616C; background: rgba(255,255,255,0.88); border: 1px solid #D4DBE0; padding: 4px 8px; pointer-events: none; }
+    .cad3d-loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #54616C; background: rgba(244,246,248,0.92); }
+    .cad3d-loading.hidden { display: none; }
+    .cad3d-side { padding: 22px; display: flex; flex-direction: column; gap: 18px; }
+    .cad3d-label { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: #54616C; margin-bottom: 8px; }
+    .cad3d-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .cad3d-btn { appearance: none; border: 1px solid #C8D0D7; background: #FFFFFF; color: #1D2730; font-family: 'IBM Plex Mono', monospace; font-size: 11px; padding: 7px 10px; cursor: pointer; line-height: 1.2; transition: background 0.14s, border-color 0.14s, color 0.14s; }
+    .cad3d-btn:hover { border-color: #1D2730; }
+    .cad3d-btn.active { background: #1D2730; color: #FFFFFF; border-color: #1D2730; }
+    .cad3d-btn--mode { width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 9px 12px; text-align: left; }
+    .cad3d-specs { border-top: 1px solid #D4DBE0; padding-top: 14px; display: grid; gap: 7px; font-size: 12px; }
+    .cad3d-spec { display: flex; justify-content: space-between; gap: 10px; }
+    .cad3d-spec-k { color: #54616C; }
+    .cad3d-spec-v { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #1D2730; text-align: right; }
+    .cad3d-cta-wrap { margin-top: auto; border-top: 1px solid #D4DBE0; padding-top: 14px; display: grid; gap: 8px; }
+    .cad3d-cta-note { font-size: 11.5px; line-height: 1.45; color: #54616C; margin: 0; }
+    @media (max-width: 920px) {
+      .cad3d-stage { grid-template-columns: 1fr; }
+      .cad3d-canvas-wrap { border-right: 0; border-bottom: 1px solid #D4DBE0; height: 340px; }
+    }
   </style>
 </head>
 <body>
@@ -1681,6 +1708,7 @@
 
       <nav aria-label="Galvenā navigācija" id="main-nav">
         <ul class="nav-links">
+          <li><a href="#cad3d" data-i18n="nav.cad3d">3D CAD</a></li>
           <li><a href="#produkti" data-i18n="nav.products">Produkti</a></li>
           <li><a href="#pakalpojumi" data-i18n="nav.services">Pakalpojumi</a></li>
           <li><a href="#pieprasijums" data-i18n="nav.inquiry">Pieprasījums</a></li>
@@ -1708,6 +1736,7 @@
     <div class="mobile-drawer" id="mobileDrawer">
       <div class="container">
         <ul class="mobile-drawer__list">
+          <li><a href="#cad3d" data-i18n="nav.cad3d">3D CAD</a></li>
           <li><a href="#produkti" data-i18n="nav.products">Produkti</a></li>
           <li><a href="#pakalpojumi" data-i18n="nav.services">Pakalpojumi</a></li>
           <li><a href="#pieprasijums" data-i18n="nav.inquiry">Pieprasījums</a></li>
@@ -1761,6 +1790,77 @@
             </div>
           </div>
         </div>
+    </section>
+
+    <!-- Interactive 3D CAD Showcase -->
+    <section class="section cad3d-section" id="cad3d">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker" data-i18n="cad3d.kicker">Interaktīvs 3D CAD paraugs</p>
+            <h2 class="section-title" data-i18n="cad3d.title">NordicPipe DN 150 / OD 250 — 90° izolētais trejgabals</h2>
+          </div>
+          <p class="section-desc" data-i18n="cad3d.desc">Tieši SolidWorks izveidots divsienu dūmvada modelis ar stingrības rievām, savienojuma uzmavu un īstu šķērsgriezumu apskatei pārlūkā un telefonā.</p>
+        </div>
+
+        <div class="cad3d-stage">
+          <div class="cad3d-canvas-wrap">
+            <canvas class="cad3d-canvas" id="akvilon3dCanvas" aria-label="Akvilon 3D CAD modelis"></canvas>
+            <div class="cad3d-badge" data-i18n="cad3d.badge">SOLIDWORKS · 3D APSKATE (BEZ LEJUPIELĀDES)</div>
+            <div class="cad3d-hint" data-i18n="cad3d.hint">Velciet, lai pagrieztu · Labā poga — pārbīde · Ritenītis — mērogs</div>
+            <div class="cad3d-loading" id="cad3dLoading" data-i18n="cad3d.loading">Ielādē 3D modeli...</div>
+          </div>
+
+          <aside class="cad3d-side">
+            <div>
+              <div class="cad3d-label" data-i18n="cad3d.modeLabel">Modeļa skats</div>
+              <div class="cad3d-row">
+                <button type="button" class="cad3d-btn cad3d-btn--mode active" data-cad-model="full">
+                  <span data-i18n="cad3d.modeFull">Pilns modelis (DN 150/250)</span>
+                  <span data-i18n="cad3d.tagFull">3D</span>
+                </button>
+                <button type="button" class="cad3d-btn cad3d-btn--mode" data-cad-model="cutaway">
+                  <span data-i18n="cad3d.modeCut">Šķērsgriezums (Cutaway)</span>
+                  <span data-i18n="cad3d.tagCut">1/2</span>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <div class="cad3d-label" data-i18n="cad3d.finishLabel">Apdare</div>
+              <div class="cad3d-row">
+                <button type="button" class="cad3d-btn active" data-cad-finish="ral9005" data-i18n="cad3d.finBlack">RAL 9005</button>
+                <button type="button" class="cad3d-btn" data-cad-finish="aisi304">AISI 304</button>
+                <button type="button" class="cad3d-btn" data-cad-finish="galv" data-i18n="cad3d.finGalv">Cinkots</button>
+              </div>
+            </div>
+
+            <div>
+              <div class="cad3d-label" data-i18n="cad3d.camLabel">Kamera</div>
+              <div class="cad3d-row">
+                <button type="button" class="cad3d-btn" data-cad-view="iso">Iso</button>
+                <button type="button" class="cad3d-btn" data-cad-view="front" data-i18n="cad3d.camFront">Priekša</button>
+                <button type="button" class="cad3d-btn" data-cad-view="top" data-i18n="cad3d.camTop">Augša</button>
+                <button type="button" class="cad3d-btn" data-cad-view="side" data-i18n="cad3d.camSide">Sāns</button>
+                <button type="button" class="cad3d-btn" id="cad3dWire" data-i18n="cad3d.wire">Tīkls</button>
+                <button type="button" class="cad3d-btn active" id="cad3dRot" data-i18n="cad3d.pause">Pauze</button>
+                <button type="button" class="cad3d-btn" id="cad3dReset" data-i18n="cad3d.reset">Atiestatīt</button>
+              </div>
+            </div>
+
+            <div class="cad3d-specs">
+              <div class="cad3d-spec"><span class="cad3d-spec-k" data-i18n="cad3d.specDims">Gabarīti</span><span class="cad3d-spec-v" id="cad3dDims">—</span></div>
+              <div class="cad3d-spec"><span class="cad3d-spec-k" data-i18n="cad3d.specTris">Trijstūri</span><span class="cad3d-spec-v" id="cad3dTris">—</span></div>
+              <div class="cad3d-spec"><span class="cad3d-spec-k" data-i18n="cad3d.specMat">Konstrukcija</span><span class="cad3d-spec-v" data-i18n="cad3d.specMatVal">AISI 304 · 50 mm</span></div>
+            </div>
+
+            <div class="cad3d-cta-wrap">
+              <button type="button" class="btn btn--primary" id="cad3dCta" data-i18n="cad3d.cta">Pieprasīt 3D katalogu / .STEP</button>
+              <p class="cad3d-cta-note" data-i18n="cad3d.ctaNote">Iespējams digitalizēt visu produktu līniju projektētājiem un arhitektiem (.STEP / Web 3D).</p>
+            </div>
+          </aside>
+        </div>
+      </div>
     </section>
 
     <!-- Product Catalog -->
@@ -2260,6 +2360,7 @@
     </div>
   </footer>
 
+  <script src="./viewer-3d.js"></script>
   <script>
     (() => {
       const I18N = {
@@ -2269,6 +2370,37 @@
           'demo.desc': ' — demo versija uzņēmumam SIA Akvilon (akvilon.eu)',
           'demo.shop': 'shop.akvilon.eu',
           'nav.products': 'Produkti',
+          'nav.cad3d': '3D CAD',
+          'cad3d.kicker': 'Interaktīvs 3D CAD paraugs',
+          'cad3d.title': 'NordicPipe DN 150 / OD 250 — 90° izolētais trejgabals',
+          'cad3d.desc': 'Tieši SolidWorks izveidots divsienu dūmvada modelis ar stingrības rievām, savienojuma uzmavu un īstu šķērsgriezumu apskatei pārlūkā un telefonā.',
+          'cad3d.badge': 'SOLIDWORKS · 3D APSKATE (BEZ LEJUPIELĀDES)',
+          'cad3d.hint': 'Velciet, lai pagrieztu · Labā poga — pārbīde · Ritenītis — mērogs',
+          'cad3d.loading': 'Ielādē 3D modeli...',
+          'cad3d.loadErr': 'Neizdevās ielādēt 3D modeli.',
+          'cad3d.modeLabel': 'Modeļa skats',
+          'cad3d.modeFull': 'Pilns modelis (DN 150/250)',
+          'cad3d.tagFull': '3D',
+          'cad3d.modeCut': 'Šķērsgriezums (Cutaway)',
+          'cad3d.tagCut': '1/2',
+          'cad3d.finishLabel': 'Apdare',
+          'cad3d.finBlack': 'RAL 9005',
+          'cad3d.finGalv': 'Cinkots',
+          'cad3d.camLabel': 'Kamera',
+          'cad3d.camFront': 'Priekša',
+          'cad3d.camTop': 'Augša',
+          'cad3d.camSide': 'Sāns',
+          'cad3d.wire': 'Tīkls',
+          'cad3d.pause': 'Pauze',
+          'cad3d.play': 'Rotēt',
+          'cad3d.reset': 'Atiestatīt',
+          'cad3d.specDims': 'Gabarīti',
+          'cad3d.specTris': 'Trijstūri',
+          'cad3d.specMat': 'Konstrukcija',
+          'cad3d.specMatVal': 'AISI 304 · 50 mm',
+          'cad3d.cta': 'Pieprasīt 3D katalogu / .STEP',
+          'cad3d.ctaNote': 'Iespējams digitalizēt visu produktu līniju projektētājiem un arhitektiem (.STEP / Web 3D).',
+          'cad3d.prefillNote': 'Interesē NordicPipe DN 150 / OD 250 trejgabals un 3D CAD (.STEP) kataloga bibliotēka projektētājiem.',
           'nav.services': 'Pakalpojumi',
           'nav.inquiry': 'Pieprasījums',
           'nav.docs': 'Dokumenti',
@@ -2445,6 +2577,37 @@
           'demo.desc': ' — demo version for SIA Akvilon (akvilon.eu)',
           'demo.shop': 'shop.akvilon.eu',
           'nav.products': 'Products',
+          'nav.cad3d': '3D CAD',
+          'cad3d.kicker': 'Interactive 3D CAD sample',
+          'cad3d.title': 'NordicPipe DN 150 / OD 250 — 90° insulated tee',
+          'cad3d.desc': 'Real SolidWorks double-wall chimney model featuring rolled stiffening beads, slip-fit spigot, and a true half-section cutaway right inside the browser.',
+          'cad3d.badge': 'SOLIDWORKS · VIEW-ONLY 3D PREVIEW',
+          'cad3d.hint': 'Drag to rotate · Right-drag to pan · Scroll / pinch to zoom',
+          'cad3d.loading': 'Loading 3D model...',
+          'cad3d.loadErr': 'Could not load 3D model.',
+          'cad3d.modeLabel': 'Model view',
+          'cad3d.modeFull': 'Full model (DN 150/250)',
+          'cad3d.tagFull': '3D',
+          'cad3d.modeCut': 'Section cutaway',
+          'cad3d.tagCut': '1/2',
+          'cad3d.finishLabel': 'Finish',
+          'cad3d.finBlack': 'RAL 9005',
+          'cad3d.finGalv': 'Galv.',
+          'cad3d.camLabel': 'Camera',
+          'cad3d.camFront': 'Front',
+          'cad3d.camTop': 'Top',
+          'cad3d.camSide': 'Side',
+          'cad3d.wire': 'Wire',
+          'cad3d.pause': 'Pause',
+          'cad3d.play': 'Rotate',
+          'cad3d.reset': 'Reset',
+          'cad3d.specDims': 'Bounding box',
+          'cad3d.specTris': 'Triangles',
+          'cad3d.specMat': 'Wall build',
+          'cad3d.specMatVal': 'AISI 304 · 50 mm',
+          'cad3d.cta': 'Request 3D catalog / .STEP',
+          'cad3d.ctaNote': 'Full product lines can be digitized for engineers and architects (.STEP / Web 3D).',
+          'cad3d.prefillNote': 'Interested in the NordicPipe DN 150 / OD 250 tee and 3D CAD (.STEP) catalog files for engineers.',
           'nav.services': 'Services',
           'nav.inquiry': 'Inquiry',
           'nav.docs': 'Documents',
@@ -2801,6 +2964,7 @@
 
         el.copyFeedback.textContent = '';
         renderBrief();
+        if (typeof window.__akvilon3dSyncLang === 'function') window.__akvilon3dSyncLang();
       }
 
       function selectCategory(cat, applyDefaults) {
@@ -2993,6 +3157,81 @@
       // Initial render
       syncControls();
       applyLanguage('lv');
+
+      // Interactive 3D CAD Viewer integration
+      if (window.Viewer3D && document.getElementById('akvilon3dCanvas')) {
+        const cadModels = {
+          full: './models/tee90_full.stl',
+          cutaway: './models/tee90_cutaway.stl'
+        };
+        const cadLoading = document.getElementById('cad3dLoading');
+        const cadDims = document.getElementById('cad3dDims');
+        const cadTris = document.getElementById('cad3dTris');
+        const cadWire = document.getElementById('cad3dWire');
+        const cadRot = document.getElementById('cad3dRot');
+        const cadCta = document.getElementById('cad3dCta');
+
+        const v3d = new window.Viewer3D(document.getElementById('akvilon3dCanvas'), {
+          bg: [0.955, 0.965, 0.97, 1.0],
+          wireColor: [0.11, 0.15, 0.19, 0.36],
+          finish: 'ral9005',
+          autoRotate: true,
+          onStats: (s) => {
+            cadLoading.classList.add('hidden');
+            cadDims.textContent = `${s.dx.toFixed(0)} × ${s.dy.toFixed(0)} × ${s.dz.toFixed(0)} mm`;
+            cadTris.textContent = s.triCount.toLocaleString('en-US');
+          },
+          onError: () => {
+            cadLoading.classList.remove('hidden');
+            cadLoading.textContent = t('cad3d.loadErr');
+          },
+          onRotateChange: (running) => {
+            cadRot.textContent = running ? t('cad3d.pause') : t('cad3d.play');
+            cadRot.classList.toggle('active', running);
+          }
+        });
+
+        window.__akvilon3dSyncLang = () => {
+          cadRot.textContent = v3d.autoRotate ? t('cad3d.pause') : t('cad3d.play');
+          cadRot.classList.toggle('active', v3d.autoRotate);
+        };
+
+        document.querySelectorAll('[data-cad-model]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const key = btn.getAttribute('data-cad-model');
+            if (!cadModels[key]) return;
+            document.querySelectorAll('[data-cad-model]').forEach(b => b.classList.toggle('active', b === btn));
+            cadLoading.classList.remove('hidden');
+            cadLoading.textContent = t('cad3d.loading');
+            v3d.loadURL(cadModels[key], true);
+          });
+        });
+
+        document.querySelectorAll('[data-cad-finish]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('[data-cad-finish]').forEach(b => b.classList.toggle('active', b === btn));
+            v3d.setFinish(btn.getAttribute('data-cad-finish'));
+          });
+        });
+
+        document.querySelectorAll('[data-cad-view]').forEach(btn => {
+          btn.addEventListener('click', () => v3d.setView(btn.getAttribute('data-cad-view')));
+        });
+
+        cadWire.addEventListener('click', () => cadWire.classList.toggle('active', v3d.toggleWireframe()));
+        cadRot.addEventListener('click', () => v3d.toggleAutoRotate());
+        document.getElementById('cad3dReset').addEventListener('click', () => v3d.resetView());
+
+        cadCta.addEventListener('click', () => {
+          selectCategory('dumvadi', true);
+          state.note = t('cad3d.prefillNote');
+          el.projectNote.value = state.note;
+          renderBrief();
+          document.getElementById('pieprasijums').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        v3d.loadURL(cadModels.full, false);
+      }
     })();
   </script>
 </body>
