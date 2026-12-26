@@ -7,7 +7,7 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2311161C'/%3E%3Cpath d='M16 6l9 5v10l-9 5-9-5V11z' fill='none' stroke='%23E5E9EE' stroke-width='2'/%3E%3Cpath d='M16 16l9-5M16 16v10M16 16L7 11' stroke='%23C86A3A' stroke-width='1.5'/%3E%3C/svg%3E">
-  <title>3D CAD View-Only Preview</title>
+  <title>SolidWorks 3D Engineering Showcase — View-Only</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -30,21 +30,31 @@
     .lang-toggle { display: inline-flex; border: 1px solid #445260; }
     .lang-btn { appearance: none; border: 0; background: transparent; color: #CBD4DC; font-family: 'IBM Plex Mono', monospace; font-size: 11px; padding: 4px 9px; cursor: pointer; }
     .lang-btn.active { background: #F2F4F6; color: var(--ink); }
-    .wrap { max-width: 1280px; margin: 0 auto; padding: 24px; }
-    .head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+    .wrap { max-width: 1280px; margin: 0 auto; padding: 22px 24px 36px; }
+    .head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
     .kicker { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
-    h1 { font-family: 'Archivo', sans-serif; font-weight: 700; font-size: clamp(24px, 3vw, 34px); line-height: 1.08; margin: 0; letter-spacing: -0.02em; }
-    .subtitle { color: var(--muted); font-size: 14px; line-height: 1.45; margin: 6px 0 0; max-width: 680px; }
+    h1 { font-family: 'Archivo', sans-serif; font-weight: 700; font-size: clamp(23px, 3vw, 33px); line-height: 1.08; margin: 0; letter-spacing: -0.02em; }
+    .subtitle { color: var(--muted); font-size: 14px; line-height: 1.45; margin: 6px 0 0; max-width: 720px; }
     .back-link { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--ink); padding-bottom: 2px; white-space: nowrap; }
-    .stage { background: var(--surface); border: 1px solid var(--rule); display: grid; grid-template-columns: 1fr 290px; }
-    .canvas-wrap { position: relative; height: min(64vh, 580px); min-height: 340px; background: #F4F6F8; border-right: 1px solid var(--rule); overflow: hidden; }
+
+    /* Numbered 01–06 Assembly Strip */
+    .models-strip { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; border: 1px solid var(--rule); background: var(--surface); margin-bottom: 14px; }
+    .model-tab { appearance: none; border: 0; border-right: 1px solid var(--rule); background: var(--surface); color: var(--ink); padding: 10px 12px; text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 3px; min-width: 0; transition: background 0.14s, color 0.14s; }
+    .model-tab:last-child { border-right: 0; }
+    .model-tab:hover { background: #F6F8F9; }
+    .model-tab.active { background: var(--ink); color: #FFFFFF; }
+    .tab-num { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.06em; opacity: 0.65; }
+    .tab-name { font-family: 'Archivo', sans-serif; font-weight: 600; font-size: 12px; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .stage { background: var(--surface); border: 1px solid var(--rule); display: grid; grid-template-columns: 1fr 296px; }
+    .canvas-wrap { position: relative; height: min(64vh, 560px); min-height: 340px; background: #F4F6F8; border-right: 1px solid var(--rule); overflow: hidden; }
     canvas { width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
     canvas:active { cursor: grabbing; }
     .watermark { position: absolute; top: 12px; left: 14px; max-width: calc(100% - 28px); font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.07em; text-transform: uppercase; color: rgba(19,27,35,0.68); background: rgba(255,255,255,0.86); padding: 4px 8px; border: 1px solid var(--rule); pointer-events: none; }
     .hint { position: absolute; bottom: 12px; left: 14px; max-width: calc(100% - 28px); font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--muted); background: rgba(255,255,255,0.86); padding: 4px 8px; border: 1px solid var(--rule); pointer-events: none; }
-    .loading-msg { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--muted); background: rgba(244,246,248,0.9); }
+    .loading-msg { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--muted); background: rgba(244,246,248,0.92); }
     .loading-msg.hidden { display: none; }
-    .side { padding: 20px; display: flex; flex-direction: column; gap: 18px; }
+    .side { padding: 20px; display: flex; flex-direction: column; gap: 16px; }
     .grp-label { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
     .btn-row { display: flex; flex-wrap: wrap; gap: 6px; }
     .ctrl-btn { appearance: none; border: 1px solid var(--rule); background: var(--surface); color: var(--ink); font-family: 'IBM Plex Mono', monospace; font-size: 11px; padding: 6px 10px; cursor: pointer; }
@@ -57,20 +67,31 @@
     .spec-v { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--ink); text-align: right; }
     .delivery { margin-top: auto; border-top: 1px solid var(--rule); padding-top: 14px; font-size: 12px; line-height: 1.48; color: var(--muted); }
     .delivery strong { color: var(--ink); display: block; margin-bottom: 4px; font-size: 11px; font-family: 'IBM Plex Mono', monospace; text-transform: uppercase; letter-spacing: 0.05em; }
-    .models-list { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--muted); }
-    .model-link { color: var(--ink); text-decoration: none; border: 1px solid var(--rule); background: var(--surface); padding: 6px 10px; }
-    .model-link.active { border-color: var(--ink); background: var(--ink); color: #FFFFFF; }
+    .hidden { display: none !important; }
+    @media (max-width: 1080px) {
+      .models-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .model-tab { border-bottom: 1px solid var(--rule); }
+      .model-tab:nth-child(3n) { border-right: 0; }
+      .model-tab:nth-child(n+4) { border-bottom: 0; }
+    }
     @media (max-width: 900px) {
       .stage { grid-template-columns: 1fr; }
-      .canvas-wrap { border-right: 0; border-bottom: 1px solid var(--rule); height: 52vh; min-height: 300px; }
+      .canvas-wrap { border-right: 0; border-bottom: 1px solid var(--rule); height: 50vh; min-height: 300px; }
       .lock-note { display: none; }
       .wrap { padding: 16px; }
+    }
+    @media (max-width: 560px) {
+      .models-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .model-tab:nth-child(3n) { border-right: 1px solid var(--rule); }
+      .model-tab:nth-child(2n) { border-right: 0; }
+      .model-tab:nth-child(n+4) { border-bottom: 1px solid var(--rule); }
+      .model-tab:nth-child(n+5) { border-bottom: 0; }
     }
   </style>
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="./"><span class="brand-mark"></span><span data-i18n="brand">3D CAD Preview Portal</span></a>
+    <a class="brand" href="./"><span class="brand-mark"></span><span data-i18n="brand">3D CAD Engineering Showcase</span></a>
     <div class="top-right">
       <span class="lock-note" data-i18n="lockNote">VIEW-ONLY · NO DOWNLOAD</span>
       <div class="lang-toggle" role="group" aria-label="Language">
@@ -83,12 +104,14 @@
   <main class="wrap">
     <div class="head">
       <div>
-        <div class="kicker" id="modelKicker">SOLIDWORKS CAD · VIEW-ONLY PREVIEW</div>
-        <h1 id="modelTitle">Akvilon NordicPipe DN150 / OD250 — 90° Tee</h1>
+        <div class="kicker" id="modelKicker">SOLIDWORKS · MECHANICAL ASSEMBLY</div>
+        <h1 id="modelTitle">Planetary Gearbox Stage</h1>
         <p class="subtitle" id="modelDesc"></p>
       </div>
-      <a class="back-link" href="../" data-i18n="backHub">All previews &rarr;</a>
+      <a class="back-link" href="../" data-i18n="backHub">All web demos &rarr;</a>
     </div>
+
+    <nav class="models-strip" id="modelIndex" aria-label="3D assemblies"></nav>
 
     <section class="stage">
       <div class="canvas-wrap">
@@ -107,10 +130,12 @@
         <div>
           <div class="grp-label" data-i18n="finishLabel">Surface finish</div>
           <div class="btn-row" id="finishButtons">
-            <button type="button" class="ctrl-btn active" data-finish="ral9005">RAL 9005</button>
             <button type="button" class="ctrl-btn" data-finish="aisi304">AISI 304</button>
+            <button type="button" class="ctrl-btn" data-finish="ral9005">RAL 9005</button>
             <button type="button" class="ctrl-btn" data-finish="galv" data-i18n="finGalv">Galv.</button>
+            <button type="button" class="ctrl-btn" data-finish="slate" data-i18n="finSlate">Steel</button>
             <button type="button" class="ctrl-btn" data-finish="copper" data-i18n="finCopper">Copper</button>
+            <button type="button" class="ctrl-btn" data-finish="brass" data-i18n="finBrass">Brass</button>
           </div>
         </div>
 
@@ -136,26 +161,101 @@
 
         <div class="delivery">
           <strong data-i18n="delivTitle">Final deliverables</strong>
-          <span data-i18n="delivText">Clean native .SLDPRT / .SLDASM, neutral .STEP AP214, print-ready .STL/.3MF and 2D PDF drawings are delivered after review and payment.</span>
+          <span data-i18n="delivText">Clean native .SLDPRT / .SLDASM, neutral .STEP AP214, print-ready .STL/.3MF and 2D PDF drawings are delivered after review and approval.</span>
         </div>
       </aside>
     </section>
-
-    <div class="models-list" id="modelIndex"></div>
   </main>
 
   <script src="./viewer-3d.js"></script>
   <script>
-    // Add any new Reddit/B2B view-only CAD preview here — URL: /cad/?m=<slug>
+    // Add any new B2B or client view-only CAD preview here — URL: /cad/?m=<slug>
     const MODELS = {
+      'planetary-gearbox': {
+        num: '01',
+        short: { en: 'Planetary Gearbox', lv: 'Planetārais reduktors' },
+        kicker: { en: 'SOLIDWORKS · GEARED MECHANISM', lv: 'SOLIDWORKS · ZOBRATU MEHĀNISMS' },
+        title: { en: 'Planetary Gearbox Stage', lv: 'Planetārā reduktora pakāpe' },
+        desc: {
+          en: 'Multi-part epicyclic reduction stage with sun gear, matched planet gears, carrier plate, and internal ring gear housing.',
+          lv: 'Daudzdetaļu planetārais reduktors ar saules zobratu, satelītiem, nesēju un iekšējo vainagzobratu.'
+        },
+        material: { en: 'Alloy Steel / PETG-CF', lv: 'Tērauds / PETG-CF' },
+        defaultFinish: 'aisi304',
+        variants: [
+          { id: 'full', label: { en: 'Assembled Stage', lv: 'Samontēta pakāpe' }, file: './models/planetary-gearbox.stl' }
+        ]
+      },
+      'robotic-gripper': {
+        num: '02',
+        short: { en: 'Robotic EOAT Gripper', lv: 'Robota satvērējs' },
+        kicker: { en: 'SOLIDWORKS · ROBOTICS & AUTOMATION', lv: 'SOLIDWORKS · ROBOTIKA UN AUTOMĀTIKA' },
+        title: { en: 'Robotic Gripper EOAT', lv: 'Robota satvērējs (EOAT)' },
+        desc: {
+          en: 'Parallel end-of-arm tooling gripper assembly with housing, jaw drive kinematics, and mounting interface for robotic automation.',
+          lv: 'Paralēlais robota darba galvas satvērējs ar korpusu, žokļu piedziņas mehānismu un montāžas atloku.'
+        },
+        material: { en: '6061 Aluminum / Steel', lv: '6061 alumīnijs / Tērauds' },
+        defaultFinish: 'slate',
+        variants: [
+          { id: 'full', label: { en: 'Full Assembly', lv: 'Pilna montāža' }, file: './models/robotic-gripper.stl' }
+        ]
+      },
+      'precision-vise': {
+        num: '03',
+        short: { en: 'Leadscrew Vise', lv: 'Precīzijas skrūvspīles' },
+        kicker: { en: 'SOLIDWORKS · WORKHOLDING & JIGS', lv: 'SOLIDWORKS · APRĪKOJUMS UN FIKSĀCIJA' },
+        title: { en: 'Leadscrew Precision Vise', lv: 'Precīzijas skrūvspīles' },
+        desc: {
+          en: 'Machined multi-part fixture vise featuring sliding jaw, guide body, leadscrew drive, and handle assembly.',
+          lv: 'Vairāku detaļu precīzijas skrūvspīles ar bīdāmo žokli, vadotnes korpusu un vītnes piedziņu.'
+        },
+        material: { en: 'Plain Carbon Steel', lv: 'Oglekļa tērauds' },
+        defaultFinish: 'galv',
+        variants: [
+          { id: 'full', label: { en: 'Full Assembly', lv: 'Pilna montāža' }, file: './models/precision-vise.stl' }
+        ]
+      },
+      'gimbal-2axis': {
+        num: '04',
+        short: { en: '2-Axis Gimbal', lv: '2-asu šarnīrgalva' },
+        kicker: { en: 'SOLIDWORKS · SENSOR MOUNTING', lv: 'SOLIDWORKS · SENSORU STIPRINĀJUMS' },
+        title: { en: '2-Axis Robotic Gimbal Head', lv: '2-asu robotizētā šarnīrgalva' },
+        desc: {
+          en: 'Two-axis pan/tilt gimbal yoke engineered for compact optical or industrial sensor alignment and repeatable locking.',
+          lv: 'Divu asu šarnīrgalva optisko vai industriālo sensoru precīzai orientēšanai un fiksācijai.'
+        },
+        material: { en: '6061 Aluminum / PA-CF', lv: '6061 alumīnijs / PA-CF' },
+        defaultFinish: 'ral9005',
+        variants: [
+          { id: 'full', label: { en: 'Full Assembly', lv: 'Pilna montāža' }, file: './models/gimbal-2axis.stl' }
+        ]
+      },
+      'lpbf-manifold': {
+        num: '05',
+        short: { en: 'LPBF Manifold', lv: 'LPBF kolektors' },
+        kicker: { en: 'SOLIDWORKS · METAL 3D (LPBF)', lv: 'SOLIDWORKS · METĀLA 3D (LPBF)' },
+        title: { en: 'LPBF Hydraulic Manifold', lv: 'LPBF hidrauliskais kolektors' },
+        desc: {
+          en: 'Design-for-additive-manufacturing (DfAM) compact fluid manifold built for laser powder bed fusion with smooth internal transitions.',
+          lv: 'Metāla 3D drukāšanai (LPBF / DfAM) optimizēts kompakts hidrauliskais kolektors.'
+        },
+        material: { en: 'AISI 316L / AlSi10Mg', lv: 'AISI 316L / AlSi10Mg' },
+        defaultFinish: 'copper',
+        variants: [
+          { id: 'full', label: { en: 'Full Part', lv: 'Pilna detaļa' }, file: './models/lpbf-manifold.stl' }
+        ]
+      },
       'akvilon-tee90': {
+        num: '06',
+        short: { en: 'Insulated Tee 90°', lv: 'Izolētais trejgabals' },
         kicker: { en: 'SOLIDWORKS · INDUSTRIAL B2B SAMPLE', lv: 'SOLIDWORKS · B2B INDUSTRIĀLAIS PARAUGS' },
         title: {
-          en: 'Akvilon NordicPipe DN150 / OD250 — 90° Insulated Tee',
-          lv: 'Akvilon NordicPipe DN150 / OD250 — 90° izolētais trejgabals'
+          en: 'Akvilon NordicPipe DN150 / OD250 — 90° Tee',
+          lv: 'Akvilon NordicPipe DN150 / OD250 — 90° trejgabals'
         },
         desc: {
-          en: 'Double-wall stainless chimney tee modeled from manufacturer specifications: DN150 inner flue, OD250 outer shell, rolled stiffening beads, slip-fit spigot, and true half-section cutaway.',
+          en: 'Double-wall stainless chimney tee with DN150 inner flue, OD250 outer shell, rolled stiffening beads, slip-fit spigot, and true half-section cutaway.',
           lv: 'Divsienu nerūsējošā tērauda dūmvadu trejgabals: DN150 iekšējā caurule, OD250 ārējā čaula, stingrības rievas, savienojuma uzmava un īsts šķērsgriezums.'
         },
         material: { en: 'AISI 304 / Mineral wool', lv: 'AISI 304 / Minerālvate' },
@@ -169,9 +269,9 @@
 
     const UI = {
       en: {
-        brand: '3D CAD Preview Portal',
+        brand: '3D CAD Engineering Showcase',
         lockNote: 'VIEW-ONLY · NO DOWNLOAD',
-        backHub: 'All previews \u2192',
+        backHub: 'All web demos \u2192',
         watermark: 'VIEW-ONLY 3D PREVIEW · .STEP / .STL DELIVERED UPON APPROVAL',
         hint: 'Drag to rotate · Right-drag to pan · Scroll / pinch to zoom',
         loading: 'Loading 3D geometry...',
@@ -179,7 +279,9 @@
         modeLabel: 'Assembly view',
         finishLabel: 'Surface finish',
         finGalv: 'Galv.',
+        finSlate: 'Steel',
         finCopper: 'Copper',
+        finBrass: 'Brass',
         cameraLabel: 'Camera',
         camFront: 'Front',
         camTop: 'Top',
@@ -194,13 +296,12 @@
         specAccess: 'Access',
         viewOnlyVal: 'View-only',
         delivTitle: 'Final deliverables',
-        delivText: 'Clean native .SLDPRT / .SLDASM, neutral .STEP AP214, print-ready .STL/.3MF and 2D PDF drawings are delivered after review and payment.',
-        indexLabel: 'Previews:'
+        delivText: 'Clean native .SLDPRT / .SLDASM, neutral .STEP AP214, print-ready .STL/.3MF and 2D PDF drawings are delivered after review and approval.'
       },
       lv: {
-        brand: '3D CAD priekšskatījuma portāls',
+        brand: '3D CAD inženierijas vitrīna',
         lockNote: 'TIKAI APSKATEI · BEZ LEJUPIELĀDES',
-        backHub: 'Visi paraugi \u2192',
+        backHub: 'Visi web demo \u2192',
         watermark: '3D PRIEKŠSKATĪJUMS · .STEP / .STL TIEK NOSŪTĪTS PĒC APSTIPRINĀŠANAS',
         hint: 'Velciet, lai pagrieztu · Labā poga — pārbīde · Ritenītis — mērogs',
         loading: 'Ielādē 3D ģeometriju...',
@@ -208,7 +309,9 @@
         modeLabel: 'Modeļa skats',
         finishLabel: 'Virsmas apdare',
         finGalv: 'Cinkots',
+        finSlate: 'Tērauds',
         finCopper: 'Varš',
+        finBrass: 'Misiņš',
         cameraLabel: 'Kamera',
         camFront: 'Priekša',
         camTop: 'Augša',
@@ -223,26 +326,26 @@
         specAccess: 'Piekļuve',
         viewOnlyVal: 'Tikai apskatei',
         delivTitle: 'Gala faili',
-        delivText: 'Oriģinālie .SLDPRT / .SLDASM, neitrālie .STEP AP214, drukai gatavi .STL/.3MF faili un 2D PDF rasējumi tiek nodoti pēc saskaņošanas.',
-        indexLabel: 'Paraugi:'
+        delivText: 'Oriģinālie .SLDPRT / .SLDASM, neitrālie .STEP AP214, drukai gatavi .STL/.3MF faili un 2D PDF rasējumi tiek nodoti pēc saskaņošanas.'
       }
     };
 
     const params = new URLSearchParams(location.search);
     const reqSlug = params.get('m') || '';
-    const slug = MODELS[reqSlug] ? reqSlug : 'akvilon-tee90';
-    const model = MODELS[slug];
+    let slug = MODELS[reqSlug] ? reqSlug : 'planetary-gearbox';
+    let model = MODELS[slug];
     let lang = params.get('lang') === 'lv' ? 'lv' : 'en';
     let activeVar = model.variants[0];
 
     const loadingMsg = document.getElementById('loadingMsg');
     const rotBtn = document.getElementById('rotBtn');
     const wireBtn = document.getElementById('wireBtn');
+    const variantGroup = document.getElementById('variantGroup');
 
     const viewer = new Viewer3D(document.getElementById('glCanvas'), {
       bg: [0.955, 0.962, 0.968, 1.0],
       wireColor: [0.08, 0.11, 0.14, 0.36],
-      finish: model.defaultFinish || 'ral9005',
+      finish: model.defaultFinish || 'aisi304',
       autoRotate: true,
       onStats: function (s) {
         loadingMsg.classList.add('hidden');
@@ -260,9 +363,20 @@
       }
     });
 
+    function syncFinishButtons(finName) {
+      document.querySelectorAll('#finishButtons .ctrl-btn').forEach(function (x) {
+        x.classList.toggle('active', x.dataset.finish === finName);
+      });
+    }
+
     function renderVariantButtons() {
       const box = document.getElementById('variantButtons');
       box.textContent = '';
+      if (model.variants.length < 2) {
+        variantGroup.classList.add('hidden');
+        return;
+      }
+      variantGroup.classList.remove('hidden');
       model.variants.forEach(function (v) {
         const b = document.createElement('button');
         b.type = 'button';
@@ -288,25 +402,49 @@
     function renderModelIndex() {
       const box = document.getElementById('modelIndex');
       box.textContent = '';
-      const keys = Object.keys(MODELS);
-      if (keys.length < 2) return;
-      const lbl = document.createElement('span');
-      lbl.textContent = UI[lang].indexLabel;
-      box.appendChild(lbl);
-      keys.forEach(function (k) {
-        const a = document.createElement('a');
-        a.className = 'model-link' + (k === slug ? ' active' : '');
-        a.href = './?m=' + encodeURIComponent(k);
-        a.textContent = MODELS[k].title[lang];
-        box.appendChild(a);
+      Object.keys(MODELS).forEach(function (k) {
+        const m = MODELS[k];
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'model-tab' + (k === slug ? ' active' : '');
+        b.dataset.model = k;
+        const n = document.createElement('span');
+        n.className = 'tab-num';
+        n.textContent = m.num;
+        const name = document.createElement('span');
+        name.className = 'tab-name';
+        name.textContent = m.short[lang];
+        b.appendChild(n);
+        b.appendChild(name);
+        b.addEventListener('click', function () {
+          selectModel(k);
+        });
+        box.appendChild(b);
       });
+    }
+
+    function selectModel(nextSlug) {
+      if (!MODELS[nextSlug] || nextSlug === slug) return;
+      slug = nextSlug;
+      model = MODELS[slug];
+      activeVar = model.variants[0];
+      const nextUrl = new URL(location.href);
+      nextUrl.searchParams.set('m', slug);
+      try { history.replaceState(null, '', nextUrl.toString()); } catch (_) {}
+      const fin = model.defaultFinish || 'aisi304';
+      viewer.setFinish(fin);
+      syncFinishButtons(fin);
+      loadingMsg.classList.remove('hidden');
+      loadingMsg.textContent = UI[lang].loading;
+      applyLang(lang);
+      viewer.loadURL(activeVar.file, false);
     }
 
     function applyLang(next) {
       lang = UI[next] ? next : 'en';
       document.documentElement.lang = lang;
       const d = UI[lang];
-      document.title = model.title[lang] + ' — 3D Preview';
+      document.title = model.title[lang] + ' — 3D Showcase';
       document.querySelectorAll('[data-i18n]').forEach(function (el) {
         const k = el.getAttribute('data-i18n');
         if (d[k]) el.textContent = d[k];
@@ -329,10 +467,8 @@
     });
 
     document.querySelectorAll('#finishButtons .ctrl-btn').forEach(function (b) {
-      b.classList.toggle('active', b.dataset.finish === (model.defaultFinish || 'ral9005'));
       b.addEventListener('click', function () {
-        document.querySelectorAll('#finishButtons .ctrl-btn').forEach(function (x) { x.classList.remove('active'); });
-        b.classList.add('active');
+        syncFinishButtons(b.dataset.finish);
         viewer.setFinish(b.dataset.finish);
       });
     });
@@ -351,6 +487,7 @@
       viewer.resetView();
     });
 
+    syncFinishButtons(model.defaultFinish || 'aisi304');
     applyLang(lang);
     viewer.loadURL(activeVar.file, false);
   </script>
