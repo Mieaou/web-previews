@@ -171,83 +171,8 @@
   <script>
     // Add any new B2B or client view-only CAD preview here — URL: /cad/?m=<slug>
     const MODELS = {
-      'planetary-gearbox': {
-        num: '01',
-        short: { en: 'Planetary Gearbox', lv: 'Planetārais reduktors' },
-        kicker: { en: 'SOLIDWORKS · GEARED MECHANISM', lv: 'SOLIDWORKS · ZOBRATU MEHĀNISMS' },
-        title: { en: 'Planetary Gearbox Stage', lv: 'Planetārā reduktora pakāpe' },
-        desc: {
-          en: 'Multi-part epicyclic reduction stage with sun gear, matched planet gears, carrier plate, and internal ring gear housing.',
-          lv: 'Daudzdetaļu planetārais reduktors ar saules zobratu, satelītiem, nesēju un iekšējo vainagzobratu.'
-        },
-        material: { en: 'Alloy Steel / PETG-CF', lv: 'Tērauds / PETG-CF' },
-        defaultFinish: 'aisi304',
-        variants: [
-          { id: 'full', label: { en: 'Assembled Stage', lv: 'Samontēta pakāpe' }, file: './models/planetary-gearbox.stl' }
-        ]
-      },
-      'robotic-gripper': {
-        num: '02',
-        short: { en: 'Robotic EOAT Gripper', lv: 'Robota satvērējs' },
-        kicker: { en: 'SOLIDWORKS · ROBOTICS & AUTOMATION', lv: 'SOLIDWORKS · ROBOTIKA UN AUTOMĀTIKA' },
-        title: { en: 'Robotic Gripper EOAT', lv: 'Robota satvērējs (EOAT)' },
-        desc: {
-          en: 'Parallel end-of-arm tooling gripper assembly with housing, jaw drive kinematics, and mounting interface for robotic automation.',
-          lv: 'Paralēlais robota darba galvas satvērējs ar korpusu, žokļu piedziņas mehānismu un montāžas atloku.'
-        },
-        material: { en: '6061 Aluminum / Steel', lv: '6061 alumīnijs / Tērauds' },
-        defaultFinish: 'slate',
-        variants: [
-          { id: 'full', label: { en: 'Full Assembly', lv: 'Pilna montāža' }, file: './models/robotic-gripper.stl' }
-        ]
-      },
-      'precision-vise': {
-        num: '03',
-        short: { en: 'Leadscrew Vise', lv: 'Precīzijas skrūvspīles' },
-        kicker: { en: 'SOLIDWORKS · WORKHOLDING & JIGS', lv: 'SOLIDWORKS · APRĪKOJUMS UN FIKSĀCIJA' },
-        title: { en: 'Leadscrew Precision Vise', lv: 'Precīzijas skrūvspīles' },
-        desc: {
-          en: 'Machined multi-part fixture vise featuring sliding jaw, guide body, leadscrew drive, and handle assembly.',
-          lv: 'Vairāku detaļu precīzijas skrūvspīles ar bīdāmo žokli, vadotnes korpusu un vītnes piedziņu.'
-        },
-        material: { en: 'Plain Carbon Steel', lv: 'Oglekļa tērauds' },
-        defaultFinish: 'galv',
-        variants: [
-          { id: 'full', label: { en: 'Full Assembly', lv: 'Pilna montāža' }, file: './models/precision-vise.stl' }
-        ]
-      },
-      'gimbal-2axis': {
-        num: '04',
-        short: { en: '2-Axis Gimbal', lv: '2-asu šarnīrgalva' },
-        kicker: { en: 'SOLIDWORKS · SENSOR MOUNTING', lv: 'SOLIDWORKS · SENSORU STIPRINĀJUMS' },
-        title: { en: '2-Axis Robotic Gimbal Head', lv: '2-asu robotizētā šarnīrgalva' },
-        desc: {
-          en: 'Two-axis pan/tilt gimbal yoke engineered for compact optical or industrial sensor alignment and repeatable locking.',
-          lv: 'Divu asu šarnīrgalva optisko vai industriālo sensoru precīzai orientēšanai un fiksācijai.'
-        },
-        material: { en: '6061 Aluminum / PA-CF', lv: '6061 alumīnijs / PA-CF' },
-        defaultFinish: 'ral9005',
-        variants: [
-          { id: 'full', label: { en: 'Full Assembly', lv: 'Pilna montāža' }, file: './models/gimbal-2axis.stl' }
-        ]
-      },
-      'lpbf-manifold': {
-        num: '05',
-        short: { en: 'LPBF Manifold', lv: 'LPBF kolektors' },
-        kicker: { en: 'SOLIDWORKS · METAL 3D (LPBF)', lv: 'SOLIDWORKS · METĀLA 3D (LPBF)' },
-        title: { en: 'LPBF Hydraulic Manifold', lv: 'LPBF hidrauliskais kolektors' },
-        desc: {
-          en: 'Design-for-additive-manufacturing (DfAM) compact fluid manifold built for laser powder bed fusion with smooth internal transitions.',
-          lv: 'Metāla 3D drukāšanai (LPBF / DfAM) optimizēts kompakts hidrauliskais kolektors.'
-        },
-        material: { en: 'AISI 316L / AlSi10Mg', lv: 'AISI 316L / AlSi10Mg' },
-        defaultFinish: 'copper',
-        variants: [
-          { id: 'full', label: { en: 'Full Part', lv: 'Pilna detaļa' }, file: './models/lpbf-manifold.stl' }
-        ]
-      },
       'akvilon-tee90': {
-        num: '06',
+        num: '01',
         short: { en: 'Insulated Tee 90°', lv: 'Izolētais trejgabals' },
         kicker: { en: 'SOLIDWORKS · INDUSTRIAL B2B SAMPLE', lv: 'SOLIDWORKS · B2B INDUSTRIĀLAIS PARAUGS' },
         title: {
@@ -332,7 +257,7 @@
 
     const params = new URLSearchParams(location.search);
     const reqSlug = params.get('m') || '';
-    let slug = MODELS[reqSlug] ? reqSlug : 'planetary-gearbox';
+    let slug = MODELS[reqSlug] ? reqSlug : 'akvilon-tee90';
     let model = MODELS[slug];
     let lang = params.get('lang') === 'lv' ? 'lv' : 'en';
     let activeVar = model.variants[0];
@@ -402,7 +327,13 @@
     function renderModelIndex() {
       const box = document.getElementById('modelIndex');
       box.textContent = '';
-      Object.keys(MODELS).forEach(function (k) {
+      const keys = Object.keys(MODELS);
+      if (keys.length < 2) {
+        box.classList.add('hidden');
+        return;
+      }
+      box.classList.remove('hidden');
+      keys.forEach(function (k) {
         const m = MODELS[k];
         const b = document.createElement('button');
         b.type = 'button';
